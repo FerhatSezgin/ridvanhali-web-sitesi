@@ -69,6 +69,15 @@ export function ContactSection() {
                     <p className="text-obsidian mt-1 leading-relaxed text-xs sm:text-sm">
                       {siteConfig.contact.showroomAddress}
                     </p>
+                    <a
+                      href={siteConfig.contact.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-bronze hover:text-obsidian transition-colors mt-1.5"
+                    >
+                      Haritada Yol Tarifi Al
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
 
