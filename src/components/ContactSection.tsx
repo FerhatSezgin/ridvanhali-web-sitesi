@@ -7,19 +7,19 @@ export function ContactSection() {
   )}`;
 
   return (
-    <footer id="iletisim" className="bg-[#F7F5F0] border-t border-[#151412]/10">
+    <footer id="iletisim" className="bg-alabaster border-t border-obsidian/10">
       {/* Showroom & Direct Inquiry Band */}
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-28">
+      <div className="max-w-350 mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-6">
-            <span className="text-[11px] uppercase tracking-[0.26em] text-[#9C7248] font-semibold">
+            <span className="text-[11px] uppercase tracking-[0.26em] text-bronze font-semibold">
               05 / Showroom & İletişim
             </span>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#151412] mt-3 leading-[1.03]">
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-obsidian mt-3 leading-[1.03]">
               Dokuları yakından <br />
-              <span className="italic font-light text-[#6E675E]">deneyimlemek için bekleriz.</span>
+              <span className="italic font-light text-stone-muted">deneyimlemek için bekleriz.</span>
             </h2>
-            <p className="mt-5 max-w-lg text-sm text-[#6E675E] leading-relaxed">
+            <p className="mt-5 max-w-lg text-sm text-stone-muted leading-relaxed">
               Beğendiğiniz modelin ürün kodunu ve odanızın ölçüsünü bizimle paylaşın; stok, özel kesme
               yolluk ve showroom randevusu hakkında anında bilgi verelim.
             </p>
@@ -29,16 +29,16 @@ export function ContactSection() {
                 href={whatsappGeneralUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#151412] text-[#F7F5F0] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#9C7248] transition-colors"
+                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.16em] font-semibold hover:bg-bronze transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp ile İletişime Geç
               </a>
               <a
                 href={siteConfig.contact.phoneHref}
-                className="inline-flex items-center gap-2.5 px-6 py-4 rounded-full bg-white border border-[#151412]/15 text-[#151412] text-xs uppercase tracking-[0.16em] font-medium hover:border-[#9C7248] transition-colors"
+                className="inline-flex items-center gap-2.5 px-6 py-4 rounded-full bg-white border border-obsidian/15 text-obsidian text-xs uppercase tracking-[0.16em] font-medium hover:border-bronze transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#9C7248]" />
+                <Phone className="w-4 h-4 text-bronze" />
                 {siteConfig.contact.phoneDisplay}
               </a>
             </div>
@@ -46,51 +46,51 @@ export function ContactSection() {
 
           {/* Showroom Info Card */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl bg-white border border-[#151412]/10 p-7 sm:p-9 space-y-6 shadow-[0_16px_45px_rgba(21,20,18,0.04)]">
-              <div className="flex items-center justify-between pb-5 border-b border-[#151412]/8">
+            <div className="rounded-3xl bg-white border border-obsidian/10 p-7 sm:p-9 space-y-6 shadow-[0_16px_45px_rgba(21,20,18,0.04)]">
+              <div className="flex items-center justify-between pb-5 border-b border-obsidian/8">
                 <div>
-                  <div className="text-[11px] uppercase tracking-[0.2em] text-[#9C7248] font-semibold">
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-bronze font-semibold">
                     Merkez Showroom
                   </div>
-                  <div className="font-serif text-2xl sm:text-3xl text-[#151412] mt-1">
+                  <div className="font-serif text-2xl sm:text-3xl text-obsidian mt-1">
                     {siteConfig.brandDisplay} Mağaza
                   </div>
                 </div>
-                <span className="px-3.5 py-1.5 rounded-full bg-[#F7F5F0] text-xs font-medium text-[#151412]">
+                <span className="px-3.5 py-1.5 rounded-full bg-alabaster text-xs font-medium text-obsidian">
                   {siteConfig.contact.showroomCity}
                 </span>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-5 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#9C7248] shrink-0 mt-1" />
+                  <MapPin className="w-4 h-4 text-bronze shrink-0 mt-1" />
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#6E675E]">Adres</div>
-                    <p className="text-[#151412] mt-1 leading-relaxed text-xs sm:text-sm">
+                    <div className="text-[11px] uppercase tracking-wider text-stone-muted">Adres</div>
+                    <p className="text-obsidian mt-1 leading-relaxed text-xs sm:text-sm">
                       {siteConfig.contact.showroomAddress}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#9C7248] shrink-0 mt-1" />
+                  <Clock className="w-4 h-4 text-bronze shrink-0 mt-1" />
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#6E675E]">
+                    <div className="text-[11px] uppercase tracking-wider text-stone-muted">
                       Çalışma Saatleri
                     </div>
-                    <p className="text-[#151412] mt-1 leading-relaxed text-xs sm:text-sm">
+                    <p className="text-obsidian mt-1 leading-relaxed text-xs sm:text-sm">
                       {siteConfig.contact.workingHours}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-[#9C7248] shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-bronze shrink-0 mt-1" />
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#6E675E]">Telefon</div>
+                    <div className="text-[11px] uppercase tracking-wider text-stone-muted">Telefon</div>
                     <a
                       href={siteConfig.contact.phoneHref}
-                      className="text-[#151412] hover:text-[#9C7248] transition-colors mt-1 block font-mono text-xs sm:text-sm"
+                      className="text-obsidian hover:text-bronze transition-colors mt-1 block font-mono text-xs sm:text-sm"
                     >
                       {siteConfig.contact.phoneDisplay}
                     </a>
@@ -98,12 +98,12 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#9C7248] shrink-0 mt-1" />
+                  <Mail className="w-4 h-4 text-bronze shrink-0 mt-1" />
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#6E675E]">E-Posta</div>
+                    <div className="text-[11px] uppercase tracking-wider text-stone-muted">E-Posta</div>
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
-                      className="text-[#151412] hover:text-[#9C7248] transition-colors mt-1 block text-xs sm:text-sm"
+                      className="text-obsidian hover:text-bronze transition-colors mt-1 block text-xs sm:text-sm"
                     >
                       {siteConfig.contact.email}
                     </a>
@@ -116,28 +116,28 @@ export function ContactSection() {
       </div>
 
       {/* Minimal Architectural Bottom Bar */}
-      <div className="border-t border-[#151412]/10 bg-[#ECE7DD]/50">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E675E]">
+      <div className="border-t border-obsidian/10 bg-limestone/50">
+        <div className="max-w-350 mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-muted">
           <div className="flex items-center gap-3">
-            <span className="font-serif text-lg tracking-[0.18em] text-[#151412] font-medium">
+            <span className="font-serif text-lg tracking-[0.18em] text-obsidian font-medium">
               {siteConfig.brandName}
             </span>
             <span>·</span>
             <span>© {new Date().getFullYear()} Tüm hakları saklıdır.</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href="#koleksiyonlar" className="hover:text-[#151412] transition-colors">
+            <a href="#koleksiyonlar" className="hover:text-obsidian transition-colors">
               Koleksiyonlar
             </a>
-            <a href="#katalog" className="hover:text-[#151412] transition-colors">
+            <a href="#katalog" className="hover:text-obsidian transition-colors">
               Katalog
             </a>
-            <a href="#olcu-rehberi" className="hover:text-[#151412] transition-colors">
+            <a href="#olcu-rehberi" className="hover:text-obsidian transition-colors">
               m² Rehberi
             </a>
             <a
               href="#top"
-              className="inline-flex items-center gap-1 text-[#151412] font-medium hover:text-[#9C7248] transition-colors"
+              className="inline-flex items-center gap-1 text-obsidian font-medium hover:text-bronze transition-colors"
             >
               Yukarı Çık
               <ArrowUpRight className="w-3.5 h-3.5" />

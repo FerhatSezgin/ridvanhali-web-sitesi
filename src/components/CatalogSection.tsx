@@ -112,44 +112,44 @@ export function CatalogSection({
   return (
     <section
       id="katalog"
-      className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 max-w-[1400px] mx-auto border-t border-[#151412]/10"
+      className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 max-w-350 mx-auto border-t border-obsidian/10"
     >
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
-          <span className="text-[11px] uppercase tracking-[0.26em] text-[#9C7248] font-semibold">
+          <span className="text-[11px] uppercase tracking-[0.26em] text-bronze font-semibold">
             02 / Ürün Kataloğu
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#151412] mt-3 leading-[1.03]">
-            Koleksiyonları <span className="italic font-light text-[#6E675E]">detaylı inceleyin.</span>
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-obsidian mt-3 leading-[1.03]">
+            Koleksiyonları <span className="italic font-light text-stone-muted">detaylı inceleyin.</span>
           </h2>
         </div>
 
         {/* Inline Catalog Search */}
         <div className="w-full lg:w-96 relative">
-          <Search className="w-4 h-4 text-[#6E675E] absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-stone-muted absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={filters.search}
             onChange={(e) => onChangeFilters({ ...filters, search: e.target.value })}
             placeholder="Model adı, kod (RH-LM) veya iplik ara..."
-            className="w-full pl-11 pr-4 py-3.5 rounded-full bg-white border border-[#151412]/12 text-sm text-[#151412] placeholder:text-[#6E675E]/70 focus:outline-none focus:border-[#9C7248] transition-colors"
+            className="w-full pl-11 pr-4 py-3.5 rounded-full bg-white border border-obsidian/12 text-sm text-obsidian placeholder:text-stone-muted/70 focus:outline-none focus:border-bronze transition-colors"
           />
         </div>
       </div>
 
       {/* Filter Control Panel */}
-      <div className="rounded-3xl bg-white border border-[#151412]/10 p-5 sm:p-6 mb-10 shadow-[0_12px_36px_rgba(21,20,18,0.03)] space-y-5">
+      <div className="rounded-3xl bg-white border border-obsidian/10 p-5 sm:p-6 mb-10 shadow-[0_12px_36px_rgba(21,20,18,0.03)] space-y-5">
         {/* Row 1: Collection Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#151412]/8">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-obsidian/8">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onChangeFilters({ ...filters, collectionId: 'all' })}
               className={`px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer ${
                 filters.collectionId === 'all'
-                  ? 'bg-[#151412] text-[#F7F5F0]'
-                  : 'bg-[#F7F5F0] text-[#151412]/75 hover:bg-[#ECE7DD]'
+                  ? 'bg-obsidian text-alabaster'
+                  : 'bg-alabaster text-obsidian/75 hover:bg-limestone'
               }`}
             >
               Tüm Seriler ({PRODUCTS.length})
@@ -163,8 +163,8 @@ export function CatalogSection({
                   onClick={() => onChangeFilters({ ...filters, collectionId: col.id })}
                   className={`px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#151412] text-[#F7F5F0]'
-                      : 'bg-[#F7F5F0] text-[#151412]/75 hover:bg-[#ECE7DD]'
+                      ? 'bg-obsidian text-alabaster'
+                      : 'bg-alabaster text-obsidian/75 hover:bg-limestone'
                   }`}
                 >
                   {col.name}
@@ -180,8 +180,8 @@ export function CatalogSection({
             }
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border transition-all cursor-pointer ${
               filters.onlyCustomRunner
-                ? 'bg-[#9C7248] border-[#9C7248] text-white'
-                : 'bg-white border-[#151412]/15 text-[#151412] hover:border-[#9C7248]'
+                ? 'bg-bronze border-bronze text-white'
+                : 'bg-white border-obsidian/15 text-obsidian hover:border-bronze'
             }`}
           >
             <Scissors className="w-3.5 h-3.5" />
@@ -193,7 +193,7 @@ export function CatalogSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           {/* Size Class Pills */}
           <div className="lg:col-span-7 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] uppercase tracking-[0.16em] text-[#6E675E] mr-1">
+            <span className="text-[11px] uppercase tracking-[0.16em] text-stone-muted mr-1">
               m² Sınıfı:
             </span>
             {SIZE_CLASS_OPTIONS.map((opt) => {
@@ -205,8 +205,8 @@ export function CatalogSection({
                   onClick={() => onChangeFilters({ ...filters, sizeClass: opt.id })}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer border ${
                     active
-                      ? 'bg-[#ECE7DD] border-[#9C7248] text-[#151412] font-semibold'
-                      : 'bg-transparent border-[#151412]/10 text-[#6E675E] hover:border-[#151412]/30 hover:text-[#151412]'
+                      ? 'bg-limestone border-bronze text-obsidian font-semibold'
+                      : 'bg-transparent border-obsidian/10 text-stone-muted hover:border-obsidian/30 hover:text-obsidian'
                   }`}
                 >
                   <span>{opt.label}</span>
@@ -224,7 +224,7 @@ export function CatalogSection({
               aria-label="Kullanım Alanı"
               value={filters.room}
               onChange={(e) => onChangeFilters({ ...filters, room: e.target.value })}
-              className="flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-[#F7F5F0] border border-[#151412]/12 text-xs font-medium text-[#151412] focus:outline-none focus:border-[#9C7248] cursor-pointer"
+              className="flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-alabaster border border-obsidian/12 text-xs font-medium text-obsidian focus:outline-none focus:border-bronze cursor-pointer"
             >
               {ROOM_OPTIONS.map((r) => (
                 <option key={r} value={r}>
@@ -237,7 +237,7 @@ export function CatalogSection({
               aria-label="Renk Tonu"
               value={filters.colorFamily}
               onChange={(e) => onChangeFilters({ ...filters, colorFamily: e.target.value })}
-              className="flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-[#F7F5F0] border border-[#151412]/12 text-xs font-medium text-[#151412] focus:outline-none focus:border-[#9C7248] cursor-pointer"
+              className="flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-alabaster border border-obsidian/12 text-xs font-medium text-obsidian focus:outline-none focus:border-bronze cursor-pointer"
             >
               {COLOR_OPTIONS.map((c) => (
                 <option key={c} value={c}>
@@ -250,7 +250,7 @@ export function CatalogSection({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-[#9C7248] hover:bg-[#9C7248]/10 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-bronze hover:bg-bronze/10 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Sıfırla
@@ -261,28 +261,28 @@ export function CatalogSection({
       </div>
 
       {/* Results Count */}
-      <div className="flex items-center justify-between mb-6 text-xs text-[#6E675E]">
+      <div className="flex items-center justify-between mb-6 text-xs text-stone-muted">
         <div>
-          Toplam <span className="font-mono font-semibold text-[#151412]">{filteredProducts.length}</span>{' '}
+          Toplam <span className="font-mono font-semibold text-obsidian">{filteredProducts.length}</span>{' '}
           halı modeli listeleniyor
         </div>
         <div className="hidden sm:flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-[#9C7248]" />
+          <Sparkles className="w-3.5 h-3.5 text-bronze" />
           Tüm ölçü, m² ve teknik özellikler için modele tıklayın
         </div>
       </div>
 
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="rounded-3xl bg-white border border-[#151412]/10 py-20 px-6 text-center">
-          <p className="font-serif text-3xl text-[#151412]">Seçili filtrelere uygun model bulunamadı</p>
-          <p className="text-sm text-[#6E675E] mt-2">
+        <div className="rounded-3xl bg-white border border-obsidian/10 py-20 px-6 text-center">
+          <p className="font-serif text-3xl text-obsidian">Seçili filtrelere uygun model bulunamadı</p>
+          <p className="text-sm text-stone-muted mt-2">
             Filtreleri genişleterek tüm Rıdvan Halı koleksiyonlarını görüntüleyebilirsiniz.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-6 px-6 py-3 rounded-full bg-[#151412] text-[#F7F5F0] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#9C7248] transition-colors cursor-pointer"
+            className="mt-6 px-6 py-3 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.16em] font-medium hover:bg-bronze transition-colors cursor-pointer"
           >
             Tüm Kataloğu Göster
           </button>
@@ -304,28 +304,28 @@ export function CatalogSection({
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.45 }}
                   onClick={() => onSelectProduct(product)}
-                  className="group bg-white rounded-3xl overflow-hidden border border-[#151412]/10 hover:border-[#9C7248]/50 transition-all duration-500 hover:shadow-[0_24px_55px_rgba(21,20,18,0.09)] cursor-pointer flex flex-col"
+                  className="group bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-bronze/50 transition-all duration-500 hover:shadow-[0_24px_55px_rgba(21,20,18,0.09)] cursor-pointer flex flex-col"
                 >
                   {/* Image Gallery Card Top */}
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#ECE7DD]">
+                  <div className="relative aspect-3/4 overflow-hidden bg-limestone">
                     <img
                       src={product.image}
                       alt={product.name}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#151412]/55 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+                    <div className="absolute inset-0 bg-linear-to-t from-obsidian/55 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
 
                     {/* Top Left Badges */}
                     <div className="absolute top-4 left-4 right-4 flex items-start justify-between gap-2">
                       <div className="flex flex-wrap gap-1.5">
                         {product.isNew && (
-                          <span className="px-2.5 py-1 rounded-full bg-[#151412]/80 backdrop-blur-md text-[#E4CFAF] text-[10px] uppercase tracking-[0.16em] font-medium">
+                          <span className="px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-champagne text-[10px] uppercase tracking-[0.16em] font-medium">
                             Yeni
                           </span>
                         )}
                         {product.specs.customRunner && (
-                          <span className="px-2.5 py-1 rounded-full bg-white/88 backdrop-blur-md text-[#151412] text-[10px] uppercase tracking-[0.12em] font-medium">
+                          <span className="px-2.5 py-1 rounded-full bg-white/88 backdrop-blur-md text-obsidian text-[10px] uppercase tracking-[0.12em] font-medium">
                             Kesme Yolluklu
                           </span>
                         )}
@@ -338,17 +338,17 @@ export function CatalogSection({
                     {/* Bottom Image Overlay: Quick m² & Pile pills */}
                     <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-white">
                       <div className="flex flex-wrap gap-2">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#151412]/70 backdrop-blur-md border border-white/15 font-mono text-[11px] tabular-nums">
-                          <Maximize2 className="w-3 h-3 text-[#E4CFAF]" />
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian/70 backdrop-blur-md border border-white/15 font-mono text-[11px] tabular-nums">
+                          <Maximize2 className="w-3 h-3 text-champagne" />
                           {formatM2(minM2)} – {formatM2(maxM2)}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#151412]/70 backdrop-blur-md border border-white/15 font-mono text-[11px]">
-                          <Layers className="w-3 h-3 text-[#E4CFAF]" />
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian/70 backdrop-blur-md border border-white/15 font-mono text-[11px]">
+                          <Layers className="w-3 h-3 text-champagne" />
                           {product.specs.pileHeightMm} mm
                         </span>
                       </div>
 
-                      <div className="w-10 h-10 rounded-full bg-white text-[#151412] flex items-center justify-center shrink-0 translate-y-1 opacity-90 group-hover:translate-y-0 group-hover:opacity-100 group-hover:bg-[#E4CFAF] transition-all">
+                      <div className="w-10 h-10 rounded-full bg-white text-obsidian flex items-center justify-center shrink-0 translate-y-1 opacity-90 group-hover:translate-y-0 group-hover:opacity-100 group-hover:bg-champagne transition-all">
                         <ArrowUpRight className="w-4 h-4" />
                       </div>
                     </div>
@@ -358,7 +358,7 @@ export function CatalogSection({
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] uppercase tracking-[0.2em] text-[#9C7248] font-semibold">
+                        <span className="text-[11px] uppercase tracking-[0.2em] text-bronze font-semibold">
                           {product.collectionName}
                         </span>
                         {/* Color Swatches */}
@@ -366,7 +366,7 @@ export function CatalogSection({
                           {product.colors.map((c) => (
                             <span
                               key={c.name}
-                              className="w-3.5 h-3.5 rounded-full border border-[#151412]/20"
+                              className="w-3.5 h-3.5 rounded-full border border-obsidian/20"
                               style={{ backgroundColor: c.hex }}
                               title={c.name}
                             />
@@ -374,20 +374,20 @@ export function CatalogSection({
                         </div>
                       </div>
 
-                      <h3 className="font-serif text-2xl sm:text-[1.7rem] text-[#151412] mt-1.5 leading-snug group-hover:text-[#9C7248] transition-colors">
+                      <h3 className="font-serif text-2xl sm:text-[1.7rem] text-obsidian mt-1.5 leading-snug group-hover:text-bronze transition-colors">
                         {product.name}
                       </h3>
-                      <p className="text-xs text-[#6E675E] mt-1.5 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-stone-muted mt-1.5 line-clamp-2 leading-relaxed">
                         {product.tagline}
                       </p>
                     </div>
 
                     {/* Footer Spec Summary */}
-                    <div className="mt-5 pt-4 border-t border-[#151412]/8 flex items-center justify-between text-[11px] text-[#6E675E]">
+                    <div className="mt-5 pt-4 border-t border-obsidian/8 flex items-center justify-between text-[11px] text-stone-muted">
                       <span className="truncate max-w-[65%]">
                         {sizes.length} Standart Ebat · {product.specs.density}
                       </span>
-                      <span className="font-semibold text-[#151412] uppercase tracking-[0.14em] shrink-0 group-hover:text-[#9C7248] transition-colors">
+                      <span className="font-semibold text-obsidian uppercase tracking-[0.14em] shrink-0 group-hover:text-bronze transition-colors">
                         Detayları Gör
                       </span>
                     </div>

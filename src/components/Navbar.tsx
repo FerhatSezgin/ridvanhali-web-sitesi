@@ -29,17 +29,17 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
         scrolled
-          ? 'bg-[#F7F5F0]/88 backdrop-blur-xl border-b border-[#151412]/10 py-3.5 shadow-[0_8px_30px_rgba(21,20,18,0.04)]'
-          : 'bg-gradient-to-b from-[#151412]/60 via-[#151412]/25 to-transparent py-5'
+          ? 'bg-alabaster/88 backdrop-blur-xl border-b border-obsidian/10 py-3.5 shadow-[0_8px_30px_rgba(21,20,18,0.04)]'
+          : 'bg-linear-to-b from-obsidian/60 via-obsidian/25 to-transparent py-5'
       }`}
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+      <div className="max-w-350 mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
         {/* Brand Monogram & Wordmark */}
         <a href="#top" className="group flex items-center gap-3">
           <div
             className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors duration-300 ${
               scrolled
-                ? 'border-[#151412]/20 bg-[#151412] text-[#F7F5F0]'
+                ? 'border-obsidian/20 bg-obsidian text-alabaster'
                 : 'border-white/30 bg-white/10 backdrop-blur-md text-white'
             }`}
           >
@@ -51,14 +51,14 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           <div className="flex flex-col leading-none">
             <span
               className={`font-serif text-xl sm:text-2xl tracking-[0.18em] font-medium transition-colors ${
-                scrolled ? 'text-[#151412]' : 'text-white'
+                scrolled ? 'text-obsidian' : 'text-white'
               }`}
             >
               {siteConfig.brandName}
             </span>
             <span
               className={`text-[9px] tracking-[0.28em] uppercase mt-1 transition-colors ${
-                scrolled ? 'text-[#6E675E]' : 'text-white/70'
+                scrolled ? 'text-stone-muted' : 'text-white/70'
               }`}
             >
               Dijital Katalog
@@ -72,9 +72,9 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             <a
               key={item.href}
               href={item.href}
-              className={`text-xs uppercase tracking-[0.16em] font-medium transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:w-0 hover:after:w-full after:transition-all after:duration-300 ${
+              className={`text-xs uppercase tracking-[0.16em] font-medium transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-px after:w-0 hover:after:w-full after:transition-all after:duration-300 ${
                 scrolled
-                  ? 'text-[#151412]/80 hover:text-[#151412] after:bg-[#9C7248]'
+                  ? 'text-obsidian/80 hover:text-obsidian after:bg-bronze'
                   : 'text-white/85 hover:text-white after:bg-white'
               }`}
             >
@@ -90,7 +90,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             onClick={onOpenSearch}
             className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs tracking-wide transition-all cursor-pointer border ${
               scrolled
-                ? 'border-[#151412]/15 bg-white/80 hover:bg-white text-[#151412]'
+                ? 'border-obsidian/15 bg-white/80 hover:bg-white text-obsidian'
                 : 'border-white/25 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white'
             }`}
             aria-label="Katalogda Ara"
@@ -99,7 +99,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             <span className="hidden sm:inline">Model veya m² Ara</span>
             <kbd
               className={`hidden md:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded ${
-                scrolled ? 'bg-[#ECE7DD] text-[#6E675E]' : 'bg-white/15 text-white/80'
+                scrolled ? 'bg-limestone text-stone-muted' : 'bg-white/15 text-white/80'
               }`}
             >
               ⌘K
@@ -110,8 +110,8 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             href="#iletisim"
             className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium transition-all ${
               scrolled
-                ? 'bg-[#151412] text-[#F7F5F0] hover:bg-[#9C7248]'
-                : 'bg-white text-[#151412] hover:bg-[#ECE7DD]'
+                ? 'bg-obsidian text-alabaster hover:bg-bronze'
+                : 'bg-white text-obsidian hover:bg-limestone'
             }`}
           >
             Bilgi Al
@@ -123,7 +123,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             onClick={() => setMobileOpen((v) => !v)}
             className={`lg:hidden p-2 rounded-full border transition-colors cursor-pointer ${
               scrolled
-                ? 'border-[#151412]/15 text-[#151412] bg-white/80'
+                ? 'border-obsidian/15 text-obsidian bg-white/80'
                 : 'border-white/25 text-white bg-white/10 backdrop-blur-md'
             }`}
             aria-label="Menüyü Aç"
@@ -135,17 +135,17 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#F7F5F0] border-b border-[#151412]/10 px-6 py-6 shadow-xl">
+        <div className="lg:hidden bg-alabaster border-b border-obsidian/10 px-6 py-6 shadow-xl">
           <nav className="flex flex-col gap-4">
             {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-sm uppercase tracking-[0.16em] font-medium text-[#151412] py-2 border-b border-[#151412]/8 flex items-center justify-between"
+                className="text-sm uppercase tracking-[0.16em] font-medium text-obsidian py-2 border-b border-obsidian/8 flex items-center justify-between"
               >
                 {item.label}
-                <ArrowUpRight className="w-4 h-4 text-[#9C7248]" />
+                <ArrowUpRight className="w-4 h-4 text-bronze" />
               </a>
             ))}
           </nav>

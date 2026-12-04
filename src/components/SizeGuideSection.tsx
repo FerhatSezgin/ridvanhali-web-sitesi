@@ -62,19 +62,19 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
   return (
     <section
       id="olcu-rehberi"
-      className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 max-w-[1400px] mx-auto border-t border-[#151412]/10"
+      className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 max-w-350 mx-auto border-t border-obsidian/10"
     >
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
         <div>
-          <span className="text-[11px] uppercase tracking-[0.26em] text-[#9C7248] font-semibold">
+          <span className="text-[11px] uppercase tracking-[0.26em] text-bronze font-semibold">
             03 / Ölçü & Metrekare Rehberi
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#151412] mt-3 leading-[1.03]">
-            Odanıza en doğru <span className="italic font-light text-[#6E675E]">m² ölçüsünü bulun.</span>
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-obsidian mt-3 leading-[1.03]">
+            Odanıza en doğru <span className="italic font-light text-stone-muted">m² ölçüsünü bulun.</span>
           </h2>
         </div>
-        <p className="max-w-md text-sm text-[#6E675E] leading-relaxed">
+        <p className="max-w-md text-sm text-stone-muted leading-relaxed">
           Halı sektöründe “6 m²” veya “4 m²” olarak anılan standart ölçülerin gerçek santimetre ve
           metrekare karşılıklarını inceleyin ya da kendi alanınızı saniyeler içinde hesaplayın.
         </p>
@@ -83,7 +83,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
       {/* Top Interactive Split: Architectural Floorplan + Live m² Calculator */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-12">
         {/* Left: Visual Floorplan Schematic */}
-        <div className="lg:col-span-7 rounded-3xl bg-white border border-[#151412]/10 p-6 sm:p-8 flex flex-col justify-between">
+        <div className="lg:col-span-7 rounded-3xl bg-white border border-obsidian/10 p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap gap-2 mb-6">
               {ROOM_PRESETS.map((preset) => {
@@ -95,8 +95,8 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
                     onClick={() => setActiveRoom(preset)}
                     className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#151412] text-[#F7F5F0]'
-                        : 'bg-[#F7F5F0] text-[#6E675E] hover:bg-[#ECE7DD] hover:text-[#151412]'
+                        ? 'bg-obsidian text-alabaster'
+                        : 'bg-alabaster text-stone-muted hover:bg-limestone hover:text-obsidian'
                     }`}
                   >
                     {preset.label}
@@ -106,10 +106,10 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
             </div>
 
             {/* Minimal Architectural SVG Floorplan */}
-            <div className="rounded-2xl bg-[#F7F5F0] border border-[#151412]/8 p-6 sm:p-8 flex items-center justify-center">
+            <div className="rounded-2xl bg-alabaster border border-obsidian/8 p-6 sm:p-8 flex items-center justify-center">
               <svg
                 viewBox="0 0 420 230"
-                className="w-full max-w-[420px] h-auto"
+                className="w-full max-w-105 h-auto"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
@@ -226,17 +226,17 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-[#151412]/8">
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-obsidian/8">
             <div>
               <div className="flex items-center gap-2.5">
-                <span className="font-mono text-sm font-semibold text-[#151412]">
+                <span className="font-mono text-sm font-semibold text-obsidian">
                   {activeRoom.size}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#ECE7DD] font-mono text-xs text-[#9C7248] font-semibold">
+                <span className="px-2.5 py-0.5 rounded-full bg-limestone font-mono text-xs text-bronze font-semibold">
                   {activeRoom.m2}
                 </span>
               </div>
-              <p className="text-xs text-[#6E675E] mt-1.5 max-w-lg leading-relaxed">
+              <p className="text-xs text-stone-muted mt-1.5 max-w-lg leading-relaxed">
                 {activeRoom.note}
               </p>
             </div>
@@ -246,7 +246,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
                 onFilterBySizeClass(activeRoom.sizeClass);
                 document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#151412] text-[#F7F5F0] text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#9C7248] transition-colors shrink-0 cursor-pointer self-start sm:self-center"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.14em] font-medium hover:bg-bronze transition-colors shrink-0 cursor-pointer self-start sm:self-center"
             >
               Bu Ölçüdeki Halılar
               <ArrowRight className="w-3.5 h-3.5" />
@@ -255,9 +255,9 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
         </div>
 
         {/* Right: Live Custom m² Calculator */}
-        <div className="lg:col-span-5 rounded-3xl bg-[#151412] text-[#F7F5F0] p-6 sm:p-8 flex flex-col justify-between">
+        <div className="lg:col-span-5 rounded-3xl bg-obsidian text-alabaster p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 text-[#E4CFAF] text-[11px] uppercase tracking-[0.22em] font-semibold">
+            <div className="flex items-center gap-2 text-champagne text-[11px] uppercase tracking-[0.22em] font-semibold">
               <Calculator className="w-4 h-4" />
               Canlı m² Hesaplayıcı
             </div>
@@ -269,7 +269,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
               <div>
                 <div className="flex justify-between text-xs mb-2">
                   <span className="text-white/70">En (Genişlik)</span>
-                  <span className="font-mono text-[#E4CFAF] font-semibold">{calcWidth} cm</span>
+                  <span className="font-mono text-champagne font-semibold">{calcWidth} cm</span>
                 </div>
                 <input
                   type="range"
@@ -278,14 +278,14 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
                   step={10}
                   value={calcWidth}
                   onChange={(e) => setCalcWidth(Number(e.target.value))}
-                  className="w-full accent-[#E4CFAF] cursor-pointer"
+                  className="w-full accent-champagne cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-xs mb-2">
                   <span className="text-white/70">Boy (Uzunluk)</span>
-                  <span className="font-mono text-[#E4CFAF] font-semibold">{calcLength} cm</span>
+                  <span className="font-mono text-champagne font-semibold">{calcLength} cm</span>
                 </div>
                 <input
                   type="range"
@@ -294,7 +294,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
                   step={10}
                   value={calcLength}
                   onChange={(e) => setCalcLength(Number(e.target.value))}
-                  className="w-full accent-[#E4CFAF] cursor-pointer"
+                  className="w-full accent-champagne cursor-pointer"
                 />
               </div>
             </div>
@@ -306,7 +306,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
               <span className="text-xs uppercase tracking-[0.16em] text-white/60">
                 Hesaplanan Alan
               </span>
-              <span className="font-mono text-4xl text-[#E4CFAF] font-medium tabular-nums">
+              <span className="font-mono text-4xl text-champagne font-medium tabular-nums">
                 {formatM2(calcArea)}
               </span>
             </div>
@@ -319,7 +319,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
                 <span className="font-mono text-sm font-semibold text-white">
                   {recommendedSize.label} ({formatM2(recommendedSize.areaM2)})
                 </span>
-                <span className="text-xs text-[#E4CFAF]">{recommendedSize.commonName}</span>
+                <span className="text-xs text-champagne">{recommendedSize.commonName}</span>
               </div>
             </div>
 
@@ -329,7 +329,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
                 onFilterBySizeClass(recommendedSize.sizeClass);
                 document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#F7F5F0] text-[#151412] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#E4CFAF] transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-alabaster text-obsidian text-xs uppercase tracking-[0.16em] font-semibold hover:bg-champagne transition-colors cursor-pointer"
             >
               Önerilen Ölçüdeki Modelleri Listele
               <ArrowRight className="w-4 h-4" />
@@ -339,15 +339,15 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
       </div>
 
       {/* Complete Standard Turkish Rug Size Table */}
-      <div className="rounded-3xl bg-white border border-[#151412]/10 overflow-hidden">
-        <div className="px-6 sm:px-8 py-5 border-b border-[#151412]/10 flex items-center justify-between">
+      <div className="rounded-3xl bg-white border border-obsidian/10 overflow-hidden">
+        <div className="px-6 sm:px-8 py-5 border-b border-obsidian/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Ruler className="w-4 h-4 text-[#9C7248]" />
-            <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-[#151412]">
+            <Ruler className="w-4 h-4 text-bronze" />
+            <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-obsidian">
               Standart Halı Ebatları & Metrekare Tablosu
             </h3>
           </div>
-          <span className="hidden sm:inline text-xs text-[#6E675E]">
+          <span className="hidden sm:inline text-xs text-stone-muted">
             Filtrelemek için herhangi bir ölçü satırına tıklayın
           </span>
         </div>
@@ -355,7 +355,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#151412]/8 bg-[#F7F5F0]/70 text-[11px] uppercase tracking-[0.16em] text-[#6E675E]">
+              <tr className="border-b border-obsidian/8 bg-alabaster/70 text-[11px] uppercase tracking-[0.16em] text-stone-muted">
                 <th className="py-3.5 px-6 font-medium">Ölçü (cm)</th>
                 <th className="py-3.5 px-6 font-medium">Net Alan (m²)</th>
                 <th className="py-3.5 px-6 font-medium">Sektör Karşılığı</th>
@@ -363,7 +363,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
                 <th className="py-3.5 px-6 font-medium text-right">Katalog</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#151412]/8 text-sm">
+            <tbody className="divide-y divide-obsidian/8 text-sm">
               {STANDARD_SIZES.map((sz) => (
                 <tr
                   key={sz.id}
@@ -371,22 +371,22 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
                     onFilterBySizeClass(sz.sizeClass);
                     document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="hover:bg-[#F7F5F0] transition-colors cursor-pointer group"
+                  className="hover:bg-alabaster transition-colors cursor-pointer group"
                 >
-                  <td className="py-4 px-6 font-mono font-semibold text-[#151412] tabular-nums whitespace-nowrap">
+                  <td className="py-4 px-6 font-mono font-semibold text-obsidian tabular-nums whitespace-nowrap">
                     {sz.label}
                   </td>
-                  <td className="py-4 px-6 font-mono font-semibold text-[#9C7248] tabular-nums whitespace-nowrap">
+                  <td className="py-4 px-6 font-mono font-semibold text-bronze tabular-nums whitespace-nowrap">
                     {formatM2(sz.areaM2)}
                   </td>
-                  <td className="py-4 px-6 font-medium text-[#151412] whitespace-nowrap">
+                  <td className="py-4 px-6 font-medium text-obsidian whitespace-nowrap">
                     {sz.commonName}
                   </td>
-                  <td className="py-4 px-6 text-xs text-[#6E675E] hidden md:table-cell">
+                  <td className="py-4 px-6 text-xs text-stone-muted hidden md:table-cell">
                     {sz.roomFit}
                   </td>
                   <td className="py-4 px-6 text-right">
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#151412] group-hover:text-[#9C7248] transition-colors whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-obsidian group-hover:text-bronze transition-colors whitespace-nowrap">
                       Modelleri Gör
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>

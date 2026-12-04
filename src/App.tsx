@@ -49,7 +49,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#151412]">
+    <div className="min-h-screen bg-alabaster text-obsidian">
       <Navbar onOpenSearch={() => setSearchOpen(true)} />
 
       <main>

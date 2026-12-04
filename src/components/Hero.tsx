@@ -9,7 +9,7 @@ export function Hero({ onSelectCollection }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative min-h-[96vh] w-full flex flex-col justify-end overflow-hidden bg-[#151412] text-white"
+      className="relative min-h-[96vh] w-full flex flex-col justify-end overflow-hidden bg-obsidian text-white"
     >
       {/* Full-bleed editorial background */}
       <div className="absolute inset-0">
@@ -21,12 +21,12 @@ export function Hero({ onSelectCollection }: HeroProps) {
           alt="Rıdvan Halı Modern Salon Koleksiyonu"
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#151412] via-[#151412]/45 to-[#151412]/30" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#151412]/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-obsidian via-obsidian/45 to-obsidian/30" />
+        <div className="absolute inset-0 bg-linear-to-r from-obsidian/70 via-transparent to-transparent" />
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-36 pb-10 sm:pb-14">
+      <div className="relative z-10 max-w-350 w-full mx-auto px-5 sm:px-8 lg:px-12 pt-36 pb-10 sm:pb-14">
         <div className="grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
             <motion.div
@@ -35,7 +35,7 @@ export function Hero({ onSelectCollection }: HeroProps) {
               transition={{ duration: 0.7, delay: 0.15 }}
               className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md text-[11px] uppercase tracking-[0.22em] text-white/90 mb-7"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C89B6E]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-warm-gold" />
               2026 Dijital Halı Kataloğu
             </motion.div>
 
@@ -43,10 +43,10 @@ export function Hero({ onSelectCollection }: HeroProps) {
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] leading-[0.98] font-normal tracking-[-0.015em] text-[#F7F5F0]"
+              className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] leading-[0.98] font-normal tracking-[-0.015em] text-alabaster"
             >
               Mekânın dokusunu <br />
-              <span className="italic font-light text-[#E4CFAF]">yeniden tanımlayan</span> halılar.
+              <span className="italic font-light text-champagne">yeniden tanımlayan</span> halılar.
             </motion.h1>
 
             <motion.p
@@ -69,7 +69,7 @@ export function Hero({ onSelectCollection }: HeroProps) {
             >
               <a
                 href="#katalog"
-                className="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#F7F5F0] text-[#151412] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E4CFAF] transition-colors"
+                className="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-alabaster text-obsidian text-xs uppercase tracking-[0.18em] font-semibold hover:bg-champagne transition-colors"
               >
                 Kataloğu Keşfet
                 <ArrowDownRight className="w-4 h-4" />
@@ -78,7 +78,7 @@ export function Hero({ onSelectCollection }: HeroProps) {
                 href="#olcu-rehberi"
                 className="inline-flex items-center gap-2.5 px-6 py-4 rounded-full border border-white/25 bg-white/8 backdrop-blur-md text-white text-xs uppercase tracking-[0.18em] font-medium hover:bg-white/15 transition-colors"
               >
-                <Ruler className="w-4 h-4 text-[#E4CFAF]" />
+                <Ruler className="w-4 h-4 text-champagne" />
                 m² & Ölçü Hesapla
               </a>
             </motion.div>
@@ -91,10 +91,10 @@ export function Hero({ onSelectCollection }: HeroProps) {
             transition={{ duration: 0.85, delay: 0.6 }}
             className="lg:col-span-4 hidden sm:block"
           >
-            <div className="rounded-2xl border border-white/15 bg-[#151412]/65 backdrop-blur-xl p-6">
+            <div className="rounded-2xl border border-white/15 bg-obsidian/65 backdrop-blur-xl p-6">
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-white/60 mb-4">
                 <span>Öne Çıkan Seriler</span>
-                <span className="font-mono text-[#E4CFAF]">04 Seri</span>
+                <span className="font-mono text-champagne">04 Seri</span>
               </div>
               <div className="divide-y divide-white/10">
                 {[
@@ -112,12 +112,12 @@ export function Hero({ onSelectCollection }: HeroProps) {
                     }}
                     className="w-full py-3 flex items-center justify-between text-left group cursor-pointer"
                   >
-                    <span className="font-serif text-lg text-white group-hover:text-[#E4CFAF] transition-colors">
+                    <span className="font-serif text-lg text-white group-hover:text-champagne transition-colors">
                       {c.name}
                     </span>
                     <span className="flex items-center gap-2 text-xs text-white/60 font-mono">
                       {c.meta}
-                      <ArrowDownRight className="w-3.5 h-3.5 opacity-60 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-[#E4CFAF] transition-all" />
+                      <ArrowDownRight className="w-3.5 h-3.5 opacity-60 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-champagne transition-all" />
                     </span>
                   </button>
                 ))}
@@ -134,28 +134,28 @@ export function Hero({ onSelectCollection }: HeroProps) {
           className="mt-12 pt-6 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs"
         >
           <div className="flex items-start gap-3">
-            <Ruler className="w-4 h-4 text-[#E4CFAF] shrink-0 mt-0.5" />
+            <Ruler className="w-4 h-4 text-champagne shrink-0 mt-0.5" />
             <div>
               <div className="font-mono text-white text-sm">1,20 – 8,16 m²</div>
               <div className="text-white/55 mt-0.5">8 Standart Ölçü & Özel Kesim</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Layers className="w-4 h-4 text-[#E4CFAF] shrink-0 mt-0.5" />
+            <Layers className="w-4 h-4 text-champagne shrink-0 mt-0.5" />
             <div>
               <div className="font-mono text-white text-sm">%100 Pamuk Taban</div>
               <div className="text-white/55 mt-0.5">Yerden Isıtmaya Tam Uyum</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Compass className="w-4 h-4 text-[#E4CFAF] shrink-0 mt-0.5" />
+            <Compass className="w-4 h-4 text-champagne shrink-0 mt-0.5" />
             <div>
               <div className="font-mono text-white text-sm">1.400.000’e Varan</div>
               <div className="text-white/55 mt-0.5">Yüksek Nokta / m² Sıklığı</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <span className="w-4 h-4 rounded-full border border-[#E4CFAF]/60 flex items-center justify-center text-[9px] text-[#E4CFAF] shrink-0 mt-0.5">
+            <span className="w-4 h-4 rounded-full border border-champagne/60 flex items-center justify-center text-[9px] text-champagne shrink-0 mt-0.5">
               ✓
             </span>
             <div>

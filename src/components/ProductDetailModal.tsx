@@ -89,7 +89,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 bg-[#151412]/72 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 lg:p-8"
+        className="fixed inset-0 z-50 bg-obsidian/72 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 lg:p-8"
         onClick={onClose}
       >
         <motion.div
@@ -98,20 +98,20 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
           exit={{ opacity: 0, y: 20, scale: 0.98 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-[1260px] h-full sm:h-[92vh] bg-[#F7F5F0] sm:rounded-3xl overflow-hidden shadow-2xl border border-[#151412]/15 grid grid-cols-1 lg:grid-cols-12"
+          className="relative w-full max-w-315 h-full sm:h-[92vh] bg-alabaster sm:rounded-3xl overflow-hidden shadow-2xl border border-obsidian/15 grid grid-cols-1 lg:grid-cols-12"
         >
           {/* Floating Close Button */}
           <button
             type="button"
             onClick={onClose}
             aria-label="Detayı Kapat"
-            className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/90 hover:bg-[#151412] text-[#151412] hover:text-white border border-[#151412]/15 flex items-center justify-center transition-colors shadow-md cursor-pointer"
+            className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/90 hover:bg-obsidian text-obsidian hover:text-white border border-obsidian/15 flex items-center justify-center transition-colors shadow-md cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
           {/* LEFT: Visual Gallery */}
-          <div className="lg:col-span-5 bg-[#ECE7DD] relative flex flex-col justify-between overflow-hidden min-h-[340px] lg:min-h-full">
+          <div className="lg:col-span-5 bg-limestone relative flex flex-col justify-between overflow-hidden min-h-85 lg:min-h-full">
             <div className="relative flex-1 overflow-hidden">
               <img
                 src={activePhoto === 'main' ? product.image : product.detailImage}
@@ -121,17 +121,17 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                   zoomed ? 'scale-150 cursor-zoom-out' : 'scale-100'
                 }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#151412]/45 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-linear-to-t from-obsidian/45 via-transparent to-transparent pointer-events-none" />
 
               {/* Top left code pill */}
               <div className="absolute top-5 left-5 flex items-center gap-2">
-                <span className="px-3 py-1.5 rounded-full bg-[#151412]/75 backdrop-blur-md text-white font-mono text-xs">
+                <span className="px-3 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-md text-white font-mono text-xs">
                   {product.code}
                 </span>
                 <button
                   type="button"
                   onClick={() => setZoomed((z) => !z)}
-                  className="p-2 rounded-full bg-white/85 backdrop-blur-md text-[#151412] hover:bg-white transition-colors cursor-pointer"
+                  className="p-2 rounded-full bg-white/85 backdrop-blur-md text-obsidian hover:bg-white transition-colors cursor-pointer"
                   title={zoomed ? 'Uzaklaştır' : 'Dokuyu Yakınlaştır'}
                 >
                   {zoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
@@ -140,7 +140,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
 
             {/* Bottom Photo Switcher Strip */}
-            <div className="p-4 bg-[#151412]/90 backdrop-blur-md text-white flex items-center justify-between gap-3">
+            <div className="p-4 bg-obsidian/90 backdrop-blur-md text-white flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -150,7 +150,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                   }}
                   className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                     activePhoto === 'main'
-                      ? 'bg-white text-[#151412]'
+                      ? 'bg-white text-obsidian'
                       : 'bg-white/10 text-white/75 hover:bg-white/20'
                   }`}
                 >
@@ -164,7 +164,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                   }}
                   className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                     activePhoto === 'detail'
-                      ? 'bg-white text-[#151412]'
+                      ? 'bg-white text-obsidian'
                       : 'bg-white/10 text-white/75 hover:bg-white/20'
                   }`}
                 >
@@ -172,7 +172,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 </button>
               </div>
 
-              <span className="hidden sm:inline font-mono text-[11px] text-[#E4CFAF]">
+              <span className="hidden sm:inline font-mono text-[11px] text-champagne">
                 {product.specs.pileHeightMm} mm Hav
               </span>
             </div>
@@ -183,29 +183,29 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             {/* Header Info */}
             <div className="pr-10">
               <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                <span className="text-[11px] uppercase tracking-[0.22em] text-[#9C7248] font-semibold">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-bronze font-semibold">
                   {product.collectionName} Koleksiyonu
                 </span>
-                <span className="text-[#151412]/25">•</span>
-                <span className="text-xs text-[#6E675E]">{product.colorFamily}</span>
+                <span className="text-obsidian/25">•</span>
+                <span className="text-xs text-stone-muted">{product.colorFamily}</span>
               </div>
 
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#151412] leading-[1.05]">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-obsidian leading-[1.05]">
                 {product.name}
               </h2>
-              <p className="mt-3 text-sm text-[#6E675E] leading-relaxed">{product.description}</p>
+              <p className="mt-3 text-sm text-stone-muted leading-relaxed">{product.description}</p>
 
               {/* Color Swatches + Room Tags */}
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] uppercase tracking-wider text-[#6E675E]">Renkler:</span>
+                  <span className="text-[11px] uppercase tracking-wider text-stone-muted">Renkler:</span>
                   {product.colors.map((c) => (
                     <span
                       key={c.name}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#151412]/10 text-[11px] text-[#151412]"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-obsidian/10 text-[11px] text-obsidian"
                     >
                       <span
-                        className="w-2.5 h-2.5 rounded-full border border-[#151412]/20"
+                        className="w-2.5 h-2.5 rounded-full border border-obsidian/20"
                         style={{ backgroundColor: c.hex }}
                       />
                       {c.name}
@@ -216,11 +216,11 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
 
             {/* Interactive Ebat & Metrekare (m²) Selector */}
-            <div className="rounded-2xl bg-white border border-[#151412]/10 p-5 sm:p-6">
+            <div className="rounded-2xl bg-white border border-obsidian/10 p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
-                  <Ruler className="w-4 h-4 text-[#9C7248]" />
-                  <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-[#151412]">
+                  <Ruler className="w-4 h-4 text-bronze" />
+                  <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-obsidian">
                     Ölçü & Metrekare (m²) Seçenekleri
                   </h3>
                 </div>
@@ -230,8 +230,8 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                     onClick={() => setUseCustomRunner((v) => !v)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
                       useCustomRunner
-                        ? 'bg-[#9C7248] text-white'
-                        : 'bg-[#F7F5F0] text-[#9C7248] hover:bg-[#ECE7DD]'
+                        ? 'bg-bronze text-white'
+                        : 'bg-alabaster text-bronze hover:bg-limestone'
                     }`}
                   >
                     <Scissors className="w-3 h-3" />
@@ -252,8 +252,8 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                           onClick={() => setSelectedSizeId(sz.id)}
                           className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                             active
-                              ? 'bg-[#151412] border-[#151412] text-white shadow-md'
-                              : 'bg-[#F7F5F0]/70 border-[#151412]/10 text-[#151412] hover:border-[#9C7248]'
+                              ? 'bg-obsidian border-obsidian text-white shadow-md'
+                              : 'bg-alabaster/70 border-obsidian/10 text-obsidian hover:border-bronze'
                           }`}
                         >
                           <div className="font-mono text-xs font-semibold tabular-nums">
@@ -261,14 +261,14 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                           </div>
                           <div
                             className={`font-mono text-[11px] mt-1 tabular-nums ${
-                              active ? 'text-[#E4CFAF]' : 'text-[#9C7248]'
+                              active ? 'text-champagne' : 'text-bronze'
                             }`}
                           >
                             {formatM2(sz.areaM2)}
                           </div>
                           <div
                             className={`text-[10px] mt-0.5 truncate ${
-                              active ? 'text-white/70' : 'text-[#6E675E]'
+                              active ? 'text-white/70' : 'text-stone-muted'
                             }`}
                           >
                             {sz.commonName}
@@ -279,17 +279,17 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                   </div>
 
                   {selectedSize && (
-                    <div className="mt-4 p-4 rounded-xl bg-[#F7F5F0] border border-[#151412]/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="mt-4 p-4 rounded-xl bg-alabaster border border-obsidian/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
-                        <div className="text-xs font-semibold text-[#151412]">
+                        <div className="text-xs font-semibold text-obsidian">
                           Seçili Ölçü:{' '}
-                          <span className="font-mono text-[#9C7248]">
+                          <span className="font-mono text-bronze">
                             {selectedSize.label} — {formatM2(selectedSize.areaM2)}
                           </span>
                         </div>
-                        <p className="text-xs text-[#6E675E] mt-1">{selectedSize.roomFit}</p>
+                        <p className="text-xs text-stone-muted mt-1">{selectedSize.roomFit}</p>
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-white border border-[#151412]/10 font-mono text-xs font-semibold text-[#151412] shrink-0 self-start sm:self-center">
+                      <span className="px-3 py-1 rounded-full bg-white border border-obsidian/10 font-mono text-xs font-semibold text-obsidian shrink-0 self-start sm:self-center">
                         {selectedSize.commonName}
                       </span>
                     </div>
@@ -297,18 +297,18 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 </>
               ) : (
                 /* Custom Cut Runner Calculator */
-                <div className="p-4 rounded-xl bg-[#F7F5F0] border border-[#9C7248]/30 space-y-4">
+                <div className="p-4 rounded-xl bg-alabaster border border-bronze/30 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#151412]">
+                    <span className="text-xs font-semibold text-obsidian">
                       Özel Kesme Yolluk Alan Hesabı
                     </span>
-                    <span className="font-mono text-base font-semibold text-[#9C7248] tabular-nums">
+                    <span className="font-mono text-base font-semibold text-bronze tabular-nums">
                       {formatM2(customAreaM2)}
                     </span>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-[11px] text-[#6E675E] block mb-1.5">
+                      <label className="text-[11px] text-stone-muted block mb-1.5">
                         Yolluk Eni (Standart Rulo)
                       </label>
                       <div className="grid grid-cols-2 gap-2">
@@ -319,8 +319,8 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                             onClick={() => setCustomWidth(w)}
                             className={`py-2 rounded-lg font-mono text-xs border cursor-pointer ${
                               customWidth === w
-                                ? 'bg-[#151412] text-white border-[#151412]'
-                                : 'bg-white text-[#151412] border-[#151412]/15'
+                                ? 'bg-obsidian text-white border-obsidian'
+                                : 'bg-white text-obsidian border-obsidian/15'
                             }`}
                           >
                             {w} cm En
@@ -329,9 +329,9 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                       </div>
                     </div>
                     <div>
-                      <label className="text-[11px] text-[#6E675E] flex justify-between mb-1.5">
+                      <label className="text-[11px] text-stone-muted flex justify-between mb-1.5">
                         <span>İstenen Boy (cm)</span>
-                        <span className="font-mono font-semibold text-[#151412]">
+                        <span className="font-mono font-semibold text-obsidian">
                           {customLength} cm ({(customLength / 100).toFixed(2).replace('.', ',')} m)
                         </span>
                       </label>
@@ -342,12 +342,12 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                         step={10}
                         value={customLength}
                         onChange={(e) => setCustomLength(Number(e.target.value))}
-                        className="w-full accent-[#9C7248] cursor-pointer"
+                        className="w-full accent-bronze cursor-pointer"
                       />
                     </div>
                   </div>
-                  <p className="text-[11px] text-[#6E675E]">
-                    Seçilen ölçü: <strong className="text-[#151412]">{customWidth} × {customLength} cm</strong>.
+                  <p className="text-[11px] text-stone-muted">
+                    Seçilen ölçü: <strong className="text-obsidian">{customWidth} × {customLength} cm</strong>.
                     Kesim sonrası kenar overlok veya saçak uygulaması atölyemizde yapılmaktadır.
                   </p>
                 </div>
@@ -356,8 +356,8 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
 
             {/* Technical Specifications Grid */}
             <div>
-              <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-[#151412] mb-4 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#9C7248]" />
+              <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-obsidian mb-4 flex items-center gap-2">
+                <Layers className="w-4 h-4 text-bronze" />
                 Teknik Özellikler
               </h3>
 
@@ -372,12 +372,12 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="p-3.5 rounded-xl bg-white border border-[#151412]/8"
+                    className="p-3.5 rounded-xl bg-white border border-obsidian/8"
                   >
-                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#6E675E]">
+                    <div className="text-[10px] uppercase tracking-[0.14em] text-stone-muted">
                       {item.label}
                     </div>
-                    <div className="text-xs sm:text-[13px] font-semibold text-[#151412] mt-1 leading-snug">
+                    <div className="text-xs sm:text-[13px] font-semibold text-obsidian mt-1 leading-snug">
                       {item.value}
                     </div>
                   </div>
@@ -387,26 +387,26 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               {/* Capability Badges */}
               <div className="mt-4 flex flex-wrap gap-2">
                 {product.specs.underfloorHeating && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECE7DD]/80 text-[#151412] text-[11px] font-medium">
-                    <Flame className="w-3.5 h-3.5 text-[#9C7248]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                    <Flame className="w-3.5 h-3.5 text-bronze" />
                     Yerden Isıtmaya Uygun
                   </span>
                 )}
                 {product.specs.dustFree && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECE7DD]/80 text-[#151412] text-[11px] font-medium">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#9C7248]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                    <ShieldCheck className="w-3.5 h-3.5 text-bronze" />
                     Tozumaz & Antialerjik
                   </span>
                 )}
                 {product.specs.robotVacuum && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECE7DD]/80 text-[#151412] text-[11px] font-medium">
-                    <Sparkles className="w-3.5 h-3.5 text-[#9C7248]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                    <Sparkles className="w-3.5 h-3.5 text-bronze" />
                     Robot Süpürge Uyumlu
                   </span>
                 )}
                 {product.specs.easyClean && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECE7DD]/80 text-[#151412] text-[11px] font-medium">
-                    <Check className="w-3.5 h-3.5 text-[#9C7248]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                    <Check className="w-3.5 h-3.5 text-bronze" />
                     Kolay Temizlenebilir
                   </span>
                 )}
@@ -414,12 +414,12 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
 
             {/* Care & Usage Notes */}
-            <div className="rounded-2xl bg-[#ECE7DD]/55 border border-[#151412]/8 p-5">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-[#151412] mb-2.5">
-                <Info className="w-4 h-4 text-[#9C7248]" />
+            <div className="rounded-2xl bg-limestone/55 border border-obsidian/8 p-5">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-obsidian mb-2.5">
+                <Info className="w-4 h-4 text-bronze" />
                 Kullanım & Bakım Bilgisi
               </div>
-              <ul className="space-y-1.5 text-xs text-[#6E675E] leading-relaxed list-disc pl-4">
+              <ul className="space-y-1.5 text-xs text-stone-muted leading-relaxed list-disc pl-4">
                 {product.careInstructions.map((tip, i) => (
                   <li key={i}>{tip}</li>
                 ))}
@@ -432,7 +432,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-[#151412] text-[#F7F5F0] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#9C7248] transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.16em] font-semibold hover:bg-bronze transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 Bu Ölçü İçin WhatsApp’tan Bilgi Al
@@ -440,7 +440,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               <button
                 type="button"
                 onClick={copySummary}
-                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-white border border-[#151412]/15 text-xs uppercase tracking-[0.14em] font-medium text-[#151412] hover:border-[#9C7248] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-white border border-obsidian/15 text-xs uppercase tracking-[0.14em] font-medium text-obsidian hover:border-bronze transition-colors cursor-pointer"
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
                 {copied ? 'Kopyalandı' : 'Kodu Kopyala'}
