@@ -400,3 +400,4 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
     </section>
   );
 }
+

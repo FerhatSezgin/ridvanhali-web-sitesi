@@ -439,3 +439,4 @@ export function getSizesForProduct(product: RugProduct): RugSize[] {
     .map((id) => STANDARD_SIZES.find((s) => s.id === id))
     .filter((s): s is RugSize => Boolean(s));
 }
+

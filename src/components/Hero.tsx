@@ -168,3 +168,4 @@ export function Hero({ onSelectCollection }: HeroProps) {
     </section>
   );
 }
+
