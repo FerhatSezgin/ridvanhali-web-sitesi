@@ -14,7 +14,7 @@ export const siteConfig = {
     showroomAddress: 'Fevzi Çakmak, İstasyon Cd. No:422, 41700 Darıca/Kocaeli',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Fevzi+%C3%87akmak%2C+%C4%B0stasyon+Cd.+No%3A422%2C+41700+Dar%C4%B1ca%2FKocaeli',
-    workingHours: 'Pazartesi – Cumartesi: 09:30 – 19:30',
+    workingHours: 'Haftanın 7 Günü: 09:30 – 22:00',
     instagram: 'https://instagram.com',
   },
 } as const;
