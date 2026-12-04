@@ -17,7 +17,7 @@ export function Hero({ onSelectCollection }: HeroProps) {
           initial={{ scale: 1.07, opacity: 0.7 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-          src="/images/hero-salon.jpg"
+          src="./images/hero-salon.jpg"
           alt="Rıdvan Halı Modern Salon Koleksiyonu"
           className="w-full h-full object-cover object-center"
         />

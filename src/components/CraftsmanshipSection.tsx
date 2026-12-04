@@ -43,7 +43,7 @@ export function CraftsmanshipSection() {
           >
             <div className="rounded-3xl overflow-hidden border border-white/12 aspect-4/3 relative">
               <img
-                src="/images/craft-macro.jpg"
+                src="./images/craft-macro.jpg"
                 alt="Rıdvan Halı Dokuma Kalitesi ve Doğal Pamuk Saçak Detayı"
                 loading="lazy"
                 className="w-full h-full object-cover"

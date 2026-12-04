@@ -143,7 +143,7 @@ export const COLLECTIONS: RugCollection[] = [
     subtitle: 'Rölyef & İpeksi Minimalizm',
     description:
       'Yüksek ve alçak hav geçişleriyle oluşturulan heykelsi rölyef yüzeyler, doğal ışıkla birlikte mekânda sakin bir derinlik kurar.',
-    coverImage: '/images/lumina-ivory.jpg',
+    coverImage: './images/lumina-ivory.jpg',
     pileLabel: '11 mm Rölyef Hav',
     yarnShort: 'Akrilik & Viskon',
     highlight: '2026 İmza Koleksiyon',
@@ -154,7 +154,7 @@ export const COLLECTIONS: RugCollection[] = [
     subtitle: 'Mimari Geometri & Doğal Yün Dokusu',
     description:
       'Anadolu’nun zamansız geometrik dilini çağdaş mimari çizgiler ve sıcak toprak tonlarıyla yeniden yorumlayan yoğun dokuma serisi.',
-    coverImage: '/images/anatolia-terracotta.jpg',
+    coverImage: './images/anatolia-terracotta.jpg',
     pileLabel: '10 mm Yoğun Dokuma',
     yarnShort: 'Yün Tuşeli Akrilik',
     highlight: 'Yüksek Sıklık',
@@ -165,7 +165,7 @@ export const COLLECTIONS: RugCollection[] = [
     subtitle: 'Doğal Keten Hissi & Organik Doku',
     description:
       'İskandinav sadeliğini bukle dokumanın yumuşak ritmiyle buluşturan, tozumaz ve robot süpürge dostu yalın seri.',
-    coverImage: '/images/vela-oatmeal.jpg',
+    coverImage: './images/vela-oatmeal.jpg',
     pileLabel: '9 mm Bukle Doku',
     yarnShort: 'Özel Bukle & Pamuk',
     highlight: 'Tozumaz & Robot Uyumlu',
@@ -176,7 +176,7 @@ export const COLLECTIONS: RugCollection[] = [
     subtitle: 'Eskitme Zarafet & İnce İpek Parıltısı',
     description:
       'Klasik madalyon ve bordür mirasını modern yumuşak geçişlerle harmanlayan, zarif parlaklığa sahip çağdaş vintage koleksiyon.',
-    coverImage: '/images/siena-rose.jpg',
+    coverImage: './images/siena-rose.jpg',
     pileLabel: '8 mm İnce İpeksi Hav',
     yarnShort: 'Viskon & Triko Akrilik',
     highlight: 'Özel Kesme Yolluklu',
@@ -193,8 +193,8 @@ export const PRODUCTS: RugProduct[] = [
     tagline: 'Heykelsi rölyef konturlarla dingin salon atmosferi',
     description:
       'Fildişi, kaymak taşı ve şampanya beji tonlarında üç boyutlu oyma rölyef yapısıyla dokunan Lumina 101; geniş salonlarda ferah, mimari ve zamansız bir zemin kurgusu sunar. %100 doğal pamuk tabanı sayesinde yerden ısıtmalı zeminlere tam uyum sağlar.',
-    image: '/images/lumina-ivory.jpg',
-    detailImage: '/images/craft-macro.jpg',
+    image: './images/lumina-ivory.jpg',
+    detailImage: './images/craft-macro.jpg',
     colorFamily: 'Krem & Bej',
     colors: [
       { name: 'Fildişi', hex: '#F2ECE1' },
@@ -234,8 +234,8 @@ export const PRODUCTS: RugProduct[] = [
     tagline: 'Organik kemer formları ve fırçalanmış bronz yansımalar',
     description:
       'Sıcak kum ve bisküvi beji zemin üzerine modern mimari kemer dokunuşları ve zarif bronz-altın geçişleriyle tasarlandı. Işığın açısına göre ton değiştiren mat-kadife yüzeyiyle oturma ve yemek odalarına seçkin bir sıcaklık katar.',
-    image: '/images/lumina-sand.jpg',
-    detailImage: '/images/craft-macro.jpg',
+    image: './images/lumina-sand.jpg',
+    detailImage: './images/craft-macro.jpg',
     colorFamily: 'Krem & Bej',
     colors: [
       { name: 'Sıcak Kum', hex: '#DDD0BC' },
@@ -275,8 +275,8 @@ export const PRODUCTS: RugProduct[] = [
     tagline: 'Sıcak toprak tonlarında çağdaş Anadolu geometrisi',
     description:
       'Pişmiş toprak, yanık sienna, traverten kumu ve antrasit kontrastıyla güçlü bir karakter taşıyan Anatolia 202; doğal ahşap parke ve minimal mobilyalarla kusursuz bir görsel denge oluşturur. Yüksek yoğunluklu dokusuyla yoğun ayak trafiğine karşı üstün dayanıklılık sağlar.',
-    image: '/images/anatolia-terracotta.jpg',
-    detailImage: '/images/craft-macro.jpg',
+    image: './images/anatolia-terracotta.jpg',
+    detailImage: './images/craft-macro.jpg',
     colorFamily: 'Toprak & Terracotta',
     colors: [
       { name: 'Terrakota', hex: '#B46444' },
@@ -315,8 +315,8 @@ export const PRODUCTS: RugProduct[] = [
     tagline: 'Fildişi ve espresso siyahının zamansız grafik dengesi',
     description:
       'Modern mimarinin ızgara formundan ilham alan Anatolia 209, krem zemin üzerinde net espresso siyah çizgileriyle yemek odası ve modern salonlarda güçlü bir odak noktası yaratır. Kolay silinebilir yüzeyi sayesinde günlük kullanımda zahmetsizdir.',
-    image: '/images/anatolia-grid.jpg',
-    detailImage: '/images/craft-macro.jpg',
+    image: './images/anatolia-grid.jpg',
+    detailImage: './images/craft-macro.jpg',
     colorFamily: 'Antrasit & Siyah',
     colors: [
       { name: 'Sıcak Krem', hex: '#EDE6DA' },
@@ -356,8 +356,8 @@ export const PRODUCTS: RugProduct[] = [
     tagline: 'Ham keten dokunuşlu, antialerjik ve tozumaz İskandinav serisi',
     description:
       'Doğal yulaf, krem ve ham keten tonlarının sakin bukle ilmeklerle buluştuğu Vela 305; özellikle yatak odaları, bebek/çocuk odaları ve koridorlar için sıfır hav çıkarma ve robot süpürge uyumuyla tasarlanmıştır. Örgü saçak detayı ile zanaatkar bir son dokunuş sunar.',
-    image: '/images/vela-oatmeal.jpg',
-    detailImage: '/images/craft-macro.jpg',
+    image: './images/vela-oatmeal.jpg',
+    detailImage: './images/craft-macro.jpg',
     colorFamily: 'Krem & Bej',
     colors: [
       { name: 'Yulaf Kremi', hex: '#E8E0D2' },
@@ -396,8 +396,8 @@ export const PRODUCTS: RugProduct[] = [
     tagline: 'Yıkanmış klasik madalyon mirası ve ipeksi parlaklık',
     description:
       'Pudra terrakota, sıcak inci grisi ve antik fildişi renklerinin zarif eskitme efektiyle yorumlandığı Siena 408; ince 8 mm hav yüksekliği ve yüksek ilmek sıklığıyla el dokuması ipek halı hissini modern yaşam alanlarına taşır.',
-    image: '/images/siena-rose.jpg',
-    detailImage: '/images/craft-macro.jpg',
+    image: './images/siena-rose.jpg',
+    detailImage: './images/craft-macro.jpg',
     colorFamily: 'Gül & İnci',
     colors: [
       { name: 'Pudra Terrakota', hex: '#C68B7A' },
