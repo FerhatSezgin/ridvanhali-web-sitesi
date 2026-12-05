@@ -1,16 +1,22 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { COLLECTIONS, PRODUCTS } from '../data/catalog';
 
 interface CollectionsShowcaseProps {
   onSelectCollection: (collectionId: string) => void;
 }
 
+const INITIAL_VISIBLE = 4;
+
 export function CollectionsShowcase({ onSelectCollection }: CollectionsShowcaseProps) {
+  const [showAll, setShowAll] = useState(false);
+  const displayed = showAll ? COLLECTIONS : COLLECTIONS.slice(0, INITIAL_VISIBLE);
+
   return (
-    <section id="koleksiyonlar" className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 max-w-350 mx-auto">
+    <section id="koleksiyonlar" className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-350 mx-auto">
       {/* Section Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
         <div>
           <span className="text-[11px] uppercase tracking-[0.26em] text-bronze font-semibold">
             01 / Koleksiyonlar
@@ -19,77 +25,98 @@ export function CollectionsShowcase({ onSelectCollection }: CollectionsShowcaseP
             Her mekân için <span className="italic font-light text-stone-muted">özgün bir doku.</span>
           </h2>
         </div>
-        <p className="max-w-md text-sm text-stone-muted leading-relaxed">
-          Tuğra Halı, La Boutique, Rixos Home serilerinden özel kesim tasarım halılara ve tavşan
-          postuna kadar <strong className="text-obsidian">12 koleksiyonu</strong> seçerek katalogda anında filtreleyin.
-        </p>
+
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <p className="max-w-sm text-sm text-stone-muted leading-relaxed">
+            Bir seriyi seçerek <strong className="text-obsidian">146 modeli</strong> katalogda anında
+            filtreleyin.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white border border-obsidian/15 text-xs uppercase tracking-[0.14em] font-semibold text-obsidian hover:border-bronze hover:text-bronze transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
+          >
+            {showAll ? (
+              <>
+                Daha Az Göster
+                <ChevronUp className="w-4 h-4" />
+              </>
+            ) : (
+              <>
+                Tüm Koleksiyonlar ({COLLECTIONS.length})
+                <ChevronDown className="w-4 h-4" />
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Editorial 4-Column Collection Gallery */}
+      {/* Editorial 4-Column Collection Gallery — clean unobstructed covers */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-        {COLLECTIONS.map((col, idx) => {
+        {displayed.map((col, idx) => {
           const count = PRODUCTS.filter((p) => p.collectionId === col.id).length;
           return (
             <motion.button
               key={col.id}
               type="button"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: (idx % 4) * 0.06 }}
+              transition={{ duration: 0.45, delay: (idx % 4) * 0.05 }}
               onClick={() => {
                 onSelectCollection(col.id);
                 document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="group relative text-left rounded-2xl overflow-hidden bg-limestone border border-obsidian/8 flex flex-col cursor-pointer transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(21,20,18,0.10)]"
+              className="group relative text-left rounded-2xl overflow-hidden bg-white border border-obsidian/10 flex flex-col cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:border-bronze/50 hover:shadow-[0_24px_50px_rgba(21,20,18,0.09)]"
             >
-              {/* Image Container */}
-              <div className="relative aspect-3/4 w-full overflow-hidden">
+              {/* Clean Image — zero top badges so catalog headers never clash */}
+              <div className="relative aspect-3/4 w-full overflow-hidden bg-limestone">
                 <img
                   src={col.coverImage}
                   alt={col.name}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-107"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-obsidian/80 via-obsidian/15 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-obsidian/80 via-obsidian/10 to-transparent" />
 
-                {/* Top Pill */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[10px] uppercase tracking-[0.16em] text-white">
-                    {col.highlight}
-                  </span>
-                  <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-obsidian transition-colors">
+                {/* Bottom Title Overlay */}
+                <div className="absolute bottom-4 inset-x-4 flex items-end justify-between gap-3 text-white">
+                  <div>
+                    <div className="font-mono text-[11px] text-champagne mb-1">
+                      {count} Model · {col.highlight}
+                    </div>
+                    <h3 className="font-serif text-2xl sm:text-3xl leading-none">{col.name}</h3>
+                  </div>
+                  <span className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-obsidian transition-colors">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </div>
-
-                {/* Bottom Title Overlay */}
-                <div className="absolute bottom-5 inset-x-5 text-white">
-                  <div className="font-mono text-[11px] text-champagne mb-1">
-                    {col.pileLabel} · {count} Model
-                  </div>
-                  <h3 className="font-serif text-3xl leading-none">{col.name}</h3>
-                  <p className="text-xs text-white/75 mt-1.5">{col.subtitle}</p>
-                </div>
               </div>
 
-              {/* Technical Footer Strip */}
-              <div className="p-5 bg-white flex-1 flex flex-col justify-between">
-                <p className="text-xs text-stone-muted leading-relaxed line-clamp-3">
-                  {col.description}
-                </p>
-                <div className="mt-4 pt-3 border-t border-obsidian/8 flex items-center justify-between text-[11px]">
-                  <span className="text-obsidian/70 font-medium">{col.yarnShort}</span>
-                  <span className="text-bronze font-semibold uppercase tracking-[0.14em] group-hover:translate-x-0.5 transition-transform">
-                    Seriyi Gör →
-                  </span>
-                </div>
+              {/* Clean Footer Strip */}
+              <div className="px-5 py-4 bg-white flex items-center justify-between text-[11px]">
+                <span className="text-stone-muted truncate pr-2">{col.pileLabel}</span>
+                <span className="text-bronze font-semibold uppercase tracking-[0.14em] shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  İncele →
+                </span>
               </div>
             </motion.button>
           );
         })}
       </div>
+
+      {!showAll && COLLECTIONS.length > INITIAL_VISIBLE && (
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-limestone/80 hover:bg-obsidian text-obsidian hover:text-alabaster text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer"
+          >
+            Diğer {COLLECTIONS.length - INITIAL_VISIBLE} Koleksiyonu Aç
+            <ChevronDown className="w-4 h-4" />
+          </button>
+        </div>
+      )}
     </section>
   );
 }
-

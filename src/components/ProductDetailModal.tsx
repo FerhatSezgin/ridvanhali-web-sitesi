@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Flame,
   Info,
@@ -21,9 +23,20 @@ import { siteConfig } from '../data/siteConfig';
 interface ProductDetailModalProps {
   product: RugProduct | null;
   onClose: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  currentIndex?: number;
+  totalCount?: number;
 }
 
-export function ProductDetailModal({ product, onClose }: ProductDetailModalProps) {
+export function ProductDetailModal({
+  product,
+  onClose,
+  onPrev,
+  onNext,
+  currentIndex,
+  totalCount,
+}: ProductDetailModalProps) {
   const [selectedSizeId, setSelectedSizeId] = useState<string>('');
   const [activePhoto, setActivePhoto] = useState<'main' | 'detail'>('main');
   const [zoomed, setZoomed] = useState(false);
@@ -57,11 +70,22 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && product) onClose();
+      if (!product) return;
+      if (e.key === 'Escape') onClose();
+      const target = e.target as HTMLElement | null;
+      const inInput = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA';
+      if (!inInput && e.key === 'ArrowLeft' && onPrev) {
+        e.preventDefault();
+        onPrev();
+      }
+      if (!inInput && e.key === 'ArrowRight' && onNext) {
+        e.preventDefault();
+        onNext();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [product, onClose]);
+  }, [product, onClose, onPrev, onNext]);
 
   if (!product) return null;
 
@@ -127,15 +151,44 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
           onClick={(e) => e.stopPropagation()}
           className="relative w-full max-w-315 h-full sm:h-[92vh] bg-alabaster sm:rounded-3xl overflow-hidden shadow-2xl border border-obsidian/15 grid grid-cols-1 lg:grid-cols-12"
         >
-          {/* Floating Close Button */}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Detayı Kapat"
-            className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/90 hover:bg-obsidian text-obsidian hover:text-white border border-obsidian/15 flex items-center justify-center transition-colors shadow-md cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          {/* Floating Close & Prev/Next Controls */}
+          <div className="absolute top-4 right-4 z-30 flex items-center gap-2">
+            {onPrev && onNext && totalCount && totalCount > 1 && (
+              <div className="inline-flex items-center rounded-full bg-white/92 backdrop-blur-md border border-obsidian/15 shadow-md overflow-hidden">
+                <button
+                  type="button"
+                  onClick={onPrev}
+                  aria-label="Önceki Halı"
+                  title="Önceki Halı (←)"
+                  className="p-2.5 text-obsidian hover:bg-obsidian hover:text-white transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                {currentIndex !== undefined && (
+                  <span className="px-2 font-mono text-[11px] text-stone-muted tabular-nums select-none">
+                    {currentIndex + 1}/{totalCount}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={onNext}
+                  aria-label="Sonraki Halı"
+                  title="Sonraki Halı (→)"
+                  className="p-2.5 text-obsidian hover:bg-obsidian hover:text-white transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Detayı Kapat"
+              className="w-10 h-10 rounded-full bg-white/92 hover:bg-obsidian text-obsidian hover:text-white border border-obsidian/15 flex items-center justify-center transition-colors shadow-md cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
           {/* LEFT: Visual Gallery */}
           <div className="lg:col-span-5 bg-limestone relative flex flex-col justify-between overflow-hidden min-h-85 lg:min-h-full">

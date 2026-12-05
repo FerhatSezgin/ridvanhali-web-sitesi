@@ -9,7 +9,8 @@ import { CraftsmanshipSection } from './components/CraftsmanshipSection';
 import { ContactSection } from './components/ContactSection';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { SearchModal } from './components/SearchModal';
-import { RugProduct, RugSize } from './data/catalog';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { PRODUCTS, RugProduct, RugSize } from './data/catalog';
 
 export default function App() {
   const [filters, setFilters] = useState<CatalogFilters>({
@@ -21,6 +22,7 @@ export default function App() {
     search: '',
   });
   const [selectedProduct, setSelectedProduct] = useState<RugProduct | null>(null);
+  const [modalList, setModalList] = useState<RugProduct[]>(PRODUCTS);
   const [searchOpen, setSearchOpen] = useState(false);
 
   // Global Cmd/Ctrl+K shortcut for instant catalog search
@@ -49,6 +51,31 @@ export default function App() {
     }));
   };
 
+  const handleSelectProduct = (product: RugProduct, contextList?: RugProduct[]) => {
+    if (contextList && contextList.length > 0) {
+      setModalList(contextList);
+    } else {
+      setModalList(PRODUCTS);
+    }
+    setSelectedProduct(product);
+  };
+
+  const currentModalIndex = selectedProduct
+    ? modalList.findIndex((p) => p.id === selectedProduct.id)
+    : -1;
+
+  const handlePrevProduct = () => {
+    if (currentModalIndex < 0 || modalList.length < 2) return;
+    const prevIdx = (currentModalIndex - 1 + modalList.length) % modalList.length;
+    setSelectedProduct(modalList[prevIdx]);
+  };
+
+  const handleNextProduct = () => {
+    if (currentModalIndex < 0 || modalList.length < 2) return;
+    const nextIdx = (currentModalIndex + 1) % modalList.length;
+    setSelectedProduct(modalList[nextIdx]);
+  };
+
   return (
     <div className="min-h-screen bg-alabaster text-obsidian">
       <Navbar onOpenSearch={() => setSearchOpen(true)} />
@@ -61,7 +88,7 @@ export default function App() {
         <CatalogSection
           filters={filters}
           onChangeFilters={setFilters}
-          onSelectProduct={setSelectedProduct}
+          onSelectProduct={handleSelectProduct}
         />
 
         <SizeGuideSection onFilterBySizeClass={handleFilterBySizeClass} />
@@ -73,19 +100,25 @@ export default function App() {
 
       <ContactSection />
 
-      {/* Product Detail Overlay */}
+      {/* Product Detail Overlay with Prev/Next Navigation */}
       <ProductDetailModal
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
+        onPrev={handlePrevProduct}
+        onNext={handleNextProduct}
+        currentIndex={currentModalIndex >= 0 ? currentModalIndex : undefined}
+        totalCount={modalList.length}
       />
 
       {/* Instant Spotlight Search */}
       <SearchModal
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
-        onSelectProduct={setSelectedProduct}
+        onSelectProduct={(p) => handleSelectProduct(p, PRODUCTS)}
       />
+
+      {/* Subtle Floating WhatsApp Shortcut */}
+      <FloatingWhatsApp hidden={Boolean(selectedProduct) || searchOpen} />
     </div>
   );
 }
-
