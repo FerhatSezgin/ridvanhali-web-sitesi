@@ -27,19 +27,23 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
   const [selectedSizeId, setSelectedSizeId] = useState<string>('');
   const [activePhoto, setActivePhoto] = useState<'main' | 'detail'>('main');
   const [zoomed, setZoomed] = useState(false);
-  const [customWidth, setCustomWidth] = useState<80 | 100>(80);
-  const [customLength, setCustomLength] = useState<number>(350);
+  const [customWidth, setCustomWidth] = useState<number>(100);
+  const [customLength, setCustomLength] = useState<number>(300);
   const [useCustomRunner, setUseCustomRunner] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (product) {
       const sizes = getSizesForProduct(product);
-      // Prefer 200x290 (6 m²) as default highlight if available
       const defaultSize = sizes.find((s) => s.id === '200x290') ?? sizes[0];
       setSelectedSizeId(defaultSize?.id ?? '');
       setActivePhoto('main');
       setZoomed(false);
+      // For custom-only products (no fixed size list), default to sensible En x Boy
+      const isRunnerOnly =
+        product.rooms.includes('Koridor / Yolluk') && !product.rooms.includes('Salon');
+      setCustomWidth(isRunnerOnly ? 80 : 160);
+      setCustomLength(isRunnerOnly ? 300 : 230);
       setUseCustomRunner(false);
       setCopied(false);
       document.body.style.overflow = 'hidden';
@@ -62,17 +66,19 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
   if (!product) return null;
 
   const sizes = getSizesForProduct(product);
+  const hasFixedSizes = sizes.length > 0;
   const selectedSize = sizes.find((s) => s.id === selectedSizeId) ?? sizes[0];
   const customAreaM2 = (customWidth * customLength) / 10000;
 
-  const activeMeasureText = useCustomRunner
-    ? `${customWidth} × ${customLength} cm (${formatM2(customAreaM2)} · Özel Kesme Yolluk)`
-    : selectedSize
-      ? `${selectedSize.label} (${formatM2(selectedSize.areaM2)} · ${selectedSize.commonName})`
-      : '';
+  const activeMeasureText =
+    !hasFixedSizes || useCustomRunner
+      ? `${customWidth} × ${customLength} cm (${formatM2(customAreaM2)} · Özel Ölçü Talebi)`
+      : selectedSize
+        ? `${selectedSize.label} (${formatM2(selectedSize.areaM2)} · ${selectedSize.commonName})`
+        : 'Ölçü & Stok Bilgisi';
 
   const whatsappText = encodeURIComponent(
-    `Merhaba Rıdvan Halı, dijital kataloğunuzdaki ${product.name} (${product.code}) modeli için ${activeMeasureText} ölçüsünde bilgi almak istiyorum.`
+    `Merhaba Rıdvan Halı, dijital kataloğunuzdaki ${product.name} (${product.code}) modeli için ${activeMeasureText} hakkında bilgi almak istiyorum.`
   );
   const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${whatsappText}`;
 
@@ -82,6 +88,27 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  // Build ONLY verified, real technical spec entries (zero placeholder/guessed specs)
+  const specRows: { label: string; value: string }[] = [];
+  if (product.specs.brand) specRows.push({ label: 'Marka / Seri', value: product.specs.brand });
+  if (product.specs.yarn) specRows.push({ label: 'İplik Türü', value: product.specs.yarn });
+  if (product.specs.pileHeightMm !== undefined) {
+    specRows.push({ label: 'Hav Yüksekliği', value: `${product.specs.pileHeightMm} mm` });
+  }
+  if (product.specs.density) {
+    specRows.push({ label: 'Dokuma Sıklığı', value: product.specs.density });
+  }
+  if (product.specs.weightGrM2 !== undefined) {
+    specRows.push({ label: 'Metrekare Ağırlığı', value: `${product.specs.weightGrM2} gr / m²` });
+  }
+  if (product.specs.backing) specRows.push({ label: 'Taban Yapısı', value: product.specs.backing });
+  if (product.specs.edge) specRows.push({ label: 'Kenar / Saçak', value: product.specs.edge });
+  if (product.specs.rollInfo) specRows.push({ label: 'Rulo Seçenekleri', value: product.specs.rollInfo });
+  if (product.specs.cutForms) specRows.push({ label: 'Kesim Formları', value: product.specs.cutForms });
+  if (hasFixedSizes) {
+    specRows.push({ label: 'Katalog Ebat Sayısı', value: `${sizes.length} Standart Ebat` });
+  }
 
   return (
     <AnimatePresence>
@@ -132,7 +159,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                   type="button"
                   onClick={() => setZoomed((z) => !z)}
                   className="p-2 rounded-full bg-white/85 backdrop-blur-md text-obsidian hover:bg-white transition-colors cursor-pointer"
-                  title={zoomed ? 'Uzaklaştır' : 'Dokuyu Yakınlaştır'}
+                  title={zoomed ? 'Uzaklaştır' : 'Görseli Yakınlaştır'}
                 >
                   {zoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
                 </button>
@@ -184,7 +211,9 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               )}
 
               <span className="hidden sm:inline font-mono text-[11px] text-champagne">
-                {product.specs.pileHeightMm} mm Hav
+                {product.specs.pileHeightMm !== undefined
+                  ? `${product.specs.pileHeightMm} mm Hav`
+                  : product.specs.brand ?? product.collectionName}
               </span>
             </div>
           </div>
@@ -206,9 +235,9 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               </h2>
               <p className="mt-3 text-sm text-stone-muted leading-relaxed">{product.description}</p>
 
-              {/* Color Swatches + Room Tags */}
+              {/* Color Swatches */}
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11px] uppercase tracking-wider text-stone-muted">Renkler:</span>
                   {product.colors.map((c) => (
                     <span
@@ -226,16 +255,18 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               </div>
             </div>
 
-            {/* Interactive Ebat & Metrekare (m²) Selector */}
+            {/* Interactive Ebat & Metrekare (m²) Selector OR Honest Custom Size Estimator */}
             <div className="rounded-2xl bg-white border border-obsidian/10 p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
                   <Ruler className="w-4 h-4 text-bronze" />
                   <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-obsidian">
-                    Ölçü & Metrekare (m²) Seçenekleri
+                    {hasFixedSizes
+                      ? 'Katalog Ölçü & Metrekare (m²) Seçenekleri'
+                      : 'Özel Ölçü & Alan Hesaplama'}
                   </h3>
                 </div>
-                {product.specs.customRunner && (
+                {hasFixedSizes && product.specs.customRunner && (
                   <button
                     type="button"
                     onClick={() => setUseCustomRunner((v) => !v)}
@@ -246,12 +277,12 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                     }`}
                   >
                     <Scissors className="w-3 h-3" />
-                    {useCustomRunner ? 'Standart Ölçülere Dön' : 'Özel Kesme Yolluk Hesapla'}
+                    {useCustomRunner ? 'Standart Ölçülere Dön' : 'Özel Ölçü Hesapla'}
                   </button>
                 )}
               </div>
 
-              {!useCustomRunner ? (
+              {hasFixedSizes && !useCustomRunner ? (
                 <>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
                     {sizes.map((sz) => {
@@ -307,122 +338,129 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                   )}
                 </>
               ) : (
-                /* Custom Cut Runner Calculator */
-                <div className="p-4 rounded-xl bg-alabaster border border-bronze/30 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-obsidian">
-                      Özel Kesme Yolluk Alan Hesabı
-                    </span>
-                    <span className="font-mono text-base font-semibold text-bronze tabular-nums">
-                      {formatM2(customAreaM2)}
-                    </span>
-                  </div>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-[11px] text-stone-muted block mb-1.5">
-                        Yolluk Eni (Standart Rulo)
-                      </label>
-                      <div className="grid grid-cols-2 gap-2">
-                        {([80, 100] as const).map((w) => (
-                          <button
-                            key={w}
-                            type="button"
-                            onClick={() => setCustomWidth(w)}
-                            className={`py-2 rounded-lg font-mono text-xs border cursor-pointer ${
-                              customWidth === w
-                                ? 'bg-obsidian text-white border-obsidian'
-                                : 'bg-white text-obsidian border-obsidian/15'
-                            }`}
-                          >
-                            {w} cm En
-                          </button>
-                        ))}
+                /* Custom / On-Request Sizing Calculator (100% honest — no guessed fixed sizes) */
+                <div className="space-y-4">
+                  {product.sizeNote && (
+                    <p className="text-xs text-stone-muted leading-relaxed bg-alabaster/80 border border-obsidian/8 rounded-xl p-3.5">
+                      {product.sizeNote}
+                    </p>
+                  )}
+
+                  <div className="p-4 rounded-xl bg-alabaster border border-bronze/30 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-obsidian">
+                        İstediğiniz Ölçüyü Belirleyin
+                      </span>
+                      <span className="font-mono text-base font-semibold text-bronze tabular-nums">
+                        {formatM2(customAreaM2)}
+                      </span>
+                    </div>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-[11px] text-stone-muted flex justify-between mb-1.5">
+                          <span>En (Genişlik)</span>
+                          <span className="font-mono font-semibold text-obsidian">
+                            {customWidth} cm
+                          </span>
+                        </label>
+                        <input
+                          type="range"
+                          min={60}
+                          max={300}
+                          step={10}
+                          value={customWidth}
+                          onChange={(e) => setCustomWidth(Number(e.target.value))}
+                          className="w-full accent-bronze cursor-pointer"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[11px] text-stone-muted flex justify-between mb-1.5">
+                          <span>Boy (Uzunluk)</span>
+                          <span className="font-mono font-semibold text-obsidian">
+                            {customLength} cm
+                          </span>
+                        </label>
+                        <input
+                          type="range"
+                          min={100}
+                          max={600}
+                          step={10}
+                          value={customLength}
+                          onChange={(e) => setCustomLength(Number(e.target.value))}
+                          className="w-full accent-bronze cursor-pointer"
+                        />
                       </div>
                     </div>
-                    <div>
-                      <label className="text-[11px] text-stone-muted flex justify-between mb-1.5">
-                        <span>İstenen Boy (cm)</span>
-                        <span className="font-mono font-semibold text-obsidian">
-                          {customLength} cm ({(customLength / 100).toFixed(2).replace('.', ',')} m)
-                        </span>
-                      </label>
-                      <input
-                        type="range"
-                        min={100}
-                        max={800}
-                        step={10}
-                        value={customLength}
-                        onChange={(e) => setCustomLength(Number(e.target.value))}
-                        className="w-full accent-bronze cursor-pointer"
-                      />
-                    </div>
+                    <p className="text-[11px] text-stone-muted">
+                      Talep ölçünüz:{' '}
+                      <strong className="font-mono text-obsidian">
+                        {customWidth} × {customLength} cm ({formatM2(customAreaM2)})
+                      </strong>{' '}
+                      — Aşağıdaki WhatsApp butonuna bastığınızda bu ölçü otomatik olarak mesajınıza eklenir.
+                    </p>
                   </div>
-                  <p className="text-[11px] text-stone-muted">
-                    Seçilen ölçü: <strong className="text-obsidian">{customWidth} × {customLength} cm</strong>.
-                    Kesim sonrası kenar overlok veya saçak uygulaması atölyemizde yapılmaktadır.
-                  </p>
                 </div>
               )}
             </div>
 
-            {/* Technical Specifications Grid */}
-            <div>
-              <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-obsidian mb-4 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-bronze" />
-                Teknik Özellikler
-              </h3>
+            {/* Technical Specifications Grid — Only verified real fields */}
+            {specRows.length > 0 && (
+              <div>
+                <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-obsidian mb-4 flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-bronze" />
+                  Teknik Özellikler
+                </h3>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {[
-                  { label: 'İplik Türü', value: product.specs.yarn },
-                  { label: 'Hav Yüksekliği', value: `${product.specs.pileHeightMm} mm` },
-                  { label: 'Dokuma Sıklığı', value: product.specs.density },
-                  { label: 'Metrekare Ağırlığı', value: `${product.specs.weightGrM2} gr / m²` },
-                  { label: 'Taban Yapısı', value: product.specs.backing },
-                  { label: 'Kenar / Saçak', value: product.specs.edge },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="p-3.5 rounded-xl bg-white border border-obsidian/8"
-                  >
-                    <div className="text-[10px] uppercase tracking-[0.14em] text-stone-muted">
-                      {item.label}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {specRows.map((item) => (
+                    <div
+                      key={item.label}
+                      className="p-3.5 rounded-xl bg-white border border-obsidian/8"
+                    >
+                      <div className="text-[10px] uppercase tracking-[0.14em] text-stone-muted">
+                        {item.label}
+                      </div>
+                      <div className="text-xs sm:text-[13px] font-semibold text-obsidian mt-1 leading-snug">
+                        {item.value}
+                      </div>
                     </div>
-                    <div className="text-xs sm:text-[13px] font-semibold text-obsidian mt-1 leading-snug">
-                      {item.value}
-                    </div>
+                  ))}
+                </div>
+
+                {/* Capability Badges (only when explicitly verified) */}
+                {(product.specs.underfloorHeating ||
+                  product.specs.dustFree ||
+                  product.specs.robotVacuum ||
+                  product.specs.easyClean) && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {product.specs.underfloorHeating && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                        <Flame className="w-3.5 h-3.5 text-bronze" />
+                        Yerden Isıtmaya Uygun
+                      </span>
+                    )}
+                    {product.specs.dustFree && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                        <ShieldCheck className="w-3.5 h-3.5 text-bronze" />
+                        Keçeleşmez & Tozumaz
+                      </span>
+                    )}
+                    {product.specs.robotVacuum && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                        <Sparkles className="w-3.5 h-3.5 text-bronze" />
+                        Robot Süpürge Uyumlu
+                      </span>
+                    )}
+                    {product.specs.easyClean && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                        <Check className="w-3.5 h-3.5 text-bronze" />
+                        Kolay Temizlenebilir
+                      </span>
+                    )}
                   </div>
-                ))}
-              </div>
-
-              {/* Capability Badges */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {product.specs.underfloorHeating && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
-                    <Flame className="w-3.5 h-3.5 text-bronze" />
-                    Yerden Isıtmaya Uygun
-                  </span>
-                )}
-                {product.specs.dustFree && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
-                    <ShieldCheck className="w-3.5 h-3.5 text-bronze" />
-                    Tozumaz & Antialerjik
-                  </span>
-                )}
-                {product.specs.robotVacuum && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
-                    <Sparkles className="w-3.5 h-3.5 text-bronze" />
-                    Robot Süpürge Uyumlu
-                  </span>
-                )}
-                {product.specs.easyClean && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
-                    <Check className="w-3.5 h-3.5 text-bronze" />
-                    Kolay Temizlenebilir
-                  </span>
                 )}
               </div>
-            </div>
+            )}
 
             {/* Care & Usage Notes */}
             <div className="rounded-2xl bg-limestone/55 border border-obsidian/8 p-5">
@@ -437,7 +475,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               </ul>
             </div>
 
-            {/* Bottom Catalog Inquiry Actions (NO CART, PURE CATALOG!) */}
+            {/* Bottom Catalog Inquiry Actions */}
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
                 href={whatsappUrl}
@@ -463,4 +501,3 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
     </AnimatePresence>
   );
 }
-

@@ -112,7 +112,7 @@ export function CatalogSection({
         return false;
       }
       if (q) {
-        const hay = `${product.name} ${product.code} ${product.collectionName} ${product.specs.yarn} ${product.colorFamily} ${product.tagline}`.toLocaleLowerCase('tr-TR');
+        const hay = `${product.name} ${product.code} ${product.collectionName} ${product.specs.yarn ?? ''} ${product.specs.brand ?? ''} ${product.colorFamily} ${product.tagline}`.toLocaleLowerCase('tr-TR');
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -217,7 +217,7 @@ export function CatalogSection({
             }`}
           >
             <Scissors className="w-3.5 h-3.5" />
-            Özel Kesme Yolluk Uygun
+            Özel Kesim / Özel Ölçü
           </button>
         </div>
 
@@ -326,8 +326,12 @@ export function CatalogSection({
             <AnimatePresence mode="popLayout">
               {displayedProducts.map((product) => {
                 const sizes = getSizesForProduct(product);
-                const minM2 = Math.min(...sizes.map((s) => s.areaM2));
-                const maxM2 = Math.max(...sizes.map((s) => s.areaM2));
+                const hasSizes = sizes.length > 0;
+                const minM2 = hasSizes ? Math.min(...sizes.map((s) => s.areaM2)) : 0;
+                const maxM2 = hasSizes ? Math.max(...sizes.map((s) => s.areaM2)) : 0;
+                const footerSpec = hasSizes
+                  ? `${sizes.length} Ebat${product.specs.density ? ` · ${product.specs.density}` : product.specs.brand ? ` · ${product.specs.brand}` : ''}`
+                  : product.specs.rollInfo ?? 'Özel Ölçü & Stok Bilgisi İçin İnceleyin';
 
                 return (
                   <motion.article
@@ -368,17 +372,19 @@ export function CatalogSection({
                         </span>
                       </div>
 
-                      {/* Bottom Image Overlay: Quick m² & Pile pills */}
+                      {/* Bottom Image Overlay: Quick m² & Verified Spec pills */}
                       <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-white">
                         <div className="flex flex-wrap gap-2">
                           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 font-mono text-[11px] tabular-nums">
                             <Maximize2 className="w-3 h-3 text-champagne" />
-                            {formatM2(minM2)} – {formatM2(maxM2)}
+                            {hasSizes ? `${formatM2(minM2)} – ${formatM2(maxM2)}` : 'Özel Ölçü / Sorunuz'}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 font-mono text-[11px]">
-                            <Layers className="w-3 h-3 text-champagne" />
-                            {product.specs.pileHeightMm} mm
-                          </span>
+                          {product.specs.pileHeightMm !== undefined && (
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 font-mono text-[11px]">
+                              <Layers className="w-3 h-3 text-champagne" />
+                              {product.specs.pileHeightMm} mm
+                            </span>
+                          )}
                         </div>
 
                         <div className="w-10 h-10 rounded-full bg-white text-obsidian flex items-center justify-center shrink-0 translate-y-1 opacity-90 group-hover:translate-y-0 group-hover:opacity-100 group-hover:bg-champagne transition-all">
@@ -414,11 +420,9 @@ export function CatalogSection({
                         </p>
                       </div>
 
-                      {/* Footer Spec Summary */}
-                      <div className="mt-5 pt-4 border-t border-obsidian/8 flex items-center justify-between text-[11px] text-stone-muted">
-                        <span className="truncate max-w-[65%]">
-                          {sizes.length} Ebat · {product.specs.density}
-                        </span>
+                    {/* Footer Spec Summary */}
+                    <div className="mt-5 pt-4 border-t border-obsidian/8 flex items-center justify-between text-[11px] text-stone-muted">
+                      <span className="truncate max-w-[65%]">{footerSpec}</span>
                         <span className="font-semibold text-obsidian uppercase tracking-[0.14em] shrink-0 group-hover:text-bronze transition-colors">
                           Detayları Gör
                         </span>

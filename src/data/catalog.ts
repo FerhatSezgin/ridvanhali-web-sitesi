@@ -38,6 +38,23 @@ export type RoomType =
   | 'Antre'
   | 'Çocuk Odası';
 
+export interface RugSpecs {
+  brand?: string;
+  yarn?: string;
+  pileHeightMm?: number;
+  density?: string;
+  weightGrM2?: number;
+  backing?: string;
+  edge?: string;
+  rollInfo?: string;
+  cutForms?: string;
+  underfloorHeating?: boolean;
+  dustFree?: boolean;
+  robotVacuum?: boolean;
+  easyClean?: boolean;
+  customRunner?: boolean;
+}
+
 export interface RugProduct {
   id: string;
   code: string;
@@ -54,20 +71,10 @@ export interface RugProduct {
   badges: string[];
   isNew?: boolean;
   isFeatured?: boolean;
-  specs: {
-    yarn: string;
-    pileHeightMm: number;
-    density: string;
-    weightGrM2: number;
-    backing: string;
-    edge: string;
-    underfloorHeating: boolean;
-    dustFree: boolean;
-    robotVacuum: boolean;
-    easyClean: boolean;
-    customRunner: boolean;
-  };
+  specs: RugSpecs;
   availableSizeIds: string[];
+  /** Shown when a product has custom/on-request sizing instead of a fixed printed size chart */
+  sizeNote?: string;
   careInstructions: string[];
 }
 
@@ -273,7 +280,7 @@ export const COLLECTIONS: RugCollection[] = [
     brand: 'Tuğra Halı',
     subtitle: '2 Milyon Sıklık & Dolgun Viskon Tuşe',
     description:
-      '15 mm dolgun hav yüksekliği ve 2.000.000 dokuma sıklığıyla ipeksi viskon-akrilik karışımından üretilen amiral gemisi koleksiyon.',
+      '15 mm dolgun hav yüksekliği ve 2.000.000 dokuma sıklığıyla viskon + akrilik karışımından üretilen amiral gemisi koleksiyon.',
     coverImage: './images/catalog/img_094.jpg',
     pileLabel: '15 mm · 2.000.000 Sıklık',
     yarnShort: 'Viskon + Akrilik',
@@ -297,10 +304,10 @@ export const COLLECTIONS: RugCollection[] = [
     brand: 'La Boutique',
     subtitle: 'Yalın Modern Dokular & Pastel Geçişler',
     description:
-      'La Boutique Nazenin, Bonneval ve Antia serileri; ferah fildişi, taş ve pudra tonlarında çağdaş salon ve yatak odası halıları.',
+      'La Boutique Nazenin, Bonneval ve Antia serileri; ferah fildişi, taş ve pudra tonlarında 300×400 cm’ye kadar ebat seçenekleriyle.',
     coverImage: './images/catalog/img_048.jpg',
-    pileLabel: '10 mm · Rölyef Doku',
-    yarnShort: 'Premium Akrilik & Viskon',
+    pileLabel: 'La Boutique Koleksiyonu',
+    yarnShort: '120×180 – 300×400 Ebat',
     highlight: '19 Özel Desen',
   },
   {
@@ -309,7 +316,7 @@ export const COLLECTIONS: RugCollection[] = [
     brand: 'Tuğra Halı',
     subtitle: 'Yumuşak Renk Geçişleri & Ferahlık',
     description:
-      'Novella’nın 7 mm viskon ışıltısı ile Işıl serisinin 10 mm %100 keçeleşmez akrilik konforunu bir araya getiren modern klasik seçki.',
+      'Novella’nın 7 mm viskon ışıltısı (1.219.000 sıklık) ile Işıl serisinin 10 mm %100 keçeleşmez akrilik (2.640 gr/m²) konforu.',
     coverImage: './images/catalog/img_061.jpg',
     pileLabel: '7–10 mm · 1.2M’ye Varan',
     yarnShort: 'Akrilik & Viskon',
@@ -321,7 +328,7 @@ export const COLLECTIONS: RugCollection[] = [
     brand: 'Tuğra Halı',
     subtitle: 'Geleneksel Çizgiler & Modern Yorum',
     description:
-      '9 mm hav yüksekliği ve %100 keçeleşmez akrilik yapısıyla evin her köşesine sakin bir şıklık katan 8 farklı desen.',
+      '9 mm hav yüksekliği, 740.000 dokuma sıklığı ve %100 keçeleşmez akrilik yapısıyla evin her köşesine şıklık katan 8 farklı desen.',
     coverImage: './images/catalog/img_056.jpg',
     pileLabel: '9 mm · 740.000 Sıklık',
     yarnShort: '%100 Akrilik Keçeleşmez',
@@ -333,22 +340,22 @@ export const COLLECTIONS: RugCollection[] = [
     brand: 'Tuğra Halı',
     subtitle: 'Modern Salon, Memlük & Arven Seçkisi',
     description:
-      'Tuğra Halı’nın en çok tercih edilen Supernova, Tuana, Victoria, Memlük ve Arven koleksiyonları tek başlık altında.',
+      'Tuğra Halı’nın çok tercih edilen Supernova, Tuana, Victoria, Memlük ve Arven koleksiyonları 80×150’den 300×400’e standart ebatlarla.',
     coverImage: './images/catalog/img_064.jpg',
-    pileLabel: '8–11 mm · Özel Dokuma',
-    yarnShort: 'Akrilik & Viskon Karışım',
+    pileLabel: 'Tuğra Halı Seçkisi',
+    yarnShort: '300×400’e Kadar Ebat',
     highlight: '18 Popüler Model',
   },
   {
     id: 'enzo',
     name: 'Enzo',
     brand: 'Rixos Home',
-    subtitle: 'Doğal Keten / Sisal Görünümlü Düz Dokuma',
+    subtitle: 'Minimalist Düz Dokuma & Yuvarlak Ebatlar',
     description:
-      'Minimalist bordürlü ve çizgili modern düz dokuma seri. Standart ve uzun yollukların yanı sıra 120/160/200 cm yuvarlak seçenekleriyle.',
+      'Rixos Home Enzo koleksiyonu; standart salon ve 400 cm’ye varan uzun yollukların yanı sıra 120 / 160 / 200 cm yuvarlak seçenekleriyle.',
     coverImage: './images/catalog/img_128.jpg',
-    pileLabel: '6 mm · Düz Dokuma',
-    yarnShort: 'Kolay Temizlenir Dokuma',
+    pileLabel: 'Rixos Home',
+    yarnShort: '400 cm Yolluk & Yuvarlak',
     highlight: 'Yuvarlak Ebatlı',
   },
   {
@@ -357,9 +364,9 @@ export const COLLECTIONS: RugCollection[] = [
     brand: 'Tuğra Halı',
     subtitle: 'Fütüristik Çizgiler & Kaymaz Taban Konforu',
     description:
-      '1.300 gr/m² hafif ve pratik yapısı, kaymaz tabanı ve 400 cm’ye varan uzun yolluk ile yuvarlak ölçü seçenekleriyle günlük kullanım dostu.',
+      '1.300 gr/m² hafif yapı, 147.200 sıklık, %100 polyester iplik, kaymaz taban ve 400 cm uzun yolluk ile yuvarlak ölçü seçenekleri.',
     coverImage: './images/catalog/img_136.jpg',
-    pileLabel: '5 mm · Kaymaz Taban',
+    pileLabel: '1.300 gr/m² · Kaymaz Taban',
     yarnShort: '%100 Polyester',
     highlight: 'Kaymaz & Hafif',
   },
@@ -369,10 +376,10 @@ export const COLLECTIONS: RugCollection[] = [
     brand: 'Tuğra Halı',
     subtitle: 'Ahlat, Kütahya, Semerkand & Mervan',
     description:
-      'Anadolu’nun köklü kilim ve dokuma geleneğini yüksek ilmek sıklığı ve pamuk atkı kalitesiyle yaşam alanlarına taşıyan otantik seriler.',
+      'Anadolu’nun köklü kilim ve dokuma geleneğini pamuk atkı ve 1.974.000’e varan dokuma sıklığıyla yaşam alanlarına taşıyan otantik seriler.',
     coverImage: './images/catalog/img_145.jpg',
     pileLabel: '6 mm · 1.97M’ye Varan',
-    yarnShort: 'Pamuk & Polyester Dokuma',
+    yarnShort: 'Pamuk & Polyester',
     highlight: 'Otantik Miras',
   },
   {
@@ -381,10 +388,10 @@ export const COLLECTIONS: RugCollection[] = [
     brand: 'Rıdvan Halı Showroom',
     subtitle: 'Oval, Dilimli, Deri Post & Figürlü Kesimler',
     description:
-      'Showroom özel seçkisi: lazer kesim deri/post halılar, dilimli modern oval salon halıları ve gold detaylı koridor yollukları.',
+      'Showroom özel seçkisi: lazer kesim deri/post halılar, dilimli modern oval salon halıları ve gold detaylı koridor yollukları. Ölçü bilgisi için iletişime geçiniz.',
     coverImage: './images/catalog/img_018.jpg',
     pileLabel: 'Özel Kesim & Form',
-    yarnShort: 'Lazer Kesim / Özel Dokuma',
+    yarnShort: 'Ölçü & Stok Teyitli',
     highlight: 'Showroom Özel',
   },
   {
@@ -393,15 +400,14 @@ export const COLLECTIONS: RugCollection[] = [
     brand: 'Özel Rulo Kesim',
     subtitle: 'Zümrüt, Bubble, Class & Tavşan Postu',
     description:
-      '160’lık ve 200’lük rulo seçenekleriyle post, bulut, kare, oval ve yuvarlak özel kesim yapılan yumuşak dokulu peluş seriler.',
+      '160’lık ve 200’lük rulo seçenekleriyle post, bulut, kare, oval ve yuvarlak formlarda özel ölçü kesim yapılan yumuşak peluş seriler.',
     coverImage: './images/catalog/img_156.jpg',
-    pileLabel: 'Yumuşak Peluş / Bubble',
-    yarnShort: 'Tavşan Tüyü & Peluş',
+    pileLabel: '160 / 200 cm Rulo',
+    yarnShort: 'Özel Form & Ölçü Kesim',
     highlight: 'Özel Form Kesim',
   },
 ];
 
-// Helper to build consistent series entries cleanly
 const CARE_ACRYLIC = [
   'Elektrik süpürgesinin fırçasız ucu ile düzenli olarak hav yönünde süpürünüz.',
   'Leke oluştuğunda bastırarak tampon yapınız; ağartıcı kimyasal kullanmayınız.',
@@ -409,14 +415,14 @@ const CARE_ACRYLIC = [
 ];
 
 const CARE_FLAT = [
-  'Hafif ve ince yapısı sayesinde robot süpürge ve günlük temizlik için son derece pratiktir.',
+  'Hafif ve ince yapısı sayesinde günlük temizlik için son derece pratiktir.',
   'Nemli mikrofiber bez ve ılık su ile kolayca silinebilir.',
   'Doğrudan uzun süreli güneş ışığından koruyarak renk canlılığını uzatabilirsiniz.',
 ];
 
 const CARE_PLUSH = [
   'Yumuşak peluş dokusunu korumak için düşük emiş gücünde ve fırçasız başlıkla süpürünüz.',
-  'İstenilen ebatta (post, bulut, kare, oval veya yuvarlak) özel kesim siparişi verilebilir.',
+  'İstenilen ebatta (post, bulut, kare, oval veya yuvarlak) özel kesim bilgisi için bizimle iletişime geçebilirsiniz.',
   'Çırpma veya sert fırçalama yapmadan hassas temizlik uygulanması önerilir.',
 ];
 
@@ -431,6 +437,9 @@ type SeriesItemInput = {
   isFeatured?: boolean;
   isNew?: boolean;
   detailImg?: string;
+  availableSizeIds?: string[];
+  sizeNote?: string;
+  specsOverride?: Partial<RugSpecs>;
 };
 
 function pad3(n: number): string {
@@ -445,8 +454,9 @@ function buildSeries(
     description: string;
     rooms: RoomType[];
     badges: string[];
-    specs: RugProduct['specs'];
+    specs: RugSpecs;
     availableSizeIds: string[];
+    sizeNote?: string;
     careInstructions: string[];
     detailImage?: string;
   },
@@ -468,8 +478,9 @@ function buildSeries(
     badges: defaults.badges,
     isNew: item.isNew,
     isFeatured: item.isFeatured,
-    specs: defaults.specs,
-    availableSizeIds: defaults.availableSizeIds,
+    specs: { ...defaults.specs, ...item.specsOverride },
+    availableSizeIds: item.availableSizeIds ?? defaults.availableSizeIds,
+    sizeNote: item.sizeNote ?? defaults.sizeNote,
     careInstructions: defaults.careInstructions,
   }));
 }
@@ -501,29 +512,58 @@ const C_ROSE_BEIGE = [
   { name: 'Fildişi', hex: '#EFEAE0' },
 ];
 
+const SIZES_120_300 = ['300x400', '240x340', '200x290', '160x230', '120x180'];
+const SIZES_80_300_290 = [
+  '300x400',
+  '240x340',
+  '200x290',
+  '160x230',
+  '120x180',
+  '100x300',
+  '100x200',
+  '80x300',
+  '80x150',
+];
+const SIZES_80_300_300 = [
+  '300x400',
+  '240x340',
+  '200x300',
+  '160x230',
+  '120x180',
+  '100x300',
+  '100x200',
+  '80x300',
+  '80x150',
+];
+const SIZES_80_240 = [
+  '240x340',
+  '200x290',
+  '160x230',
+  '120x180',
+  '100x300',
+  '100x200',
+  '80x300',
+  '80x150',
+];
+
 export const PRODUCTS: RugProduct[] = [
-  // 1. MONARCH (Tuğra Halı) — 6 models
+  // 1. MONARCH (Tuğra Halı) — tüm teknik veriler katalog kartından birebir
   ...buildSeries(
     'monarch',
     'Monarch',
     {
       tagline: 'Evinizde saray zarafeti ve modern şıklık bir arada',
       description:
-        'Tuğra Halı Monarch serisi; 10 mm hav yüksekliği, 1.240.000 nokta/m² dokuma sıklığı ve %100 keçeleşmez akrilik ipliğiyle hem geniş salonlarda hem de uzun koridorlarda uzun ömürlü şıklık sunar.',
+        'Tuğra Halı Monarch serisi; 10 mm hav yüksekliği, 1.240.000 nokta/m² dokuma sıklığı ve %100 keçeleşmez akrilik yapısıyla 80×150 cm’den 300×400 cm’ye kadar üretilmektedir.',
       rooms: ['Salon', 'Oturma Odası', 'Yatak Odası', 'Koridor / Yolluk'],
       badges: ['1.24M Sıklık', '%100 Akrilik Keçeleşmez', '300×400 Mevcut'],
       specs: {
+        brand: 'Tuğra Halı',
         yarn: '%100 Akrilik (Keçeleşmez)',
         pileHeightMm: 10,
         density: '1.240.000 nokta / m²',
-        weightGrM2: 2700,
-        backing: '%100 Doğal Pamuk Taban',
-        edge: 'Kendinden İnce Saçak',
-        underfloorHeating: true,
         dustFree: true,
-        robotVacuum: true,
         easyClean: true,
-        customRunner: true,
       },
       availableSizeIds: [
         '300x400',
@@ -549,40 +589,23 @@ export const PRODUCTS: RugProduct[] = [
     ]
   ),
 
-  // 2. ASENA (Tuğra Halı) — 5 models
+  // 2. ASENA (Tuğra Halı) — katalog kartından birebir
   ...buildSeries(
     'asena',
     'Asena',
     {
-      tagline: '15 mm dolgun hav ve 2.000.000 dokuma sıklığıyla üst düzey konfor',
+      tagline: '15 mm hav yüksekliği ve 2.000.000 dokuma sıklığı',
       description:
-        'Modern ve şık tasarımıyla yaşam alanlarınıza estetik bir dokunuş katan Asena serisi; 2.000.000 nokta/m² üstün sıklığı ve Viskon + Akrilik iplik karışımıyla eşsiz bir yumuşaklık sunar.',
+        'Modern ve şık tasarımıyla yaşam alanlarınıza estetik bir dokunuş katan Asena serisi; 15 mm hav yüksekliği, 2.000.000 dokuma sıklığı ve Viskon + Akrilik iplik yapısıyla üretilmektedir.',
       rooms: ['Salon', 'Oturma Odası', 'Yatak Odası', 'Koridor / Yolluk'],
-      badges: ['2.000.000 Sıklık', '15 mm Dolgun Hav', 'Viskon + Akrilik'],
+      badges: ['2.000.000 Sıklık', '15 mm Hav', 'Viskon + Akrilik'],
       specs: {
+        brand: 'Tuğra Halı',
         yarn: 'Viskon + Akrilik',
         pileHeightMm: 15,
         density: '2.000.000 nokta / m²',
-        weightGrM2: 3100,
-        backing: '%100 Doğal Pamuk Taban',
-        edge: 'İnce Saçaklı',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
       },
-      availableSizeIds: [
-        '300x400',
-        '240x340',
-        '200x300',
-        '160x230',
-        '120x180',
-        '100x300',
-        '100x200',
-        '80x300',
-        '80x150',
-      ],
+      availableSizeIds: SIZES_80_300_300,
       careInstructions: CARE_ACRYLIC,
     },
     [
@@ -594,28 +617,22 @@ export const PRODUCTS: RugProduct[] = [
     ]
   ),
 
-  // 3. BIANCA (Tuğra Halı) — 9 models
+  // 3. BIANCA (Tuğra Halı) — katalog kartından birebir
   ...buildSeries(
     'bianca',
     'Bianca',
     {
-      tagline: 'Modern ve klasik çizgileri 3.000 gr/m² ağırlıkta buluşturan sofistike seri',
+      tagline: 'Modern ve klasik çizgileri 3.000 gr/m² ağırlıkta buluşturan seri',
       description:
-        'Bianca serisi; 7 mm ince ama son derece sıkı (1.600.000 nokta/m²) dokusu ve 3.000 gr/m² ağırlığıyla yerden kaymayan, tok duruşlu lüks bir salon deneyimi sunar.',
+        'Bianca serisi; 7 mm hav yüksekliği, 3.000 gr/m² ağırlığı, 1.600.000 dokuma sıklığı ve Akrilik + Polyester iplik yapısıyla sofistike yaşam alanları için tasarlanmıştır.',
       rooms: ['Salon', 'Oturma Odası', 'Yemek Odası', 'Koridor / Yolluk'],
-      badges: ['3.000 gr/m²', '1.6M Sıklık', '7 mm İnce Doku'],
+      badges: ['3.000 gr/m²', '1.6M Sıklık', '7 mm Hav'],
       specs: {
+        brand: 'Tuğra Halı',
         yarn: 'Akrilik + Polyester',
         pileHeightMm: 7,
         density: '1.600.000 nokta / m²',
         weightGrM2: 3000,
-        backing: '%100 Doğal Pamuk Taban',
-        edge: 'İnce Saçaklı',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
       },
       availableSizeIds: ['300x400', '240x340', '200x290', '160x230', '120x180', '80x300', '80x150'],
       careInstructions: CARE_ACRYLIC,
@@ -633,31 +650,21 @@ export const PRODUCTS: RugProduct[] = [
     ]
   ),
 
-  // 4. NAZENİN & LA BOUTIQUE (Nazenin 14 + Bonneval 4 + Antia 1 = 19 models)
+  // 4. NAZENİN & LA BOUTIQUE — sadece katalogda yazan kesin ebatlar + gerçek detay görselleri
   ...buildSeries(
     'nazenin',
     'Nazenin & Boutique',
     {
-      tagline: 'La Boutique Nazenin — Modern fildişi ve taş tonlarında rölyef zerafeti',
+      tagline: 'La Boutique Nazenin — Modern fildişi ve taş tonlarında salon halıları',
       description:
-        'La Boutique Nazenin koleksiyonu; yalın çizgileri, kabartmalı modern dokusu ve 120×180 cm’den 300×400 cm’ye uzanan ebatlarıyla ferah yaşam alanları oluşturur.',
+        'La Boutique koleksiyonu (Nazenin, Bonneval ve Antia serileri); 120×180 cm’den 300×400 cm’ye kadar standart ebatlarda modern yaşam alanları için tasarlanmıştır.',
       rooms: ['Salon', 'Oturma Odası', 'Yatak Odası'],
-      badges: ['La Boutique', 'Rölyef Doku', '300×400 Mevcut'],
+      badges: ['La Boutique', '300×400 Mevcut'],
       detailImage: './images/catalog/img_055.jpg',
       specs: {
-        yarn: 'Premium Akrilik & Viskon',
-        pileHeightMm: 10,
-        density: '1.000.000 nokta / m²',
-        weightGrM2: 2650,
-        backing: '%100 Doğal Pamuk Taban',
-        edge: 'İnce Saçaklı',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: false,
+        brand: 'La Boutique',
       },
-      availableSizeIds: ['300x400', '240x340', '200x290', '160x230', '120x180'],
+      availableSizeIds: SIZES_120_300,
       careInstructions: CARE_ACRYLIC,
     },
     [
@@ -675,38 +682,31 @@ export const PRODUCTS: RugProduct[] = [
       { img: 52, code: '1958', name: 'Nazenin 1958', colorFamily: 'Krem & Bej', colors: C_CREAM },
       { img: 53, code: '1959', name: 'Nazenin 1959', colorFamily: 'Krem & Bej', colors: C_CREAM },
       { img: 54, code: '1960', name: 'Nazenin 1960', colorFamily: 'Gri & Antrasit', colors: C_GREY },
-      { img: 100, code: 'BV03', name: 'Bonneval BV03', colorFamily: 'Mavi & Lacivert', colors: C_BLUE, tagline: 'La Boutique Bonneval — Mavi ve taş eskitme modern doku' },
-      { img: 110, code: 'BV01', name: 'Bonneval BV01', colorFamily: 'Gri & Antrasit', colors: C_GREY, tagline: 'La Boutique Bonneval — Yumuşak gri vintage geçiş' },
-      { img: 107, code: 'BV02', name: 'Bonneval BV02', colorFamily: 'Krem & Bej', colors: C_CREAM, tagline: 'La Boutique Bonneval — Sıcak bej & keten görünümü' },
-      { img: 109, code: 'BV05', name: 'Bonneval BV05', colorFamily: 'Mavi & Lacivert', colors: C_BLUE, tagline: 'La Boutique Bonneval — Modern çizgili indigo dokuma' },
-      { img: 154, code: 'AA06', name: 'Antia AA06', colorFamily: 'Krem & Bej', colors: C_ROSE_BEIGE, detailImg: './images/catalog/img_150.jpg', tagline: 'La Boutique Antia — İnce pastel eskitme zarafeti' },
+      { img: 100, code: 'BV03', name: 'Bonneval BV03', colorFamily: 'Mavi & Lacivert', colors: C_BLUE, detailImg: undefined, tagline: 'La Boutique Bonneval — Mavi ve taş eskitme modern doku' },
+      { img: 110, code: 'BV01', name: 'Bonneval BV01', colorFamily: 'Gri & Antrasit', colors: C_GREY, detailImg: undefined, tagline: 'La Boutique Bonneval — Yumuşak gri vintage geçiş' },
+      { img: 107, code: 'BV02', name: 'Bonneval BV02', colorFamily: 'Krem & Bej', colors: C_CREAM, detailImg: undefined, tagline: 'La Boutique Bonneval — Sıcak bej & keten görünümü' },
+      { img: 109, code: 'BV05', name: 'Bonneval BV05', colorFamily: 'Mavi & Lacivert', colors: C_BLUE, detailImg: undefined, tagline: 'La Boutique Bonneval — Modern çizgili indigo dokuma' },
+      { img: 154, code: 'AA06', name: 'Antia AA06', colorFamily: 'Krem & Bej', colors: C_ROSE_BEIGE, detailImg: './images/catalog/img_150.jpg', availableSizeIds: SIZES_80_300_300, rooms: ['Salon', 'Oturma Odası', 'Koridor / Yolluk'], tagline: 'La Boutique Antia — İnce pastel eskitme zarafeti' },
     ]
   ),
 
-  // 5. NOVELLA & IŞIL (Tuğra Halı) — 13 models
+  // 5. NOVELLA & IŞIL (Tuğra Halı) — katalog kartından birebir
   ...buildSeries(
     'novella-isil',
     'Novella & Işıl',
     {
-      tagline: 'Novella — 7 mm ipeksi Akrilik+Viskon, 1.219.000 nokta sıklık',
+      tagline: 'Novella — 7 mm Akrilik + Viskon, 1.219.000 dokuma sıklığı',
       description:
-        'Novella koleksiyonu; estetik tasarımı, yumuşak renk tonları ve 1.219.000 dokuma sıklığıyla modern ve klasik detayları kusursuzca harmanlar.',
+        'Novella koleksiyonu; estetik tasarımı, yumuşak renk tonları, 7 mm hav yüksekliği ve 1.219.000 dokuma sıklığıyla modern ve klasik detayları harmanlar.',
       rooms: ['Salon', 'Oturma Odası', 'Yatak Odası', 'Koridor / Yolluk'],
-      badges: ['1.219.000 Sıklık', 'Akrilik + Viskon', '7 mm İnce Hav'],
+      badges: ['1.219.000 Sıklık', 'Akrilik + Viskon', '7 mm Hav'],
       specs: {
+        brand: 'Tuğra Halı',
         yarn: 'Akrilik + Viskon',
         pileHeightMm: 7,
         density: '1.219.000 nokta / m²',
-        weightGrM2: 2450,
-        backing: '%100 Doğal Pamuk Taban',
-        edge: 'Doğal Pamuk Saçak',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
       },
-      availableSizeIds: ['240x340', '200x290', '160x230', '120x180', '100x300', '100x200', '80x300', '80x150'],
+      availableSizeIds: SIZES_80_240,
       careInstructions: CARE_ACRYLIC,
     },
     [
@@ -723,23 +723,17 @@ export const PRODUCTS: RugProduct[] = [
     {
       tagline: 'Işıl Serisi — 10 mm %100 keçeleşmez akrilik, 2.640 gr/m²',
       description:
-        'Yaşam alanlarınıza zarafet ve ferahlık katmak için tasarlanan Işıl Serisi; 2.640 gr/m² ağırlık, 820.000 dokuma sıklığı ve %100 keçeleşmez akrilik kalitesiyle üretilmiştir.',
+        'Yaşam alanlarınıza zarafet ve ferahlık katmak için tasarlanan Işıl Serisi; 2.640 gr/m² ağırlık, 820.000 dokuma sıklığı, 10 mm hav yüksekliği ve %100 keçeleşmez akrilik kalitesiyle üretilmiştir.',
       rooms: ['Salon', 'Oturma Odası', 'Koridor / Yolluk', 'Antre'],
       badges: ['2.640 gr/m²', '%100 Akrilik Keçeleşmez', '10 mm Hav'],
       specs: {
+        brand: 'Tuğra Halı',
         yarn: '%100 Akrilik (Keçeleşmez)',
         pileHeightMm: 10,
         density: '820.000 nokta / m²',
         weightGrM2: 2640,
-        backing: '%100 Doğal Pamuk Taban',
-        edge: 'Doğal Pamuk Saçak',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
       },
-      availableSizeIds: ['240x340', '200x290', '160x230', '120x180', '100x300', '100x200', '80x300', '80x150'],
+      availableSizeIds: SIZES_80_240,
       careInstructions: CARE_ACRYLIC,
     },
     [
@@ -754,28 +748,21 @@ export const PRODUCTS: RugProduct[] = [
     ]
   ),
 
-  // 6. ÖYKÜ (Tuğra Halı) — 8 models
+  // 6. ÖYKÜ (Tuğra Halı) — katalog kartından birebir
   ...buildSeries(
     'oyku',
     'Öykü',
     {
       tagline: 'Geleneksel çizgilerin modern tasarım anlayışıyla buluştuğu seçki',
       description:
-        'Evinizin her köşesine estetik bir dokunuş katmak için tasarlanan Öykü koleksiyonu; 9 mm hav yüksekliği, 740.000 sıklık ve %100 keçeleşmez akrilik yapısıyla uzun ömürlüdür.',
+        'Evinizin her köşesine estetik bir dokunuş katmak için tasarlanan Öykü koleksiyonu; 9 mm hav yüksekliği, 740.000 dokuma sıklığı ve %100 keçeleşmez akrilik yapısıyla üretilmektedir.',
       rooms: ['Salon', 'Oturma Odası', 'Yatak Odası', 'Koridor / Yolluk'],
       badges: ['9 mm Hav', '%100 Akrilik Keçeleşmez', '180×250 Mevcut'],
       specs: {
+        brand: 'Tuğra Halı',
         yarn: '%100 Akrilik (Keçeleşmez)',
         pileHeightMm: 9,
         density: '740.000 nokta / m²',
-        weightGrM2: 2400,
-        backing: '%100 Doğal Pamuk Taban',
-        edge: 'İnce Saçaklı',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
       },
       availableSizeIds: ['240x340', '200x290', '180x250', '160x230', '120x180', '100x300', '100x200', '80x300', '80x150'],
       careInstructions: CARE_ACRYLIC,
@@ -792,30 +779,20 @@ export const PRODUCTS: RugProduct[] = [
     ]
   ),
 
-  // 7. SUPERNOVA, TUANA, VICTORIA, MEMLÜK & ARVEN (Tuğra Halı) — 18 models
+  // 7. SUPERNOVA, TUANA, VICTORIA, MEMLÜK & ARVEN (Tuğra Halı) — sadece katalogda yazan kesin ebatlar + gerçek detay görselleri
   ...buildSeries(
     'tugra-klasik',
     'Supernova, Tuana & Victoria',
     {
       tagline: 'Tuğra Halı seçkin modern ve klasik salon koleksiyonları',
       description:
-        'Supernova’nın soyut mermer geçişleri, Tuana’nın rölyef madalyonları, Victoria’nın yalın beyaz dokusu, Memlük’ün zamansız göbek desenleri ve Arven’in sıcak tonları.',
+        'Tuğra Halı Supernova, Tuana, Victoria, Memlük ve Arven koleksiyonları; standart salon, oda ve koridor ebatlarıyla yaşam alanlarına zarafet katar.',
       rooms: ['Salon', 'Oturma Odası', 'Yatak Odası', 'Koridor / Yolluk'],
-      badges: ['Tuğra Halı', '300×400 Mevcut', 'Tozumaz'],
+      badges: ['Tuğra Halı', 'Standart Ebatlar'],
       specs: {
-        yarn: 'Premium Akrilik & Viskon',
-        pileHeightMm: 10,
-        density: '1.000.000 nokta / m²',
-        weightGrM2: 2650,
-        backing: '%100 Doğal Pamuk Taban',
-        edge: 'İnce Saçaklı',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
+        brand: 'Tuğra Halı',
       },
-      availableSizeIds: ['300x400', '240x340', '200x290', '160x230', '120x180', '100x300', '100x200', '80x300', '80x150'],
+      availableSizeIds: SIZES_80_300_290,
       careInstructions: CARE_ACRYLIC,
     },
     [
@@ -826,42 +803,32 @@ export const PRODUCTS: RugProduct[] = [
       { img: 80, code: 'TA01', name: 'Tuana TA01', colorFamily: 'Krem & Bej', colors: C_CREAM, detailImg: './images/catalog/img_085.jpg', tagline: 'Tuana — Zarif krem bordürlü rölyef doku' },
       { img: 64, code: 'TA02', name: 'Tuana TA02', colorFamily: 'Gri & Antrasit', colors: C_GREY, detailImg: './images/catalog/img_085.jpg', isFeatured: true, tagline: 'Tuana — Gümüş gri kabartmalı madalyon' },
       { img: 91, code: 'TA04', name: 'Tuana TA04', colorFamily: 'Krem & Bej', colors: C_CREAM, detailImg: './images/catalog/img_085.jpg', tagline: 'Tuana — Çiçek motifli açık fildişi seri' },
-      { img: 123, code: 'VC01', name: 'Victoria VC01', colorFamily: 'Krem & Bej', colors: C_CREAM, detailImg: './images/catalog/img_092.jpg', tagline: 'Victoria — Minimalist çizgi bordürlü fildişi' },
-      { img: 124, code: 'VC02', name: 'Victoria VC02', colorFamily: 'Gri & Antrasit', colors: C_GREY, detailImg: './images/catalog/img_092.jpg', tagline: 'Victoria — Antrasit çerçeveli modern yalın seri' },
-      { img: 125, code: 'VC03', name: 'Victoria VC03', colorFamily: 'Krem & Bej', colors: C_CREAM, detailImg: './images/catalog/img_092.jpg', tagline: 'Victoria — Saf krem dokulu minimalist tasarım' },
-      { img: 98, code: '1461', name: 'Memlük 1461', colorFamily: 'Krem & Bej', colors: C_CREAM, tagline: 'Memlük — Altın bej klasik sekizgen madalyon' },
-      { img: 114, code: '1462', name: 'Memlük 1462', colorFamily: 'Mavi & Lacivert', colors: C_BLUE, tagline: 'Memlük — Füme mavi & fildişi klasik göbek' },
-      { img: 108, code: '1463', name: 'Memlük 1463', colorFamily: 'Gri & Antrasit', colors: C_GREY, tagline: 'Memlük — İnci grisi zarif klasik motif' },
-      { img: 115, code: '1464', name: 'Memlük 1464', colorFamily: 'Bordo & Kırmızı', colors: C_ROSE_BEIGE, tagline: 'Memlük — Kiremit gül & krem klasik zarafet' },
-      { img: 101, code: '1465', name: 'Memlük 1465', colorFamily: 'Mavi & Lacivert', colors: C_BLUE, tagline: 'Memlük — Buz mavisi & gümüş madalyon' },
-      { img: 111, code: '1466', name: 'Memlük 1466', colorFamily: 'Bordo & Kırmızı', colors: C_ROSE_BEIGE, tagline: 'Memlük — Antrasit & bordo detaylı klasik seri' },
-      { img: 153, code: 'AV04', name: 'Arven AV04', colorFamily: 'Krem & Bej', colors: C_CREAM, tagline: 'Arven — Yumuşak eskitme modern salon dokusu' },
-      { img: 151, code: 'AV05', name: 'Arven AV05', colorFamily: 'Krem & Bej', colors: C_ROSE_BEIGE, tagline: 'Arven — Sıcak toprak & krem çağdaş motif' },
+      { img: 123, code: 'VC01', name: 'Victoria VC01', colorFamily: 'Krem & Bej', colors: C_CREAM, detailImg: './images/catalog/img_092.jpg', availableSizeIds: SIZES_80_240, tagline: 'Victoria — Minimalist çizgi bordürlü fildişi' },
+      { img: 124, code: 'VC02', name: 'Victoria VC02', colorFamily: 'Gri & Antrasit', colors: C_GREY, detailImg: './images/catalog/img_092.jpg', availableSizeIds: SIZES_80_240, tagline: 'Victoria — Antrasit çerçeveli modern yalın seri' },
+      { img: 125, code: 'VC03', name: 'Victoria VC03', colorFamily: 'Krem & Bej', colors: C_CREAM, detailImg: './images/catalog/img_092.jpg', availableSizeIds: SIZES_80_240, tagline: 'Victoria — Saf krem dokulu minimalist tasarım' },
+      { img: 98, code: '1461', name: 'Memlük 1461', colorFamily: 'Krem & Bej', colors: C_CREAM, availableSizeIds: SIZES_120_300, rooms: ['Salon', 'Oturma Odası'], tagline: 'Memlük — Altın bej klasik sekizgen madalyon' },
+      { img: 114, code: '1462', name: 'Memlük 1462', colorFamily: 'Mavi & Lacivert', colors: C_BLUE, availableSizeIds: SIZES_120_300, rooms: ['Salon', 'Oturma Odası'], tagline: 'Memlük — Füme mavi & fildişi klasik göbek' },
+      { img: 108, code: '1463', name: 'Memlük 1463', colorFamily: 'Gri & Antrasit', colors: C_GREY, availableSizeIds: SIZES_120_300, rooms: ['Salon', 'Oturma Odası'], tagline: 'Memlük — İnci grisi zarif klasik motif' },
+      { img: 115, code: '1464', name: 'Memlük 1464', colorFamily: 'Bordo & Kırmızı', colors: C_ROSE_BEIGE, availableSizeIds: SIZES_120_300, rooms: ['Salon', 'Oturma Odası'], tagline: 'Memlük — Kiremit gül & krem klasik zarafet' },
+      { img: 101, code: '1465', name: 'Memlük 1465', colorFamily: 'Mavi & Lacivert', colors: C_BLUE, availableSizeIds: SIZES_120_300, rooms: ['Salon', 'Oturma Odası'], tagline: 'Memlük — Buz mavisi & gümüş madalyon' },
+      { img: 111, code: '1466', name: 'Memlük 1466', colorFamily: 'Bordo & Kırmızı', colors: C_ROSE_BEIGE, availableSizeIds: SIZES_120_300, rooms: ['Salon', 'Oturma Odası'], tagline: 'Memlük — Antrasit & bordo detaylı klasik seri' },
+      { img: 153, code: 'AV04', name: 'Arven AV04', colorFamily: 'Krem & Bej', colors: C_CREAM, availableSizeIds: SIZES_80_300_300, tagline: 'Arven — Yumuşak eskitme modern salon dokusu' },
+      { img: 151, code: 'AV05', name: 'Arven AV05', colorFamily: 'Krem & Bej', colors: C_ROSE_BEIGE, availableSizeIds: SIZES_80_300_300, tagline: 'Arven — Sıcak toprak & krem çağdaş motif' },
     ]
   ),
 
-  // 8. ENZO (Rixos Home) — 9 models
+  // 8. ENZO (Rixos Home) — katalog kartından birebir ebatlar (yolluk + yuvarlak)
   ...buildSeries(
     'enzo',
     'Enzo',
     {
-      tagline: 'Rixos Home Enzo — Doğal keten/sisal görünümlü düz dokuma + yuvarlak ebatlar',
+      tagline: 'Rixos Home Enzo — Modern düz dokuma, 400 cm yolluk ve yuvarlak ebatlar',
       description:
-        'Rixos Home Enzo koleksiyonu; minimalist çerçeve ve çizgi dokusuyla mutfak, yemek odası, koridor ve modern salonlarda zahmetsiz temizlik sunar. 400 cm yolluk ve yuvarlak seçenekleri mevcuttur.',
+        'Rixos Home Enzo koleksiyonu; 80×150 cm’den 200×290 cm’ye standart ebatların yanı sıra 400 cm uzun yolluk ve 120 / 160 / 200 cm yuvarlak seçenekleriyle üretilmektedir.',
       rooms: ['Yemek Odası', 'Salon', 'Koridor / Yolluk', 'Antre', 'Oturma Odası'],
-      badges: ['Rixos Home', 'Yuvarlak Ebatlı', 'Robot Süpürge Dostu'],
+      badges: ['Rixos Home', 'Yuvarlak Ebatlı', '400 cm Yolluk'],
       specs: {
-        yarn: 'Özel Düz Dokuma İplik (Sisal/Keten Efektli)',
-        pileHeightMm: 6,
-        density: 'Sıkı Düz Dokuma',
-        weightGrM2: 1850,
-        backing: 'Dokuma Taban',
-        edge: 'Temiz Şerit Bordür',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
+        brand: 'Rixos Home',
       },
       availableSizeIds: [
         '200x290',
@@ -893,28 +860,23 @@ export const PRODUCTS: RugProduct[] = [
     ]
   ),
 
-  // 9. MATRIX (Tuğra Halı — Kaymaz Taban) — 9 models
+  // 9. MATRIX (Tuğra Halı — Kaymaz Taban) — katalog kartından birebir
   ...buildSeries(
     'matrix',
     'Matrix Kaymaz Taban',
     {
-      tagline: 'Modern dokunuşlar, 1.300 gr/m² hafif yapı ve kaymaz taban güvencesi',
+      tagline: '1.300 gr/m² hafif yapı, %100 Polyester ve kaymaz taban',
       description:
-        'Matrix koleksiyonu; %100 polyester ipliği, kaymaz tabanı ve 80×400 / 100×400 yolluk ile yuvarlak ölçü seçenekleriyle günlük kullanımda üstün pratiklik sağlar.',
+        'Matrix koleksiyonu; 1.300 gr/m² ağırlık, 147.200 dokuma sıklığı, %100 polyester iplik, kaymaz taban ve 400 cm yolluk ile yuvarlak ölçü seçenekleriyle günlük kullanımda pratiklik sağlar.',
       rooms: ['Oturma Odası', 'Koridor / Yolluk', 'Antre', 'Yemek Odası'],
-      badges: ['Kaymaz Taban', '1.300 gr/m² Hafif', 'Yuvarlak Ebatlı'],
+      badges: ['Kaymaz Taban', '1.300 gr/m²', 'Yuvarlak Ebatlı'],
       specs: {
+        brand: 'Tuğra Halı',
         yarn: '%100 Polyester',
-        pileHeightMm: 5,
         density: '147.200 nokta / m²',
         weightGrM2: 1300,
-        backing: 'Özel Kaymaz Taban',
-        edge: 'Temiz Overlok',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
+        backing: 'Kaymaz Taban',
         easyClean: true,
-        customRunner: true,
       },
       availableSizeIds: [
         '200x290',
@@ -946,28 +908,21 @@ export const PRODUCTS: RugProduct[] = [
     ]
   ),
 
-  // 10. ANADOLU & ETNİK (Ahlat, Kütahya, Semerkand, Mervan) — 11 models
+  // 10. ANADOLU & ETNİK (Ahlat, Kütahya, Semerkand, Mervan) — katalog kartlarından birebir
   ...buildSeries(
     'anadolu',
     'Anadolu & Etnik',
     {
-      tagline: 'Ahlat — Geleneksel Anadolu motiflerinin 1.974.000 sıklıkla buluşması',
+      tagline: 'Ahlat — Geleneksel Anadolu motifleri, 6 mm hav, 1.974.000 sıklık',
       description:
-        'Ahlat serisi; 6 mm zarif hav yüksekliği, 1.974.000 dokuma sıklığı ve pamuk atkı yapısıyla Anadolu’nun güçlü kırmızı ve lacivert tonlarını evinize taşır.',
+        'Ahlat serisi; 6 mm hav yüksekliği, 1.974.000 dokuma sıklığı ve %9 Pamuk / %91 Polyester pamuk atkı yapısıyla Anadolu’nun güçlü renklerini evinize taşır.',
       rooms: ['Salon', 'Oturma Odası', 'Koridor / Yolluk'],
       badges: ['1.974.000 Sıklık', 'Pamuk Atkı', '6 mm Hav'],
       specs: {
+        brand: 'Tuğra Halı',
         yarn: '%9 Pamuk, %91 Polyester (Pamuk Atkı)',
         pileHeightMm: 6,
         density: '1.974.000 nokta / m²',
-        weightGrM2: 2200,
-        backing: 'Pamuk Atkı Dokuma Taban',
-        edge: 'Kısa Doğal Saçak',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
       },
       availableSizeIds: ['200x300', '160x230', '120x180', '100x300', '100x200', '80x300', '80x200', '80x150'],
       careInstructions: CARE_FLAT,
@@ -982,55 +937,57 @@ export const PRODUCTS: RugProduct[] = [
     'anadolu',
     'Anadolu & Etnik',
     {
-      tagline: 'Kütahya & Semerkand — Otantik pamuklu kilim dokuma',
+      tagline: 'Kütahya — %63 Pamuk, 1.750 gr/m² otantik kilim dokuma',
       description:
-        'Anadolu’nun köklü kilim geleneğinden ilham alan ince, hafif ve yüksek pamuk oranlı dokuma serileri; kolay serilir, taşınır ve günlük kullanımda konfor sunar.',
+        'Anadolu’nun köklü kilim geleneğinden ilham alan Kütahya serisi; ince, hafif ve yüksek pamuk oranlı yapısıyla kolay serilir ve taşınır.',
       rooms: ['Oturma Odası', 'Salon', 'Koridor / Yolluk', 'Antre'],
-      badges: ['Yüksek Pamuk Oranı', 'Hafif Kilim Doku', 'Kolay Temizlenir'],
+      badges: ['%63 Pamuk', '1.750 gr/m²', 'Kilim Doku'],
       specs: {
-        yarn: '%47–63 Pamuk, %37–45 Polyester',
-        pileHeightMm: 5,
-        density: 'Otantik Kilim Dokuma',
-        weightGrM2: 1700,
-        backing: 'Doğal Pamuk Dokuma',
-        edge: 'Otantik Saçak',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
+        brand: 'Tuğra Halı',
+        yarn: '%63 Pamuk, %37 Polyester',
+        weightGrM2: 1750,
       },
       availableSizeIds: ['200x300', '160x230', '120x180', '100x300', '100x200', '80x300', '80x150'],
       careInstructions: CARE_FLAT,
     },
-    [
-      { img: 149, code: 'KY02', name: 'Kütahya KY02', colorFamily: 'Krem & Bej', colors: C_CREAM, tagline: 'Kütahya — %63 Pamuk, 1.750 gr/m² otantik kilim' },
-      { img: 152, code: 'SN01', name: 'Semerkand SN01', colorFamily: 'Bordo & Kırmızı', colors: C_RED, tagline: 'Semerkand — %47 Pamuk, 1.650 gr/m² tarihi dokuma' },
-    ]
+    [{ img: 149, code: 'KY02', name: 'Kütahya KY02', colorFamily: 'Krem & Bej', colors: C_CREAM }]
   ),
   ...buildSeries(
     'anadolu',
     'Anadolu & Etnik',
     {
-      tagline: 'Mervan — Köklerinden ilham alan nostaljik sıcaklık ve 2.400 gr/m² kalite',
+      tagline: 'Semerkand — %47 Pamuk, 1.650 gr/m² tarihi dokuma',
       description:
-        'Mervan serisi; zengin renkleri, 2.400 gr/m² ağırlığı ve 6 mm zarif hav yüksekliğiyle klasik desen severler için 300×400 cm’ye kadar üretilmektedir.',
+        'Tarihi dokuma geleneklerinden ilham alan Semerkand serisi; %47 Pamuk, %45 Polyester ve %8 PP iplik karışımıyla yaşam alanlarına zamansız sıcaklık katar.',
+      rooms: ['Oturma Odası', 'Salon', 'Koridor / Yolluk', 'Antre'],
+      badges: ['%47 Pamuk', '1.650 gr/m²'],
+      specs: {
+        brand: 'Tuğra Halı',
+        yarn: '%47 Pamuk, %45 Polyester, %8 PP',
+        weightGrM2: 1650,
+      },
+      availableSizeIds: ['200x300', '160x230', '120x180', '100x300', '100x200', '80x300', '80x150'],
+      careInstructions: CARE_FLAT,
+    },
+    [{ img: 152, code: 'SN01', name: 'Semerkand SN01', colorFamily: 'Bordo & Kırmızı', colors: C_RED }]
+  ),
+  ...buildSeries(
+    'anadolu',
+    'Anadolu & Etnik',
+    {
+      tagline: 'Mervan — 6 mm hav, 2.400 gr/m², 480.000 dokuma sıklığı',
+      description:
+        'Mervan serisi; köklerinden ilham alan desenleri, 2.400 gr/m² ağırlığı, 480.000 dokuma sıklığı ve 6 mm hav yüksekliğiyle 300×400 cm’ye kadar üretilmektedir.',
       rooms: ['Salon', 'Oturma Odası', 'Koridor / Yolluk'],
       badges: ['2.400 gr/m²', '300×400 Mevcut', '6 mm Hav'],
       specs: {
+        brand: 'Tuğra Halı',
         yarn: '%100 Polyester',
         pileHeightMm: 6,
         density: '480.000 nokta / m²',
         weightGrM2: 2400,
-        backing: 'Dokuma Taban',
-        edge: 'Klasik Saçaklı',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
-        customRunner: true,
       },
-      availableSizeIds: ['300x400', '240x340', '200x290', '160x230', '120x180', '100x300', '100x200', '80x300', '80x150'],
+      availableSizeIds: SIZES_80_300_290,
       careInstructions: CARE_FLAT,
     },
     [
@@ -1043,30 +1000,24 @@ export const PRODUCTS: RugProduct[] = [
     ]
   ),
 
-  // 11. ÖZEL KESİM TASARIM & YOLLUK (Showroom Seçkisi) — 26 models
+  // 11. ÖZEL KESİM TASARIM & YOLLUK — tahmini ebat/gramaj YOK, özel ölçü & bilgi alma modu
   ...buildSeries(
     'ozel-kesim',
     'Özel Kesim Tasarım & Yolluk',
     {
-      tagline: 'Showroom özel koleksiyonu — Figürlü oval, dilimli, deri post ve özel yolluklar',
+      tagline: 'Showroom özel koleksiyonu — Ölçü ve stok bilgisi için bizimle iletişime geçin',
       description:
-        'Standart dikdörtgen formların ötesine geçen özel kesim tasarım halılar; salon, koridor ve mutfaklarda iddialı, modern ve dekoratif bir odak noktası yaratır. İstediğiniz ölçüde hazırlanabilir.',
+        'Özel kesim tasarım halı ve koridor yollukları; mekânınızın şekline ve ihtiyacınıza göre farklı ölçülerde temin edilmektedir. İstediğiniz en × boy ölçüsünü hesaplayarak mağazamızdan anında stok ve ölçü teyidi alabilirsiniz.',
       rooms: ['Salon', 'Koridor / Yolluk', 'Antre', 'Oturma Odası'],
-      badges: ['Özel Kesim Tasarım', 'Showroom Seçkisi', 'Özel Ölçü'],
+      badges: ['Özel Kesim Tasarım', 'Showroom Seçkisi'],
       specs: {
-        yarn: 'Özel Lazer Kesim / Kadife & Deri Efektli Dokuma',
-        pileHeightMm: 8,
-        density: 'Özel Tasarım Üretim',
-        weightGrM2: 2100,
-        backing: 'Kaymaz / Özel Kesim Taban',
-        edge: 'Lazer & Figürlü Özel Bitim',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: true,
-        easyClean: true,
+        brand: 'Rıdvan Halı Showroom',
+        cutForms: 'Özel Tasarım / Figürlü Kesim',
         customRunner: true,
       },
-      availableSizeIds: ['200x290', '160x230', '120x180', '100x300', '80x300', '80x150'],
+      availableSizeIds: [],
+      sizeNote:
+        'Bu özel tasarım modelde mevcut ebatlar stok durumuna ve talebe göre değişiklik göstermektedir. Aşağıdan odanızın veya koridorunuzun en × boy ölçüsünü belirleyerek WhatsApp’tan anında uygun ölçü bilgisi alabilirsiniz.',
       careInstructions: CARE_FLAT,
     },
     [
@@ -1100,30 +1051,25 @@ export const PRODUCTS: RugProduct[] = [
     ]
   ),
 
-  // 12. TAVŞAN POSTU & PELUŞ SERİLERİ — 12 models
+  // 12. TAVŞAN POSTU & PELUŞ SERİLERİ — sadece görselde gerçekten yazan rulo & kesim bilgileri
   ...buildSeries(
     'pelus-post',
     'Tavşan Postu & Peluş',
     {
-      tagline: '160’lık ve 200’lük rulo — Post, bulut, kare, oval ve yuvarlak özel kesim',
+      tagline: '160’lık & 200’lük rulo — Post, bulut, kare, oval ve yuvarlak özel kesim',
       description:
-        'Ultra yumuşak tavşan tüyü, kabartmalı Bubble ve Zümrüt peluş serileri; yatak odası, genç odası ve modern salonlarda istenilen renk ve özel formda (post, bulut, oval, yuvarlak) kesilerek hazırlanır.',
+        'Tavşan postu, Bubble, Class ve Zümrüt peluş serilerinde istediğiniz renk ve ölçüde özel kesim yapılmaktadır. Odanızın ölçüsünü aşağıdan hesaplayarak WhatsApp üzerinden hemen bilgi alabilirsiniz.',
       rooms: ['Yatak Odası', 'Oturma Odası', 'Çocuk Odası', 'Salon'],
-      badges: ['Özel Form Kesim', '160 / 200 Rulo', 'Ultra Yumuşak'],
+      badges: ['Özel Form Kesim', '160 / 200 Rulo'],
       specs: {
-        yarn: 'Ultra Yumuşak Tavşan Tüyü / Bubble Peluş',
-        pileHeightMm: 18,
-        density: 'Yoğun Peluş Dokuma',
-        weightGrM2: 2200,
-        backing: 'Yumuşak Süet / Kaymaz Taban',
-        edge: 'Özel Form Kesim & Temiz Bitim',
-        underfloorHeating: true,
-        dustFree: true,
-        robotVacuum: false,
-        easyClean: true,
+        brand: 'Rıdvan Halı Özel Kesim',
+        rollInfo: '160 cm ve 200 cm Rulo Seçenekleri',
+        cutForms: 'Post, Bulut, Kare, Oval ve Yuvarlak Kesim',
         customRunner: true,
       },
-      availableSizeIds: ['200x290', '160x230', '120x180', '80x150', '160x160y', '200x200y'],
+      availableSizeIds: [],
+      sizeNote:
+        '160’lık ve 200’lük rulolardan dilediğiniz ölçüde; post, bulut, kare, oval veya yuvarlak formda özel kesim yapılmaktadır. İstediğiniz ölçüyü aşağıdan belirleyip WhatsApp’tan hemen bilgi alabilirsiniz.',
       careInstructions: CARE_PLUSH,
     },
     [

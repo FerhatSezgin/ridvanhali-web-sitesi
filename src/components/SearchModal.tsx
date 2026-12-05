@@ -101,8 +101,9 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
           ) : (
             results.map((product) => {
               const sizes = getSizesForProduct(product);
-              const minM2 = Math.min(...sizes.map((s) => s.areaM2));
-              const maxM2 = Math.max(...sizes.map((s) => s.areaM2));
+              const hasSizes = sizes.length > 0;
+              const minM2 = hasSizes ? Math.min(...sizes.map((s) => s.areaM2)) : 0;
+              const maxM2 = hasSizes ? Math.max(...sizes.map((s) => s.areaM2)) : 0;
               return (
                 <button
                   key={product.id}
@@ -126,7 +127,8 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
                     </div>
                     <div className="font-serif text-xl text-obsidian truncate">{product.name}</div>
                     <div className="text-xs text-stone-muted font-mono tabular-nums mt-0.5">
-                      {formatM2(minM2)} – {formatM2(maxM2)} · {product.specs.pileHeightMm} mm hav
+                      {hasSizes ? `${formatM2(minM2)} – ${formatM2(maxM2)}` : 'Özel Ölçü / Stok Teyitli'}
+                      {product.specs.pileHeightMm !== undefined ? ` · ${product.specs.pileHeightMm} mm hav` : ''}
                     </div>
                   </div>
                   <ArrowRight className="w-4 h-4 text-stone-muted group-hover:text-obsidian group-hover:translate-x-1 transition-all shrink-0" />
