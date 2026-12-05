@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { CollectionsShowcase } from './components/CollectionsShowcase';
 import { CatalogFilters, CatalogSection } from './components/CatalogSection';
 import { SizeGuideSection } from './components/SizeGuideSection';
+import { ProjectsSection } from './components/ProjectsSection';
 import { CraftsmanshipSection } from './components/CraftsmanshipSection';
 import { ContactSection } from './components/ContactSection';
 import { ProductDetailModal } from './components/ProductDetailModal';
@@ -64,6 +65,8 @@ export default function App() {
         />
 
         <SizeGuideSection onFilterBySizeClass={handleFilterBySizeClass} />
+
+        <ProjectsSection />
 
         <CraftsmanshipSection />
       </main>

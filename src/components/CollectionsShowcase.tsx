@@ -20,8 +20,8 @@ export function CollectionsShowcase({ onSelectCollection }: CollectionsShowcaseP
           </h2>
         </div>
         <p className="max-w-md text-sm text-stone-muted leading-relaxed">
-          Rölyef kabartmalı modern serilerden doğal bukle dokumalara ve eskitme vintage desenlere kadar
-          Rıdvan Halı koleksiyonlarını seçerek katalogda anında filtreleyin.
+          Tuğra Halı, La Boutique, Rixos Home serilerinden özel kesim tasarım halılara ve tavşan
+          postuna kadar <strong className="text-obsidian">12 koleksiyonu</strong> seçerek katalogda anında filtreleyin.
         </p>
       </div>
 
@@ -33,10 +33,10 @@ export function CollectionsShowcase({ onSelectCollection }: CollectionsShowcaseP
             <motion.button
               key={col.id}
               type="button"
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.65, delay: idx * 0.08 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.5, delay: (idx % 4) * 0.06 }}
               onClick={() => {
                 onSelectCollection(col.id);
                 document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });

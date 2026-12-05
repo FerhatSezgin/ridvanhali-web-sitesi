@@ -10,7 +10,7 @@ const navLinks = [
   { label: 'Koleksiyonlar', href: '#koleksiyonlar' },
   { label: 'Katalog', href: '#katalog' },
   { label: 'Ölçü & m² Rehberi', href: '#olcu-rehberi' },
-  { label: 'Zanaat', href: '#zanaat' },
+  { label: 'Uygulamalar', href: '#uygulamalar' },
   { label: 'Showroom', href: '#iletisim' },
 ];
 

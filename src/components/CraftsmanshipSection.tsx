@@ -4,27 +4,27 @@ import { Flame, Layers, Scissors, ShieldCheck } from 'lucide-react';
 const PILLARS = [
   {
     icon: Layers,
-    stat: '1.400.000’e kadar',
+    stat: '2.000.000’e kadar',
     title: 'Yüksek Nokta Sıklığı',
-    desc: 'Milimetrik desen netliği ve uzun yıllar ezilmeden formunu koruyan yoğun ilmek mimarisi.',
+    desc: 'Milimetrik desen netliği ve uzun yıllar keçeleşmeden formunu koruyan yoğun ilmek mimarisi.',
   },
   {
     icon: Flame,
     stat: '%100 Doğal',
-    title: 'Pamuk Taban Teknolojisi',
-    desc: 'Sentetik yapıştırıcı kokusu olmadan nefes alan, yerden ısıtmalı zeminlere tam uyumlu pamuk taban.',
+    title: 'Pamuk Taban & Atkı',
+    desc: 'Sentetik yapıştırıcı kokusu olmadan nefes alan, yerden ısıtmalı zeminlere tam uyumlu doğal taban.',
   },
   {
     icon: ShieldCheck,
-    stat: 'Antialerjik',
+    stat: 'Keçeleşmez',
     title: 'Tozumaz & Robot Dostu',
     desc: 'Tüy ve hav bırakmayan modern iplik yapısıyla temiz hava kalitesi ve robot süpürgelerle zahmetsiz bakım.',
   },
   {
     icon: Scissors,
-    stat: '80 / 100 cm En',
-    title: 'Özel Kesme Yolluk',
-    desc: 'Koridor, antre ve mutfaklarınız için istenilen boyda santimetrik kesim, overlok ve saçak bitişi.',
+    stat: 'Yerinde Uygulama',
+    title: 'Özel Kesim & Merdiven',
+    desc: 'Özel kesim yolluk ve tavşan postunun yanı sıra merdiven halı kaplama, ofis halıfleks ve çim halı uygulamaları.',
   },
 ];
 
@@ -63,7 +63,7 @@ export function CraftsmanshipSection() {
           {/* Right: Editorial Copy & Pillars */}
           <div className="lg:col-span-6">
             <span className="text-[11px] uppercase tracking-[0.26em] text-champagne font-semibold">
-              04 / Zanaat & Teknoloji
+              05 / Zanaat & Teknoloji
             </span>
             <h2 className="font-serif text-4xl sm:text-5xl text-alabaster mt-3 leading-[1.05]">
               Geleneksel dokuma kültürü,{' '}

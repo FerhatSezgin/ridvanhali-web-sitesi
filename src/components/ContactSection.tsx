@@ -13,7 +13,7 @@ export function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-6">
             <span className="text-[11px] uppercase tracking-[0.26em] text-bronze font-semibold">
-              05 / Showroom & İletişim
+              06 / Showroom & İletişim
             </span>
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-obsidian mt-3 leading-[1.03]">
               Dokuları yakından <br />
@@ -143,6 +143,9 @@ export function ContactSection() {
             </a>
             <a href="#olcu-rehberi" className="hover:text-obsidian transition-colors">
               m² Rehberi
+            </a>
+            <a href="#uygulamalar" className="hover:text-obsidian transition-colors">
+              Uygulamalar
             </a>
             <a
               href="#top"

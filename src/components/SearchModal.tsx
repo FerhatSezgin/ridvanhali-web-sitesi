@@ -64,7 +64,7 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Model adı, ürün kodu (RH-LM-101), renk veya ölçü (200x290, 6 m²) arayın..."
+            placeholder="Model adı, kod (MO04, ASN05, 1954, EZ08), seri veya ölçü (6 m², Yuvarlak) arayın..."
             className="w-full bg-transparent text-sm sm:text-base text-obsidian placeholder:text-stone-muted/70 focus:outline-none"
           />
           <button
@@ -80,7 +80,7 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
         {/* Quick suggestions */}
         <div className="px-5 py-2.5 bg-limestone/50 border-b border-obsidian/8 flex flex-wrap items-center gap-2 text-[11px]">
           <span className="text-stone-muted">Hızlı Arama:</span>
-          {['Lumina', '6 m²', 'Yolluk', 'Bukle', 'Vintage', 'RH-AN'].map((term) => (
+          {['Monarch', 'Asena', 'Bianca', 'Nazenin', 'Enzo', 'Yuvarlak', 'Tavşan Postu', '12 m²'].map((term) => (
             <button
               key={term}
               type="button"

@@ -55,10 +55,9 @@ export function Hero({ onSelectCollection }: HeroProps) {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="mt-6 max-w-xl text-sm sm:text-base text-white/75 leading-relaxed font-light"
             >
-              Rıdvan Halı koleksiyonlarını tüm teknik detaylarıyla inceleyin: standart{' '}
-              <span className="text-white font-medium">1,20 m²’den 8,16 m²’ye</span> uzanan
-              ölçüler, özel kesme yolluk alternatifleri, hav yüksekliği ve %100 doğal pamuk taban
-              kalitesi tek katalogda.
+              Rıdvan Halı’nın <span className="text-white font-medium">12 gerçek koleksiyonu ve 140+ modelini</span>{' '}
+              tüm teknik detaylarıyla inceleyin: <span className="text-white font-medium">1,20 m²’den 12,00 m²’ye</span>{' '}
+              standart ve yuvarlak ölçüler, özel kesim yolluklar, tavşan postu ile merdiven & çim halı uygulamaları tek katalogda.
             </motion.p>
 
             <motion.div
@@ -94,14 +93,15 @@ export function Hero({ onSelectCollection }: HeroProps) {
             <div className="rounded-2xl border border-white/15 bg-obsidian/65 backdrop-blur-xl p-6">
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-white/60 mb-4">
                 <span>Öne Çıkan Seriler</span>
-                <span className="font-mono text-champagne">04 Seri</span>
+                <span className="font-mono text-champagne">12 Koleksiyon</span>
               </div>
               <div className="divide-y divide-white/10">
                 {[
-                  { id: 'lumina', name: 'Lumina', meta: '11 mm · Rölyef' },
-                  { id: 'anatolia', name: 'Anatolia Modern', meta: '10 mm · 1.2M Sıklık' },
-                  { id: 'vela', name: 'Vela Bukle', meta: '9 mm · Tozumaz' },
-                  { id: 'siena', name: 'Siena Vintage', meta: '8 mm · İpeksi Viskon' },
+                  { id: 'asena', name: 'Asena', meta: '15 mm · 2.0M Sıklık' },
+                  { id: 'monarch', name: 'Monarch', meta: '10 mm · 1.24M Sıklık' },
+                  { id: 'bianca', name: 'Bianca', meta: '7 mm · 3.000 gr/m²' },
+                  { id: 'nazenin', name: 'Nazenin & Boutique', meta: '19 Modern Desen' },
+                  { id: 'ozel-kesim', name: 'Özel Kesim & Yolluk', meta: 'Oval · Deri · Gold' },
                 ].map((c) => (
                   <button
                     key={c.id}
@@ -136,22 +136,22 @@ export function Hero({ onSelectCollection }: HeroProps) {
           <div className="flex items-start gap-3">
             <Ruler className="w-4 h-4 text-champagne shrink-0 mt-0.5" />
             <div>
-              <div className="font-mono text-white text-sm">1,20 – 8,16 m²</div>
-              <div className="text-white/55 mt-0.5">8 Standart Ölçü & Özel Kesim</div>
+              <div className="font-mono text-white text-sm">1,20 – 12,00 m²</div>
+              <div className="text-white/55 mt-0.5">18 Standart, Yolluk & Yuvarlak Ölçü</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
             <Layers className="w-4 h-4 text-champagne shrink-0 mt-0.5" />
             <div>
-              <div className="font-mono text-white text-sm">%100 Pamuk Taban</div>
-              <div className="text-white/55 mt-0.5">Yerden Isıtmaya Tam Uyum</div>
+              <div className="font-mono text-white text-sm">2.000.000’e Varan</div>
+              <div className="text-white/55 mt-0.5">Yüksek Nokta / m² Dokuma Sıklığı</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
             <Compass className="w-4 h-4 text-champagne shrink-0 mt-0.5" />
             <div>
-              <div className="font-mono text-white text-sm">1.400.000’e Varan</div>
-              <div className="text-white/55 mt-0.5">Yüksek Nokta / m² Sıklığı</div>
+              <div className="font-mono text-white text-sm">Merdiven & Çim Halı</div>
+              <div className="text-white/55 mt-0.5">Yerinde Keşif ve Profesyonel Montaj</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
