@@ -6,8 +6,9 @@ import { siteConfig } from '../data/siteConfig';
 
 const CATEGORY_TABS: ('Tümü' | ProjectCategory)[] = [
   'Tümü',
+  'Cami & Mescid Halısı',
   'Merdiven Halı Kaplama',
-  'Duvardan Duvara & Ofis',
+  'Duvardan Duvara & Karo Halı',
   'Çim Halı & Dış Mekân',
 ];
 
@@ -50,7 +51,7 @@ export function ProjectsSection() {
   }, [lightboxIndex, filtered.length]);
 
   const discoveryWhatsappUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(
-    'Merhaba Rıdvan Halı, merdiven halı kaplama / duvardan duvara döşeme / çim halı uygulaması için keşif ve ölçü bilgisi almak istiyorum.'
+    'Merhaba Rıdvan Halı, cami halısı / merdiven kaplama / karo halı veya çim halı uygulaması için keşif ve ölçü bilgisi almak istiyorum.'
   )}`;
 
   return (
@@ -65,15 +66,15 @@ export function ProjectsSection() {
             04 / Uygulamalarımız & Projeler
           </span>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-obsidian mt-3 leading-[1.03]">
-            Merdiven, ofis ve{' '}
+            Cami, merdiven, ofis ve{' '}
             <span className="italic font-light text-stone-muted">dış mekân uygulamalarımız.</span>
           </h2>
         </div>
 
         <div className="flex flex-col items-start lg:items-end gap-3">
           <p className="max-w-md text-sm text-stone-muted leading-relaxed lg:text-right">
-            Hazır halı koleksiyonlarımızın yanı sıra kendi profesyonel ekibimizle villa merdiven halı
-            kaplama, duvardan duvara halıfleks ve çim halı uygulamaları yapıyoruz.
+            Hazır halı koleksiyonlarımızın yanı sıra kendi profesyonel ekibimizle cami & mescid
+            halısı, villa merdiven kaplama, ofis karo halı ve çim halı uygulamaları yapıyoruz.
           </p>
           <a
             href={discoveryWhatsappUrl}

@@ -150,8 +150,8 @@ export function Hero({ onSelectCollection }: HeroProps) {
           <div className="flex items-start gap-3">
             <Compass className="w-4 h-4 text-champagne shrink-0 mt-0.5" />
             <div>
-              <div className="font-mono text-white text-sm">Merdiven & Çim Halı</div>
-              <div className="text-white/55 mt-0.5">Yerinde Keşif ve Profesyonel Montaj</div>
+              <div className="font-mono text-white text-sm">Cami, Merdiven & Ofis</div>
+              <div className="text-white/55 mt-0.5">Karo Halı, Çim Halı & Yerinde Montaj</div>
             </div>
           </div>
           <div className="flex items-start gap-3">

@@ -47,7 +47,7 @@ export interface RugProduct {
   tagline: string;
   description: string;
   image: string;
-  detailImage: string;
+  detailImage?: string;
   colorFamily: ColorFamily;
   colors: { name: string; hex: string }[];
   rooms: RoomType[];
@@ -461,7 +461,7 @@ function buildSeries(
     tagline: item.tagline ?? defaults.tagline,
     description: defaults.description,
     image: `./images/catalog/img_${pad3(item.img)}.jpg`,
-    detailImage: item.detailImg ?? defaults.detailImage ?? './images/craft-macro.jpg',
+    detailImage: item.detailImg ?? defaults.detailImage,
     colorFamily: item.colorFamily,
     colors: item.colors,
     rooms: item.rooms ?? defaults.rooms,

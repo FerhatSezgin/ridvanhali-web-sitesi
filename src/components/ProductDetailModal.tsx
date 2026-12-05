@@ -114,7 +114,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
           <div className="lg:col-span-5 bg-limestone relative flex flex-col justify-between overflow-hidden min-h-85 lg:min-h-full">
             <div className="relative flex-1 overflow-hidden">
               <img
-                src={activePhoto === 'main' ? product.image : product.detailImage}
+                src={activePhoto === 'detail' && product.detailImage ? product.detailImage : product.image}
                 alt={product.name}
                 onClick={() => setZoomed((z) => !z)}
                 className={`w-full h-full object-cover transition-transform duration-700 cursor-zoom-in ${
@@ -139,38 +139,49 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               </div>
             </div>
 
-            {/* Bottom Photo Switcher Strip */}
+            {/* Bottom Photo Switcher / Zoom Strip */}
             <div className="p-4 bg-obsidian/90 backdrop-blur-md text-white flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
+              {product.detailImage ? (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePhoto('main');
+                      setZoomed(false);
+                    }}
+                    className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      activePhoto === 'main'
+                        ? 'bg-white text-obsidian'
+                        : 'bg-white/10 text-white/75 hover:bg-white/20'
+                    }`}
+                  >
+                    Mekan Görünümü
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePhoto('detail');
+                      setZoomed(false);
+                    }}
+                    className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      activePhoto === 'detail'
+                        ? 'bg-white text-obsidian'
+                        : 'bg-white/10 text-white/75 hover:bg-white/20'
+                    }`}
+                  >
+                    Doku Yakın Çekim
+                  </button>
+                </div>
+              ) : (
                 <button
                   type="button"
-                  onClick={() => {
-                    setActivePhoto('main');
-                    setZoomed(false);
-                  }}
-                  className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                    activePhoto === 'main'
-                      ? 'bg-white text-obsidian'
-                      : 'bg-white/10 text-white/75 hover:bg-white/20'
-                  }`}
+                  onClick={() => setZoomed((z) => !z)}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/12 hover:bg-white/22 text-xs font-medium text-white transition-colors cursor-pointer"
                 >
-                  Mekan Görünümü
+                  {zoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
+                  {zoomed ? 'Normal Görünüme Dön' : 'Görseli Yakınlaştır'}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActivePhoto('detail');
-                    setZoomed(false);
-                  }}
-                  className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                    activePhoto === 'detail'
-                      ? 'bg-white text-obsidian'
-                      : 'bg-white/10 text-white/75 hover:bg-white/20'
-                  }`}
-                >
-                  Doku & Saçak Yakın Çekim
-                </button>
-              </div>
+              )}
 
               <span className="hidden sm:inline font-mono text-[11px] text-champagne">
                 {product.specs.pileHeightMm} mm Hav

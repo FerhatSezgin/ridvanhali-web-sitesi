@@ -1,6 +1,7 @@
 export type ProjectCategory =
+  | 'Cami & Mescid Halısı'
   | 'Merdiven Halı Kaplama'
-  | 'Duvardan Duvara & Ofis'
+  | 'Duvardan Duvara & Karo Halı'
   | 'Çim Halı & Dış Mekân';
 
 export interface InstallationProject {
@@ -13,6 +14,112 @@ export interface InstallationProject {
 }
 
 export const PROJECTS: InstallationProject[] = [
+  // Cami & Mescid Halısı
+  {
+    id: 'proj-256',
+    title: 'Turkuaz Saflı & Göbekli Cami Halısı',
+    category: 'Cami & Mescid Halısı',
+    location: 'Cami Ana Harim',
+    description: 'Geniş ana harimde sütun etrafı sıfır firesiz kesim, saflı ve özel motifli turkuaz cami halısı döşemesi.',
+    image: './images/projects/proj_256.jpg',
+  },
+  {
+    id: 'proj-248',
+    title: 'Mihrap Önü Özel Kesim Cami Halısı',
+    category: 'Cami & Mescid Halısı',
+    location: 'Mihrap & Minber Alanı',
+    description: 'Mihrap basamağı ve safların kıble eksenine milimetrik hizalandığı yoğun dokuma turkuaz cami halısı.',
+    image: './images/projects/proj_248.jpg',
+  },
+  {
+    id: 'proj-251',
+    title: 'Modern Mimari Camii Saflı Halı',
+    category: 'Cami & Mescid Halısı',
+    location: 'Büyük Cami Projesi',
+    description: 'Geniş açıklıklı modern cami salonunda kesintisiz saf çizgili yüksek yoğunluklu akrilik/yün cami halısı.',
+    image: './images/projects/proj_251.jpg',
+  },
+  {
+    id: 'proj-264',
+    title: 'Kubbeyle Uyumlu Turkuaz Saf Halısı',
+    category: 'Cami & Mescid Halısı',
+    location: 'Cami Ana Salon',
+    description: 'Büyük cami projelerinde akustik konfor ve uzun yıllar ezilmez form sunan profesyonel döşeme.',
+    image: './images/projects/proj_264.jpg',
+  },
+  {
+    id: 'proj-235',
+    title: 'Sütunlu Cami Salon Halı Uygulaması',
+    category: 'Cami & Mescid Halısı',
+    location: 'Cami Projesi',
+    description: 'Ahşap kaplı sütun kenarlarında sıfır boşluklu, özel desen devamlılığı korunmuş cami halısı.',
+    image: './images/projects/proj_235.jpg',
+  },
+  {
+    id: 'proj-242',
+    title: 'Kadınlar Mahfili & Balkon Cami Halısı',
+    category: 'Cami & Mescid Halısı',
+    location: 'Üst Kat Mahfil',
+    description: 'Üst kat balkon ve mahfil alanlarında bordür desenli turkuaz cami halısı uygulaması.',
+    image: './images/projects/proj_242.jpg',
+  },
+  {
+    id: 'proj-258',
+    title: 'Geniş Harim Turkuaz Bordürlü Cami Halısı',
+    category: 'Cami & Mescid Halısı',
+    location: 'Cami Uygulaması',
+    description: 'Klasik hat sanatı ve kubbe mimarisiyle bütünleşen ferah turkuaz tonlu cami halısı.',
+    image: './images/projects/proj_258.jpg',
+  },
+  {
+    id: 'proj-253',
+    title: 'Üstten Görünüm Tam Harim Döşeme',
+    category: 'Cami & Mescid Halısı',
+    location: 'Büyük Cami Projesi',
+    description: 'Yüzlerce metrekarelik cami tabanında gergin, ek yeri belirsiz profesyonel montaj.',
+    image: './images/projects/proj_253.jpg',
+  },
+  {
+    id: 'proj-232',
+    title: 'Ferah Gün Işıklı Cami Halısı',
+    category: 'Cami & Mescid Halısı',
+    location: 'Cami Projesi',
+    description: 'Yoğun cemaat kullanımına dayanıklı, kolay süpürülebilir yüksek gramajlı cami halısı.',
+    image: './images/projects/proj_232.jpg',
+  },
+  {
+    id: 'proj-241',
+    title: 'Simetrik Saf Çizgili Turkuaz Halı',
+    category: 'Cami & Mescid Halısı',
+    location: 'Cami Ana Harim',
+    description: 'Koyu lacivert saf bordürleriyle net hizalama sağlayan uzun ömürlü cami halısı.',
+    image: './images/projects/proj_241.jpg',
+  },
+  {
+    id: 'proj-261',
+    title: 'İş Yeri / Kurum Mescidi Turkuaz Halı',
+    category: 'Cami & Mescid Halısı',
+    location: 'Kurumsal Mescid',
+    description: 'Özel bordür çerçeveli, duvardan duvara tam ölçülü kurumsal mescid halı uygulaması.',
+    image: './images/projects/proj_261.jpg',
+  },
+  {
+    id: 'proj-267',
+    title: 'Modern Mescid Duvardan Duvara Kaplama',
+    category: 'Cami & Mescid Halısı',
+    location: 'Kurumsal Mescid',
+    description: 'Geniş mescid ve ibadet alanları için yüksek konforlu turkuaz halı döşemesi.',
+    image: './images/projects/proj_267.jpg',
+  },
+  {
+    id: 'proj-006',
+    title: 'Mescid Giriş & Merdiven Tam Kaplama',
+    category: 'Cami & Mescid Halısı',
+    location: 'Darıca / Kocaeli',
+    description: 'Mescid ve ibadethane merdiven ile ayakkabılık holü tam halı kaplama projesi.',
+    image: './images/projects/proj_006.jpg',
+  },
+
   // Merdiven Halı Kaplama
   {
     id: 'proj-214',
@@ -135,6 +242,14 @@ export const PROJECTS: InstallationProject[] = [
     image: './images/projects/proj_001.jpg',
   },
   {
+    id: 'proj-277',
+    title: 'Bordo Tam Kaplama Merdiven Uygulaması',
+    category: 'Merdiven Halı Kaplama',
+    location: 'Konut & Dubleks',
+    description: 'Dönüşlü ahşap/beton basamaklarda pürüzsüz kesimli bordo merdiven halı kaplama.',
+    image: './images/projects/proj_277.jpg',
+  },
+  {
     id: 'proj-165',
     title: 'Bordo Klasik Merdiven Uygulaması',
     category: 'Merdiven Halı Kaplama',
@@ -143,11 +258,35 @@ export const PROJECTS: InstallationProject[] = [
     image: './images/projects/proj_165.jpg',
   },
 
-  // Duvardan Duvara & Ofis
+  // Duvardan Duvara & Karo Halı
+  {
+    id: 'proj-271',
+    title: 'Çizgili Modüler Karo Halı Ofis Projesi',
+    category: 'Duvardan Duvara & Karo Halı',
+    location: 'Kurumsal Ofis',
+    description: 'Çapraz döşeme desenli, akustik ve yoğun trafiğe dayanıklı modüler ofis karo halısı.',
+    image: './images/projects/proj_271.jpg',
+  },
+  {
+    id: 'proj-275',
+    title: 'Yönetici Ofisi Gri Karo Halı',
+    category: 'Duvardan Duvara & Karo Halı',
+    location: 'Yönetim Katı',
+    description: 'Lokal değişime imkan veren pratik ve şık modern ofis karo halı uygulaması.',
+    image: './images/projects/proj_275.jpg',
+  },
+  {
+    id: 'proj-268',
+    title: 'Parlak Gri Kadife Oda & Ofis Kaplama',
+    category: 'Duvardan Duvara & Karo Halı',
+    location: 'Modern İç Mekân',
+    description: 'Süpürgelik kenarlarına kusursuz oturan yumuşak gri duvardan duvara halıfleks.',
+    image: './images/projects/proj_268.jpg',
+  },
   {
     id: 'proj-195',
     title: 'Antrasit Kadife Koridor & Hol Kaplama',
-    category: 'Duvardan Duvara & Ofis',
+    category: 'Duvardan Duvara & Karo Halı',
     location: 'Konut Projesi',
     description: 'Merdiven sahanlığı ve koridorlarda bütüncül duvardan duvara kadife halı döşeme.',
     image: './images/projects/proj_195.jpg',
@@ -155,7 +294,7 @@ export const PROJECTS: InstallationProject[] = [
   {
     id: 'proj-203',
     title: 'Vizon Duvardan Duvara Hol Uygulaması',
-    category: 'Duvardan Duvara & Ofis',
+    category: 'Duvardan Duvara & Karo Halı',
     location: 'Konut Projesi',
     description: 'Süpürgelik kenarlarına tam oturan pürüzsüz duvardan duvara halıfleks kaplama.',
     image: './images/projects/proj_203.jpg',
@@ -163,7 +302,7 @@ export const PROJECTS: InstallationProject[] = [
   {
     id: 'proj-002',
     title: 'Ofis & Ticari Alan Halıfleks Döşeme',
-    category: 'Duvardan Duvara & Ofis',
+    category: 'Duvardan Duvara & Karo Halı',
     location: 'Darıca / Kocaeli',
     description: 'Akustik konfor ve profesyonel görünüm sunan ticari tip antrasit halıfleks uygulaması.',
     image: './images/projects/proj_002.jpg',
@@ -171,23 +310,15 @@ export const PROJECTS: InstallationProject[] = [
   {
     id: 'proj-005',
     title: 'Etkinlik & Oyun Alanı Zemin Kaplama',
-    category: 'Duvardan Duvara & Ofis',
+    category: 'Duvardan Duvara & Karo Halı',
     location: 'Eğitim / Etkinlik Alanı',
     description: 'Çocukların güvenle vakit geçirebileceği yumuşak ve hijyenik duvardan duvara kaplama.',
     image: './images/projects/proj_005.jpg',
   },
   {
-    id: 'proj-006',
-    title: 'Cami & Mescid Giriş-Merdiven Kaplama',
-    category: 'Duvardan Duvara & Ofis',
-    location: 'Darıca / Kocaeli',
-    description: 'Mescid ve ibadethane merdiven ile ayakkabılık holü tam halı kaplama projesi.',
-    image: './images/projects/proj_006.jpg',
-  },
-  {
     id: 'proj-003',
     title: 'Yerinde Profesyonel Kesim & Montaj',
-    category: 'Duvardan Duvara & Ofis',
+    category: 'Duvardan Duvara & Karo Halı',
     location: 'Uygulama Ekibimiz',
     description: 'Kendi uzman ekibimizle yerinde ücretsiz keşif, ölçü alımı ve anahtar teslim montaj.',
     image: './images/projects/proj_003.jpg',
