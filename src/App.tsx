@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { CollectionsShowcase } from './components/CollectionsShowcase';
+import { BrandsSection } from './components/BrandsSection';
 import { CatalogFilters, CatalogSection } from './components/CatalogSection';
 import { SizeGuideSection } from './components/SizeGuideSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { CraftsmanshipSection } from './components/CraftsmanshipSection';
+import { ProjectsSection, ProjectTab } from './components/ProjectsSection';
 import { ContactSection } from './components/ContactSection';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { SearchModal } from './components/SearchModal';
@@ -14,18 +13,19 @@ import { PRODUCTS, RugProduct, RugSize } from './data/catalog';
 
 export default function App() {
   const [filters, setFilters] = useState<CatalogFilters>({
+    categoryId: 'all',
     collectionId: 'all',
     room: 'Tümü',
     sizeClass: 'all',
     colorFamily: 'Tümü',
-    onlyCustomRunner: false,
     search: '',
   });
+  const [projectCategory, setProjectCategory] = useState<ProjectTab>('Tümü');
   const [selectedProduct, setSelectedProduct] = useState<RugProduct | null>(null);
   const [modalList, setModalList] = useState<RugProduct[]>(PRODUCTS);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  // Global Cmd/Ctrl+K shortcut for instant catalog search
+  // Global Cmd/Ctrl+K shortcut for quick catalog search
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -36,13 +36,6 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
-
-  const handleSelectCollection = (collectionId: string) => {
-    setFilters((prev) => ({
-      ...prev,
-      collectionId,
-    }));
-  };
 
   const handleFilterBySizeClass = (sizeClass: RugSize['sizeClass']) => {
     setFilters((prev) => ({
@@ -81,9 +74,9 @@ export default function App() {
       <Navbar onOpenSearch={() => setSearchOpen(true)} />
 
       <main>
-        <Hero onSelectCollection={handleSelectCollection} />
+        <Hero />
 
-        <CollectionsShowcase onSelectCollection={handleSelectCollection} />
+        <BrandsSection onSelectProjectCategory={(cat) => setProjectCategory(cat)} />
 
         <CatalogSection
           filters={filters}
@@ -93,9 +86,10 @@ export default function App() {
 
         <SizeGuideSection onFilterBySizeClass={handleFilterBySizeClass} />
 
-        <ProjectsSection />
-
-        <CraftsmanshipSection />
+        <ProjectsSection
+          activeCategory={projectCategory}
+          onChangeCategory={setProjectCategory}
+        />
       </main>
 
       <ContactSection />
@@ -110,14 +104,14 @@ export default function App() {
         totalCount={modalList.length}
       />
 
-      {/* Instant Spotlight Search */}
+      {/* Quick Search Modal */}
       <SearchModal
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectProduct={(p) => handleSelectProduct(p, PRODUCTS)}
       />
 
-      {/* Subtle Floating WhatsApp Shortcut */}
+      {/* Floating WhatsApp Shortcut */}
       <FloatingWhatsApp hidden={Boolean(selectedProduct) || searchOpen} />
     </div>
   );

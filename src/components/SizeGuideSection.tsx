@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Calculator, Ruler } from 'lucide-react';
+import { ArrowRight, Calculator, ChevronDown, ChevronUp, Ruler } from 'lucide-react';
 import { STANDARD_SIZES, RugSize, formatM2 } from '../data/catalog';
 
 interface SizeGuideSectionProps {
@@ -14,7 +14,7 @@ const ROOM_PRESETS = [
     m2: '8,16 m²',
     common: '8 m² Salon Halısı',
     sizeClass: '8m2' as const,
-    note: 'Geniş L koltuklar veya 3’lü + 3’lü + berjer oturma gruplarının ön ayakları halı üzerinde kalacak şekilde yerleşim sağlar.',
+    note: 'Geniş salonlar ve büyük L koltuk grupları için idealdir.',
   },
   {
     id: 'standart-salon',
@@ -23,7 +23,7 @@ const ROOM_PRESETS = [
     m2: '5,80 m²',
     common: '6 m² Standart Salon',
     sizeClass: '6m2' as const,
-    note: 'Türkiye’de en sık tercih edilen salon ölçüsü. Orta sehpa ve oturma grubu arasında dengeli bir çerçeve oluşturur.',
+    note: 'En sık tercih edilen standart salon ve orta sehpa ölçüsü.',
   },
   {
     id: 'oturma',
@@ -32,7 +32,7 @@ const ROOM_PRESETS = [
     m2: '3,68 m²',
     common: '4 m² Oda Halısı',
     sizeClass: '4m2' as const,
-    note: 'Kompakt oturma odaları veya çift kişilik yatağın alt 2/3 bölümünü saran modern yatak odası yerleşimi için idealdir.',
+    note: 'Oturma odaları ve çift kişilik yatak odaları için idealdir.',
   },
   {
     id: 'koridor',
@@ -41,18 +41,17 @@ const ROOM_PRESETS = [
     m2: '2,40 m²',
     common: 'Standart & Kesme Yolluk',
     sizeClass: 'yolluk' as const,
-    note: 'Koridor genişliğinden her iki yandan 15–20 cm boşluk bırakılması ferah bir mimari görünüm sağlar.',
+    note: 'Koridor, antre ve mutfak için standart veya özel kesim yolluklar.',
   },
 ];
 
 export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps) {
-  const [activeRoom, setActiveRoom] = useState(ROOM_PRESETS[1]);
   const [calcWidth, setCalcWidth] = useState<number>(200);
   const [calcLength, setCalcLength] = useState<number>(290);
+  const [showTable, setShowTable] = useState(false);
 
   const calcArea = (calcWidth * calcLength) / 10000;
 
-  // Recommend closest standard size
   const recommendedSize = STANDARD_SIZES.reduce((prev, curr) => {
     const prevDiff = Math.abs(prev.areaM2 - calcArea);
     const currDiff = Math.abs(curr.areaM2 - calcArea);
@@ -62,212 +61,74 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
   return (
     <section
       id="olcu-rehberi"
-      className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 max-w-350 mx-auto border-t border-obsidian/10"
+      className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 max-w-350 mx-auto border-t border-obsidian/10"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
         <div>
-          <span className="text-[11px] uppercase tracking-[0.26em] text-bronze font-semibold">
-            03 / Ölçü & Metrekare Rehberi
+          <span className="text-[11px] uppercase tracking-[0.24em] text-bronze font-semibold">
+            Ölçü Rehberi
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-obsidian mt-3 leading-[1.03]">
-            Odanıza en doğru <span className="italic font-light text-stone-muted">m² ölçüsünü bulun.</span>
+          <h2 className="font-serif text-3xl sm:text-5xl text-obsidian mt-2 leading-[1.08]">
+            Odanıza uygun <span className="italic font-light text-stone-muted">ölçüyü kolayca seçin.</span>
           </h2>
         </div>
         <p className="max-w-md text-sm text-stone-muted leading-relaxed">
-          Halı sektöründe “6 m²” veya “4 m²” olarak anılan standart ölçülerin gerçek santimetre ve
-          metrekare karşılıklarını inceleyin ya da kendi alanınızı saniyeler içinde hesaplayın.
+          En çok tercih edilen oda ölçülerine tıklayarak uygun modelleri listeleyin veya kendi
+          ölçünüzü hesaplayın.
         </p>
       </div>
 
-      {/* Top Interactive Split: Architectural Floorplan + Live m² Calculator */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-12">
-        {/* Left: Visual Floorplan Schematic */}
-        <div className="lg:col-span-7 rounded-3xl bg-white border border-obsidian/10 p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {ROOM_PRESETS.map((preset) => {
-                const active = activeRoom.id === preset.id;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => setActiveRoom(preset)}
-                    className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                      active
-                        ? 'bg-obsidian text-alabaster'
-                        : 'bg-alabaster text-stone-muted hover:bg-limestone hover:text-obsidian'
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Minimal Architectural SVG Floorplan */}
-            <div className="rounded-2xl bg-alabaster border border-obsidian/8 p-6 sm:p-8 flex items-center justify-center">
-              <svg
-                viewBox="0 0 420 230"
-                className="w-full max-w-105 h-auto"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                {/* Room outer blueprint grid */}
-                <rect
-                  x="10"
-                  y="10"
-                  width="400"
-                  height="210"
-                  rx="12"
-                  stroke="#151412"
-                  strokeOpacity="0.14"
-                  strokeDasharray="4 4"
-                />
-
-                {activeRoom.id === 'koridor' ? (
-                  <>
-                    {/* Corridor walls */}
-                    <line x1="20" y1="55" x2="400" y2="55" stroke="#151412" strokeWidth="2" />
-                    <line x1="20" y1="175" x2="400" y2="175" stroke="#151412" strokeWidth="2" />
-                    {/* Runner rug */}
-                    <rect
-                      x="55"
-                      y="82"
-                      width="310"
-                      height="66"
-                      rx="4"
-                      fill="#9C7248"
-                      fillOpacity="0.18"
-                      stroke="#9C7248"
-                      strokeWidth="1.75"
-                    />
-                    <text
-                      x="210"
-                      y="119"
-                      textAnchor="middle"
-                      fill="#151412"
-                      fontSize="12"
-                      fontFamily="JetBrains Mono, monospace"
-                    >
-                      80 × 300 cm · 2,40 m²
-                    </text>
-                  </>
-                ) : (
-                  <>
-                    {/* Sofa top */}
-                    <rect
-                      x="110"
-                      y="24"
-                      width="200"
-                      height="36"
-                      rx="8"
-                      fill="#ECE7DD"
-                      stroke="#151412"
-                      strokeOpacity="0.35"
-                    />
-                    {/* Side armchairs */}
-                    <rect
-                      x="38"
-                      y="78"
-                      width="42"
-                      height="74"
-                      rx="8"
-                      fill="#ECE7DD"
-                      stroke="#151412"
-                      strokeOpacity="0.35"
-                    />
-                    <rect
-                      x="340"
-                      y="78"
-                      width="42"
-                      height="74"
-                      rx="8"
-                      fill="#ECE7DD"
-                      stroke="#151412"
-                      strokeOpacity="0.35"
-                    />
-                    {/* Rug area scales dynamically by room preset */}
-                    <rect
-                      x={activeRoom.id === 'salon' ? 68 : activeRoom.id === 'standart-salon' ? 92 : 118}
-                      y={activeRoom.id === 'salon' ? 48 : activeRoom.id === 'standart-salon' ? 58 : 70}
-                      width={activeRoom.id === 'salon' ? 284 : activeRoom.id === 'standart-salon' ? 236 : 184}
-                      height={activeRoom.id === 'salon' ? 148 : activeRoom.id === 'standart-salon' ? 128 : 106}
-                      rx="5"
-                      fill="#9C7248"
-                      fillOpacity="0.18"
-                      stroke="#9C7248"
-                      strokeWidth="1.8"
-                    />
-                    {/* Coffee table */}
-                    <rect
-                      x="166"
-                      y="102"
-                      width="88"
-                      height="44"
-                      rx="6"
-                      fill="#FFFFFF"
-                      stroke="#151412"
-                      strokeOpacity="0.45"
-                    />
-                    <text
-                      x="210"
-                      y="128"
-                      textAnchor="middle"
-                      fill="#151412"
-                      fontSize="11"
-                      fontFamily="JetBrains Mono, monospace"
-                    >
-                      {activeRoom.m2}
-                    </text>
-                  </>
-                )}
-              </svg>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-obsidian/8">
-            <div>
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono text-sm font-semibold text-obsidian">
-                  {activeRoom.size}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-limestone font-mono text-xs text-bronze font-semibold">
-                  {activeRoom.m2}
-                </span>
-              </div>
-              <p className="text-xs text-stone-muted mt-1.5 max-w-lg leading-relaxed">
-                {activeRoom.note}
-              </p>
-            </div>
+      {/* Clean Split: 4 Popular Room Cards + Live m² Calculator */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {ROOM_PRESETS.map((preset) => (
             <button
+              key={preset.id}
               type="button"
               onClick={() => {
-                onFilterBySizeClass(activeRoom.sizeClass);
+                onFilterBySizeClass(preset.sizeClass);
                 document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.14em] font-medium hover:bg-bronze transition-colors shrink-0 cursor-pointer self-start sm:self-center"
+              className="group text-left rounded-2xl bg-white border border-obsidian/10 hover:border-bronze/60 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(21,20,18,0.06)] cursor-pointer"
             >
-              Bu Ölçüdeki Halılar
-              <ArrowRight className="w-3.5 h-3.5" />
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-obsidian">{preset.label}</span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-limestone font-mono text-[11px] text-bronze font-semibold">
+                    {preset.m2}
+                  </span>
+                </div>
+                <div className="font-serif text-2xl sm:text-3xl text-obsidian mt-2">
+                  {preset.size}
+                </div>
+                <p className="text-xs text-stone-muted mt-2 leading-relaxed">{preset.note}</p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-obsidian/8 flex items-center justify-between text-xs">
+                <span className="text-stone-muted">{preset.common}</span>
+                <span className="inline-flex items-center gap-1 font-semibold text-bronze group-hover:translate-x-0.5 transition-transform">
+                  Gör
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
             </button>
-          </div>
+          ))}
         </div>
 
-        {/* Right: Live Custom m² Calculator */}
-        <div className="lg:col-span-5 rounded-3xl bg-obsidian text-alabaster p-6 sm:p-8 flex flex-col justify-between">
+        {/* Right: Simple Live m² Calculator */}
+        <div className="lg:col-span-5 rounded-2xl bg-obsidian text-alabaster p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 text-champagne text-[11px] uppercase tracking-[0.22em] font-semibold">
+            <div className="flex items-center gap-2 text-champagne text-[11px] uppercase tracking-[0.2em] font-semibold">
               <Calculator className="w-4 h-4" />
-              Canlı m² Hesaplayıcı
+              m² Hesaplayıcı
             </div>
-            <h3 className="font-serif text-3xl sm:text-4xl mt-2.5 leading-tight">
-              Odanızın ölçüsünü girin, metrekareyi anında görün.
+            <h3 className="font-serif text-2xl sm:text-3xl mt-2 leading-snug">
+              Ölçünüzü girin, en yakın standardı görün.
             </h3>
 
-            <div className="mt-7 space-y-5">
+            <div className="mt-6 space-y-4">
               <div>
-                <div className="flex justify-between text-xs mb-2">
+                <div className="flex justify-between text-xs mb-1.5">
                   <span className="text-white/70">En (Genişlik)</span>
                   <span className="font-mono text-champagne font-semibold">{calcWidth} cm</span>
                 </div>
@@ -283,7 +144,7 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
               </div>
 
               <div>
-                <div className="flex justify-between text-xs mb-2">
+                <div className="flex justify-between text-xs mb-1.5">
                   <span className="text-white/70">Boy (Uzunluk)</span>
                   <span className="font-mono text-champagne font-semibold">{calcLength} cm</span>
                 </div>
@@ -300,27 +161,22 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
             </div>
           </div>
 
-          {/* Calculated Result Box */}
-          <div className="mt-8 pt-6 border-t border-white/15 space-y-4">
+          <div className="mt-6 pt-5 border-t border-white/15 space-y-3.5">
             <div className="flex items-baseline justify-between">
-              <span className="text-xs uppercase tracking-[0.16em] text-white/60">
-                Hesaplanan Alan
-              </span>
-              <span className="font-mono text-4xl text-champagne font-medium tabular-nums">
+              <span className="text-xs text-white/65">Hesaplanan Alan</span>
+              <span className="font-mono text-3xl text-champagne font-medium tabular-nums">
                 {formatM2(calcArea)}
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/8 border border-white/10">
-              <div className="text-[11px] uppercase tracking-[0.16em] text-white/55">
-                En Yakın Standart Rıdvan Halı Ölçüsü
-              </div>
-              <div className="flex items-center justify-between mt-1.5">
-                <span className="font-mono text-sm font-semibold text-white">
+            <div className="p-3.5 rounded-xl bg-white/8 border border-white/10 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <div className="text-white/55 text-[11px]">Önerilen Standart Ölçü</div>
+                <div className="font-mono font-semibold text-white mt-0.5">
                   {recommendedSize.label} ({formatM2(recommendedSize.areaM2)})
-                </span>
-                <span className="text-xs text-champagne">{recommendedSize.commonName}</span>
+                </div>
               </div>
+              <span className="text-champagne text-right">{recommendedSize.commonName}</span>
             </div>
 
             <button
@@ -329,75 +185,76 @@ export function SizeGuideSection({ onFilterBySizeClass }: SizeGuideSectionProps)
                 onFilterBySizeClass(recommendedSize.sizeClass);
                 document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-alabaster text-obsidian text-xs uppercase tracking-[0.16em] font-semibold hover:bg-champagne transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-alabaster text-obsidian text-xs uppercase tracking-[0.14em] font-semibold hover:bg-champagne transition-colors cursor-pointer"
             >
-              Önerilen Ölçüdeki Modelleri Listele
+              Bu Ölçüdeki Modelleri Gör
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Complete Standard Turkish Rug Size Table */}
-      <div className="rounded-3xl bg-white border border-obsidian/10 overflow-hidden">
-        <div className="px-6 sm:px-8 py-5 border-b border-obsidian/10 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Ruler className="w-4 h-4 text-bronze" />
-            <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-obsidian">
-              Standart Halı Ebatları & Metrekare Tablosu
-            </h3>
-          </div>
-          <span className="hidden sm:inline text-xs text-stone-muted">
-            Filtrelemek için herhangi bir ölçü satırına tıklayın
+      {/* Collapsible Full Size Table */}
+      <div className="mt-6">
+        <button
+          type="button"
+          onClick={() => setShowTable((v) => !v)}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-obsidian/12 text-xs font-medium text-obsidian hover:border-bronze transition-colors cursor-pointer"
+        >
+          <Ruler className="w-3.5 h-3.5 text-bronze" />
+          <span>
+            {showTable
+              ? 'Standart Ebat Tablosunu Gizle'
+              : `Tüm Standart Ebat Tablosunu Gör (${STANDARD_SIZES.length} Ölçü)`}
           </span>
-        </div>
+          {showTable ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </button>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-obsidian/8 bg-alabaster/70 text-[11px] uppercase tracking-[0.16em] text-stone-muted">
-                <th className="py-3.5 px-6 font-medium">Ölçü (cm)</th>
-                <th className="py-3.5 px-6 font-medium">Net Alan (m²)</th>
-                <th className="py-3.5 px-6 font-medium">Sektör Karşılığı</th>
-                <th className="py-3.5 px-6 font-medium hidden md:table-cell">Önerilen Kullanım</th>
-                <th className="py-3.5 px-6 font-medium text-right">Katalog</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-obsidian/8 text-sm">
-              {STANDARD_SIZES.map((sz) => (
-                <tr
-                  key={sz.id}
-                  onClick={() => {
-                    onFilterBySizeClass(sz.sizeClass);
-                    document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="hover:bg-alabaster transition-colors cursor-pointer group"
-                >
-                  <td className="py-4 px-6 font-mono font-semibold text-obsidian tabular-nums whitespace-nowrap">
-                    {sz.label}
-                  </td>
-                  <td className="py-4 px-6 font-mono font-semibold text-bronze tabular-nums whitespace-nowrap">
-                    {formatM2(sz.areaM2)}
-                  </td>
-                  <td className="py-4 px-6 font-medium text-obsidian whitespace-nowrap">
-                    {sz.commonName}
-                  </td>
-                  <td className="py-4 px-6 text-xs text-stone-muted hidden md:table-cell">
-                    {sz.roomFit}
-                  </td>
-                  <td className="py-4 px-6 text-right">
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-obsidian group-hover:text-bronze transition-colors whitespace-nowrap">
-                      Modelleri Gör
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        {showTable && (
+          <div className="mt-4 rounded-2xl bg-white border border-obsidian/10 overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-obsidian/8 bg-alabaster/70 text-[11px] uppercase tracking-[0.14em] text-stone-muted">
+                    <th className="py-3 px-5 font-medium">Ölçü (cm)</th>
+                    <th className="py-3 px-5 font-medium">Alan (m²)</th>
+                    <th className="py-3 px-5 font-medium">Karşılığı</th>
+                    <th className="py-3 px-5 font-medium text-right">Katalog</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-obsidian/8 text-sm">
+                  {STANDARD_SIZES.map((sz) => (
+                    <tr
+                      key={sz.id}
+                      onClick={() => {
+                        onFilterBySizeClass(sz.sizeClass);
+                        document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="hover:bg-alabaster transition-colors cursor-pointer group"
+                    >
+                      <td className="py-3.5 px-5 font-mono font-semibold text-obsidian tabular-nums whitespace-nowrap">
+                        {sz.label}
+                      </td>
+                      <td className="py-3.5 px-5 font-mono font-semibold text-bronze tabular-nums whitespace-nowrap">
+                        {formatM2(sz.areaM2)}
+                      </td>
+                      <td className="py-3.5 px-5 text-obsidian whitespace-nowrap">
+                        {sz.commonName}
+                      </td>
+                      <td className="py-3.5 px-5 text-right">
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-obsidian group-hover:text-bronze transition-colors whitespace-nowrap">
+                          Modelleri Gör
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
 }
-

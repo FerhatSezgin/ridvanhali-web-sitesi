@@ -7,11 +7,11 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { label: 'Koleksiyonlar', href: '#koleksiyonlar' },
+  { label: 'Markalar', href: '#markalar' },
   { label: 'Katalog', href: '#katalog' },
-  { label: 'Ölçü & m² Rehberi', href: '#olcu-rehberi' },
+  { label: 'Ölçü Rehberi', href: '#olcu-rehberi' },
   { label: 'Uygulamalar', href: '#uygulamalar' },
-  { label: 'Showroom', href: '#iletisim' },
+  { label: 'İletişim', href: '#iletisim' },
 ];
 
 export function Navbar({ onOpenSearch }: NavbarProps) {
@@ -96,14 +96,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             aria-label="Katalogda Ara"
           >
             <Search className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Model veya m² Ara</span>
-            <kbd
-              className={`hidden md:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded ${
-                scrolled ? 'bg-limestone text-stone-muted' : 'bg-white/15 text-white/80'
-              }`}
-            >
-              ⌘K
-            </kbd>
+            <span className="hidden sm:inline">Model Ara</span>
           </button>
 
           <a

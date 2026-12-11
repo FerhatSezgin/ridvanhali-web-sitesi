@@ -4,17 +4,23 @@ import { ChevronLeft, ChevronRight, MapPin, MessageCircle, Maximize2, X } from '
 import { InstallationProject, PROJECTS, ProjectCategory } from '../data/projects';
 import { siteConfig } from '../data/siteConfig';
 
-const CATEGORY_TABS: ('Tümü' | ProjectCategory)[] = [
+export type ProjectTab = 'Tümü' | ProjectCategory;
+
+interface ProjectsSectionProps {
+  activeCategory: ProjectTab;
+  onChangeCategory: (category: ProjectTab) => void;
+}
+
+const CATEGORY_TABS: ProjectTab[] = [
   'Tümü',
   'Cami & Mescid Halısı',
-  'Merdiven Halı Kaplama',
   'Duvardan Duvara & Karo Halı',
   'Çim Halı & Dış Mekân',
+  'Merdiven Halı Kaplama',
 ];
 
-export function ProjectsSection() {
-  const [activeCategory, setActiveCategory] = useState<'Tümü' | ProjectCategory>('Tümü');
-  const [visibleCount, setVisibleCount] = useState(8);
+export function ProjectsSection({ activeCategory, onChangeCategory }: ProjectsSectionProps) {
+  const [visibleCount, setVisibleCount] = useState(4);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filtered = useMemo(() => {
@@ -27,7 +33,7 @@ export function ProjectsSection() {
     lightboxIndex !== null ? filtered[lightboxIndex] ?? null : null;
 
   useEffect(() => {
-    setVisibleCount(8);
+    setVisibleCount(4);
     setLightboxIndex(null);
   }, [activeCategory]);
 
@@ -51,45 +57,39 @@ export function ProjectsSection() {
   }, [lightboxIndex, filtered.length]);
 
   const discoveryWhatsappUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(
-    'Merhaba Rıdvan Halı, cami halısı / merdiven kaplama / karo halı veya çim halı uygulaması için keşif ve ölçü bilgisi almak istiyorum.'
+    'Merhaba Rıdvan Halı, cami halısı / halıfleks / karo halı / merdiven veya çim halı uygulaması için keşif ve bilgi almak istiyorum.'
   )}`;
 
   return (
     <section
       id="uygulamalar"
-      className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 max-w-350 mx-auto border-t border-obsidian/10"
+      className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 max-w-350 mx-auto border-t border-obsidian/10"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
         <div>
-          <span className="text-[11px] uppercase tracking-[0.26em] text-bronze font-semibold">
-            04 / Uygulamalarımız & Projeler
+          <span className="text-[11px] uppercase tracking-[0.24em] text-bronze font-semibold">
+            Uygulamalarımız
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-obsidian mt-3 leading-[1.03]">
-            Cami, merdiven, ofis ve{' '}
-            <span className="italic font-light text-stone-muted">dış mekân uygulamalarımız.</span>
+          <h2 className="font-serif text-3xl sm:text-5xl text-obsidian mt-2 leading-[1.08]">
+            Cami, halıfleks, karo ve{' '}
+            <span className="italic font-light text-stone-muted">çim halı projelerimiz.</span>
           </h2>
         </div>
 
-        <div className="flex flex-col items-start lg:items-end gap-3">
-          <p className="max-w-md text-sm text-stone-muted leading-relaxed lg:text-right">
-            Hazır halı koleksiyonlarımızın yanı sıra kendi profesyonel ekibimizle cami & mescid
-            halısı, villa merdiven kaplama, ofis karo halı ve çim halı uygulamaları yapıyoruz.
-          </p>
-          <a
-            href={discoveryWhatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.15em] font-medium hover:bg-bronze transition-colors"
-          >
-            <MessageCircle className="w-3.5 h-3.5" />
-            Keşif & Ölçü İçin Bilgi Al
-          </a>
-        </div>
+        <a
+          href={discoveryWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.14em] font-medium hover:bg-bronze transition-colors self-start lg:self-auto shrink-0"
+        >
+          <MessageCircle className="w-3.5 h-3.5" />
+          Keşif & Ölçü İçin Yazın
+        </a>
       </div>
 
       {/* Category Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-2 mb-8">
+      <div className="flex flex-wrap items-center gap-2 mb-7">
         {CATEGORY_TABS.map((cat) => {
           const active = activeCategory === cat;
           const count =
@@ -100,8 +100,8 @@ export function ProjectsSection() {
             <button
               key={cat}
               type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
+              onClick={() => onChangeCategory(cat)}
+              className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer border ${
                 active
                   ? 'bg-obsidian border-obsidian text-alabaster'
                   : 'bg-white border-obsidian/10 text-obsidian/80 hover:border-bronze'
@@ -119,24 +119,24 @@ export function ProjectsSection() {
           <motion.button
             key={project.id}
             type="button"
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.45, delay: (idx % 4) * 0.05 }}
+            transition={{ duration: 0.4, delay: (idx % 4) * 0.04 }}
             onClick={() => setLightboxIndex(idx)}
-            className="group relative text-left rounded-2xl overflow-hidden bg-limestone border border-obsidian/10 cursor-pointer flex flex-col hover:shadow-[0_20px_45px_rgba(21,20,18,0.10)] transition-all duration-500"
+            className="group relative text-left rounded-2xl overflow-hidden bg-limestone border border-obsidian/10 cursor-pointer flex flex-col hover:shadow-[0_18px_38px_rgba(21,20,18,0.09)] transition-all duration-300"
           >
             <div className="relative aspect-3/4 w-full overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-linear-to-t from-obsidian/80 via-obsidian/15 to-transparent" />
 
-              <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                <span className="px-2.5 py-1 rounded-full bg-obsidian/70 backdrop-blur-md text-[10px] uppercase tracking-[0.14em] text-champagne">
+              <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span className="px-2.5 py-1 rounded-full bg-obsidian/70 backdrop-blur-md text-[10px] uppercase tracking-[0.12em] text-champagne">
                   {project.category}
                 </span>
                 <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center opacity-80 group-hover:opacity-100 group-hover:bg-white group-hover:text-obsidian transition-all">
@@ -158,11 +158,11 @@ export function ProjectsSection() {
 
       {/* Show More Projects */}
       {visibleCount < filtered.length && (
-        <div className="mt-10 text-center">
+        <div className="mt-8 text-center">
           <button
             type="button"
             onClick={() => setVisibleCount((c) => c + 8)}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white border border-obsidian/15 text-xs uppercase tracking-[0.16em] font-semibold text-obsidian hover:bg-obsidian hover:text-alabaster transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white border border-obsidian/15 text-xs uppercase tracking-[0.14em] font-semibold text-obsidian hover:bg-obsidian hover:text-alabaster transition-colors cursor-pointer"
           >
             Daha Fazla Uygulama Göster ({filtered.length - visibleCount} proje daha)
           </button>
@@ -235,4 +235,3 @@ export function ProjectsSection() {
     </section>
   );
 }
-

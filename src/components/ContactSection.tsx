@@ -12,15 +12,15 @@ export function ContactSection() {
   return (
     <footer id="iletisim" className="bg-alabaster border-t border-obsidian/10">
       {/* Showroom & Direct Inquiry Band */}
-      <div className="max-w-350 mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+      <div className="max-w-350 mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5">
-            <span className="text-[11px] uppercase tracking-[0.26em] text-bronze font-semibold">
-              05 / Showroom & İletişim
+            <span className="text-[11px] uppercase tracking-[0.24em] text-bronze font-semibold">
+              Mağaza & İletişim
             </span>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-obsidian mt-3 leading-[1.03]">
-              Dokuları yakından <br />
-              <span className="italic font-light text-stone-muted">deneyimlemek için bekleriz.</span>
+            <h2 className="font-serif text-3xl sm:text-5xl text-obsidian mt-2.5 leading-[1.08]">
+              Mağazamıza bekleriz, <br />
+              <span className="italic font-light text-stone-muted">bize hemen ulaşın.</span>
             </h2>
             <p className="mt-5 max-w-lg text-sm text-stone-muted leading-relaxed">
               Beğendiğiniz modelin ürün kodunu ve odanızın ölçüsünü bizimle paylaşın; stok, özel
@@ -154,14 +154,14 @@ export function ContactSection() {
             <span>© {new Date().getFullYear()} Tüm hakları saklıdır.</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
-            <a href="#koleksiyonlar" className="hover:text-obsidian transition-colors">
-              Koleksiyonlar
+            <a href="#markalar" className="hover:text-obsidian transition-colors">
+              Markalar
             </a>
             <a href="#katalog" className="hover:text-obsidian transition-colors">
               Katalog
             </a>
             <a href="#olcu-rehberi" className="hover:text-obsidian transition-colors">
-              m² Rehberi
+              Ölçü Rehberi
             </a>
             <a href="#uygulamalar" className="hover:text-obsidian transition-colors">
               Uygulamalar
