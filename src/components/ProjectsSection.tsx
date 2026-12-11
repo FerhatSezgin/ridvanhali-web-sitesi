@@ -11,20 +11,34 @@ interface ProjectsSectionProps {
   onChangeCategory: (category: ProjectTab) => void;
 }
 
-const CATEGORY_TABS: ProjectTab[] = [
-  'Tümü',
+const CATEGORY_ORDER: ProjectCategory[] = [
   'Cami & Mescid Halısı',
   'Duvardan Duvara & Karo Halı',
   'Çim Halı & Dış Mekân',
   'Merdiven Halı Kaplama',
 ];
 
+const CATEGORY_TABS: ProjectTab[] = ['Tümü', ...CATEGORY_ORDER];
+
+// Interleave categories so "Tümü" immediately showcases all 4 application types side by side
+const INTERLEAVED_PROJECTS: InstallationProject[] = (() => {
+  const buckets = CATEGORY_ORDER.map((cat) => PROJECTS.filter((p) => p.category === cat));
+  const result: InstallationProject[] = [];
+  const maxLen = Math.max(...buckets.map((b) => b.length));
+  for (let i = 0; i < maxLen; i++) {
+    for (const bucket of buckets) {
+      if (bucket[i]) result.push(bucket[i]);
+    }
+  }
+  return result;
+})();
+
 export function ProjectsSection({ activeCategory, onChangeCategory }: ProjectsSectionProps) {
   const [visibleCount, setVisibleCount] = useState(4);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filtered = useMemo(() => {
-    if (activeCategory === 'Tümü') return PROJECTS;
+    if (activeCategory === 'Tümü') return INTERLEAVED_PROJECTS;
     return PROJECTS.filter((p) => p.category === activeCategory);
   }, [activeCategory]);
 
