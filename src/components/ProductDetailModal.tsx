@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Check,
@@ -66,9 +66,13 @@ export function ProductDetailModal({
   const [customLength, setCustomLength] = useState<number>(300);
   const [useCustomRunner, setUseCustomRunner] = useState(false);
   const [copied, setCopied] = useState(false);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
+  const desktopScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (product) {
+      mobileScrollRef.current?.scrollTo({ top: 0 });
+      desktopScrollRef.current?.scrollTo({ top: 0 });
       const sizes = getSizesForProduct(product);
       const defaultSize = sizes.find((s) => s.id === '200x290') ?? sizes[0];
       setSelectedSizeId(defaultSize?.id ?? '');
@@ -178,10 +182,57 @@ export function ProductDetailModal({
           exit={{ opacity: 0, y: 16, scale: 0.98 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-315 h-full sm:h-[92vh] bg-alabaster sm:rounded-3xl overflow-hidden shadow-2xl border border-obsidian/15 grid grid-cols-1 lg:grid-cols-12"
+          className="relative w-full max-w-315 h-full sm:h-[92vh] bg-alabaster sm:rounded-3xl overflow-hidden shadow-2xl border border-obsidian/15 flex flex-col"
         >
-          {/* Floating Close & Prev/Next Controls */}
-          <div className="absolute top-4 right-4 z-30 flex items-center gap-2">
+          {/* Mobile Slim Sticky Top Bar (zero overlap with photo, always accessible while scrolling) */}
+          <div className="lg:hidden shrink-0 z-30 bg-alabaster/95 backdrop-blur-md border-b border-obsidian/10 px-4 py-2.5 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-[10px] uppercase tracking-[0.16em] text-bronze font-semibold truncate">
+                {product.collectionName}
+              </div>
+              <div className="font-serif text-lg text-obsidian leading-tight truncate">
+                {product.name}
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {onPrev && onNext && totalCount && totalCount > 1 && (
+                <div className="inline-flex items-center rounded-full bg-white border border-obsidian/15 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={onPrev}
+                    aria-label="Önceki Halı"
+                    className="p-2 text-obsidian hover:bg-obsidian hover:text-white transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  {currentIndex !== undefined && (
+                    <span className="px-1.5 text-[11px] text-stone-muted tabular-nums select-none">
+                      {currentIndex + 1}/{totalCount}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={onNext}
+                    aria-label="Sonraki Halı"
+                    className="p-2 text-obsidian hover:bg-obsidian hover:text-white transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Detayı Kapat"
+                className="w-9 h-9 rounded-full bg-white hover:bg-obsidian text-obsidian hover:text-white border border-obsidian/15 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop Floating Close & Prev/Next Controls */}
+          <div className="hidden lg:flex absolute top-4 right-4 z-30 items-center gap-2">
             {onPrev && onNext && totalCount && totalCount > 1 && (
               <div className="inline-flex items-center rounded-full bg-white/95 backdrop-blur-md border border-obsidian/15 shadow-md overflow-hidden">
                 <button
@@ -219,73 +270,81 @@ export function ProductDetailModal({
             </button>
           </div>
 
-          {/* LEFT: Clean Unobstructed Visual Gallery */}
-          <div className="lg:col-span-5 bg-limestone relative flex flex-col justify-between overflow-hidden min-h-80 lg:min-h-full">
-            <div className="relative flex-1 overflow-hidden">
-              <img
-                src={activePhoto === 'detail' && product.detailImage ? product.detailImage : product.image}
-                alt={product.name}
-                onClick={() => setZoomed((z) => !z)}
-                className={`w-full h-full object-cover transition-transform duration-500 cursor-zoom-in ${
-                  zoomed ? 'scale-150 cursor-zoom-out' : 'scale-100'
-                }`}
-              />
-            </div>
-
-            {/* Bottom Photo Controls */}
-            <div className="p-3.5 sm:p-4 bg-obsidian/92 text-white flex items-center justify-between gap-3">
-              {product.detailImage ? (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActivePhoto('main');
-                      setZoomed(false);
-                    }}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                      activePhoto === 'main'
-                        ? 'bg-white text-obsidian'
-                        : 'bg-white/10 text-white/75 hover:bg-white/20'
-                    }`}
-                  >
-                    Mekan Görünümü
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActivePhoto('detail');
-                      setZoomed(false);
-                    }}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                      activePhoto === 'detail'
-                        ? 'bg-white text-obsidian'
-                        : 'bg-white/10 text-white/75 hover:bg-white/20'
-                    }`}
-                  >
-                    Yakın Çekim
-                  </button>
-                </div>
-              ) : (
-                <button
-                  type="button"
+          {/* Body: Single smooth scroll on mobile/tablet; split-screen on desktop */}
+          <div
+            ref={mobileScrollRef}
+            className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col lg:grid lg:grid-cols-12"
+          >
+            {/* LEFT: Clean Unobstructed Visual Gallery */}
+            <div className="lg:col-span-5 bg-limestone relative flex flex-col justify-between shrink-0 lg:h-full lg:overflow-hidden">
+              <div className="relative aspect-3/4 sm:aspect-4/5 lg:aspect-auto lg:flex-1 overflow-hidden">
+                <img
+                  src={activePhoto === 'detail' && product.detailImage ? product.detailImage : product.image}
+                  alt={product.name}
                   onClick={() => setZoomed((z) => !z)}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 hover:bg-white/22 text-xs font-medium text-white transition-colors cursor-pointer"
-                >
-                  {zoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
-                  {zoomed ? 'Uzaklaştır' : 'Görseli Yakınlaştır'}
-                </button>
-              )}
+                  className={`w-full h-full object-cover transition-transform duration-500 cursor-zoom-in ${
+                    zoomed ? 'scale-150 cursor-zoom-out' : 'scale-100'
+                  }`}
+                />
+              </div>
 
-              <span className="hidden sm:inline text-xs text-champagne">
-                Kod: {product.code}
-              </span>
+              {/* Bottom Photo Controls */}
+              <div className="p-3.5 sm:p-4 bg-obsidian/92 text-white flex items-center justify-between gap-3">
+                {product.detailImage ? (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActivePhoto('main');
+                        setZoomed(false);
+                      }}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                        activePhoto === 'main'
+                          ? 'bg-white text-obsidian'
+                          : 'bg-white/10 text-white/75 hover:bg-white/20'
+                      }`}
+                    >
+                      Mekan Görünümü
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActivePhoto('detail');
+                        setZoomed(false);
+                      }}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                        activePhoto === 'detail'
+                          ? 'bg-white text-obsidian'
+                          : 'bg-white/10 text-white/75 hover:bg-white/20'
+                      }`}
+                    >
+                      Yakın Çekim
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setZoomed((z) => !z)}
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 hover:bg-white/22 text-xs font-medium text-white transition-colors cursor-pointer"
+                  >
+                    {zoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
+                    {zoomed ? 'Uzaklaştır' : 'Görseli Yakınlaştır'}
+                  </button>
+                )}
+
+                <span className="text-xs text-champagne">
+                  Kod: {product.code}
+                </span>
+              </div>
             </div>
-          </div>
 
-          {/* RIGHT: Clean, Easy-to-Scan Details & Size Selector */}
-          <div className="lg:col-span-7 overflow-y-auto p-6 sm:p-8 lg:p-9 space-y-6">
-            {/* Header Info */}
-            <div className="pr-24">
+            {/* RIGHT: Clean, Easy-to-Scan Details & Size Selector */}
+            <div
+              ref={desktopScrollRef}
+              className="lg:col-span-7 lg:h-full lg:overflow-y-auto p-5 sm:p-8 lg:p-9 space-y-6"
+            >
+              {/* Header Info */}
+              <div className="lg:pr-28">
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="text-[11px] uppercase tracking-[0.18em] text-bronze font-semibold">
                   {product.collectionName}
@@ -594,6 +653,7 @@ export function ProductDetailModal({
                   <li key={i}>{tip}</li>
                 ))}
               </ul>
+            </div>
             </div>
           </div>
         </motion.div>
