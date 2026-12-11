@@ -17,7 +17,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { RugProduct, formatM2, getSizesForProduct } from '../data/catalog';
+import { RugProduct, RugSize, formatM2, getSizesForProduct } from '../data/catalog';
 import { siteConfig } from '../data/siteConfig';
 
 interface ProductDetailModalProps {
@@ -27,6 +27,28 @@ interface ProductDetailModalProps {
   onNext?: () => void;
   currentIndex?: number;
   totalCount?: number;
+}
+
+function getShortSizeBadge(sz: RugSize): string {
+  switch (sz.id) {
+    case '300x400':
+      return '12 m²';
+    case '240x340':
+      return '8 m²';
+    case '200x300':
+    case '200x290':
+      return '6 m²';
+    case '180x250':
+      return '4,5 m²';
+    case '170x250':
+      return '4,25 m²';
+    case '160x230':
+      return '4 m²';
+    case '120x180':
+      return '2 m²';
+    default:
+      return formatM2(sz.areaM2);
+  }
 }
 
 export function ProductDetailModal({
@@ -52,7 +74,6 @@ export function ProductDetailModal({
       setSelectedSizeId(defaultSize?.id ?? '');
       setActivePhoto('main');
       setZoomed(false);
-      // For custom-only products (no fixed size list), default to sensible En x Boy
       const isRunnerOnly =
         product.rooms.includes('Koridor / Yolluk') && !product.rooms.includes('Salon');
       setCustomWidth(isRunnerOnly ? 80 : 160);
@@ -94,6 +115,17 @@ export function ProductDetailModal({
   const selectedSize = sizes.find((s) => s.id === selectedSizeId) ?? sizes[0];
   const customAreaM2 = (customWidth * customLength) / 10000;
 
+  // Group sizes cleanly so customers can scan them in 1 second
+  const roomSizes = sizes
+    .filter((s) => s.sizeClass !== 'yolluk' && s.sizeClass !== 'yuvarlak')
+    .sort((a, b) => a.areaM2 - b.areaM2);
+  const runnerSizes = sizes
+    .filter((s) => s.sizeClass === 'yolluk')
+    .sort((a, b) => a.widthCm - b.widthCm || a.lengthCm - b.lengthCm);
+  const roundSizes = sizes
+    .filter((s) => s.sizeClass === 'yuvarlak')
+    .sort((a, b) => a.widthCm - b.widthCm);
+
   const activeMeasureText =
     !hasFixedSizes || useCustomRunner
       ? `${customWidth} × ${customLength} cm (${formatM2(customAreaM2)} · Özel Ölçü Talebi)`
@@ -113,7 +145,7 @@ export function ProductDetailModal({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Build ONLY verified, real technical spec entries (zero placeholder/guessed specs)
+  // Build verified technical spec rows
   const specRows: { label: string; value: string }[] = [];
   if (product.specs.brand) specRows.push({ label: 'Marka / Seri', value: product.specs.brand });
   if (product.specs.yarn) specRows.push({ label: 'İplik Türü', value: product.specs.yarn });
@@ -124,15 +156,12 @@ export function ProductDetailModal({
     specRows.push({ label: 'Dokuma Sıklığı', value: product.specs.density });
   }
   if (product.specs.weightGrM2 !== undefined) {
-    specRows.push({ label: 'Metrekare Ağırlığı', value: `${product.specs.weightGrM2} gr / m²` });
+    specRows.push({ label: 'Ağırlık', value: `${product.specs.weightGrM2} gr / m²` });
   }
-  if (product.specs.backing) specRows.push({ label: 'Taban Yapısı', value: product.specs.backing });
-  if (product.specs.edge) specRows.push({ label: 'Kenar / Saçak', value: product.specs.edge });
+  if (product.specs.backing) specRows.push({ label: 'Taban', value: product.specs.backing });
+  if (product.specs.edge) specRows.push({ label: 'Kenar', value: product.specs.edge });
   if (product.specs.rollInfo) specRows.push({ label: 'Rulo Seçenekleri', value: product.specs.rollInfo });
   if (product.specs.cutForms) specRows.push({ label: 'Kesim Formları', value: product.specs.cutForms });
-  if (hasFixedSizes) {
-    specRows.push({ label: 'Katalog Ebat Sayısı', value: `${sizes.length} Standart Ebat` });
-  }
 
   return (
     <AnimatePresence>
@@ -144,17 +173,17 @@ export function ProductDetailModal({
         onClick={onClose}
       >
         <motion.div
-          initial={{ opacity: 0, y: 28, scale: 0.98 }}
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.98 }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          exit={{ opacity: 0, y: 16, scale: 0.98 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           onClick={(e) => e.stopPropagation()}
           className="relative w-full max-w-315 h-full sm:h-[92vh] bg-alabaster sm:rounded-3xl overflow-hidden shadow-2xl border border-obsidian/15 grid grid-cols-1 lg:grid-cols-12"
         >
           {/* Floating Close & Prev/Next Controls */}
           <div className="absolute top-4 right-4 z-30 flex items-center gap-2">
             {onPrev && onNext && totalCount && totalCount > 1 && (
-              <div className="inline-flex items-center rounded-full bg-white/92 backdrop-blur-md border border-obsidian/15 shadow-md overflow-hidden">
+              <div className="inline-flex items-center rounded-full bg-white/95 backdrop-blur-md border border-obsidian/15 shadow-md overflow-hidden">
                 <button
                   type="button"
                   onClick={onPrev}
@@ -165,7 +194,7 @@ export function ProductDetailModal({
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 {currentIndex !== undefined && (
-                  <span className="px-2 font-mono text-[11px] text-stone-muted tabular-nums select-none">
+                  <span className="px-2 text-xs text-stone-muted tabular-nums select-none">
                     {currentIndex + 1}/{totalCount}
                   </span>
                 )}
@@ -184,43 +213,27 @@ export function ProductDetailModal({
               type="button"
               onClick={onClose}
               aria-label="Detayı Kapat"
-              className="w-10 h-10 rounded-full bg-white/92 hover:bg-obsidian text-obsidian hover:text-white border border-obsidian/15 flex items-center justify-center transition-colors shadow-md cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white/95 hover:bg-obsidian text-obsidian hover:text-white border border-obsidian/15 flex items-center justify-center transition-colors shadow-md cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* LEFT: Visual Gallery */}
-          <div className="lg:col-span-5 bg-limestone relative flex flex-col justify-between overflow-hidden min-h-85 lg:min-h-full">
+          {/* LEFT: Clean Unobstructed Visual Gallery */}
+          <div className="lg:col-span-5 bg-limestone relative flex flex-col justify-between overflow-hidden min-h-80 lg:min-h-full">
             <div className="relative flex-1 overflow-hidden">
               <img
                 src={activePhoto === 'detail' && product.detailImage ? product.detailImage : product.image}
                 alt={product.name}
                 onClick={() => setZoomed((z) => !z)}
-                className={`w-full h-full object-cover transition-transform duration-700 cursor-zoom-in ${
+                className={`w-full h-full object-cover transition-transform duration-500 cursor-zoom-in ${
                   zoomed ? 'scale-150 cursor-zoom-out' : 'scale-100'
                 }`}
               />
-              <div className="absolute inset-0 bg-linear-to-t from-obsidian/45 via-transparent to-transparent pointer-events-none" />
-
-              {/* Top left code pill */}
-              <div className="absolute top-5 left-5 flex items-center gap-2">
-                <span className="px-3 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-md text-white font-mono text-xs">
-                  {product.code}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setZoomed((z) => !z)}
-                  className="p-2 rounded-full bg-white/85 backdrop-blur-md text-obsidian hover:bg-white transition-colors cursor-pointer"
-                  title={zoomed ? 'Uzaklaştır' : 'Görseli Yakınlaştır'}
-                >
-                  {zoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
-                </button>
-              </div>
             </div>
 
-            {/* Bottom Photo Switcher / Zoom Strip */}
-            <div className="p-4 bg-obsidian/90 backdrop-blur-md text-white flex items-center justify-between gap-3">
+            {/* Bottom Photo Controls */}
+            <div className="p-3.5 sm:p-4 bg-obsidian/92 text-white flex items-center justify-between gap-3">
               {product.detailImage ? (
                 <div className="flex items-center gap-2">
                   <button
@@ -229,7 +242,7 @@ export function ProductDetailModal({
                       setActivePhoto('main');
                       setZoomed(false);
                     }}
-                    className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                       activePhoto === 'main'
                         ? 'bg-white text-obsidian'
                         : 'bg-white/10 text-white/75 hover:bg-white/20'
@@ -243,178 +256,224 @@ export function ProductDetailModal({
                       setActivePhoto('detail');
                       setZoomed(false);
                     }}
-                    className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                       activePhoto === 'detail'
                         ? 'bg-white text-obsidian'
                         : 'bg-white/10 text-white/75 hover:bg-white/20'
                     }`}
                   >
-                    Doku Yakın Çekim
+                    Yakın Çekim
                   </button>
                 </div>
               ) : (
                 <button
                   type="button"
                   onClick={() => setZoomed((z) => !z)}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/12 hover:bg-white/22 text-xs font-medium text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 hover:bg-white/22 text-xs font-medium text-white transition-colors cursor-pointer"
                 >
                   {zoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
-                  {zoomed ? 'Normal Görünüme Dön' : 'Görseli Yakınlaştır'}
+                  {zoomed ? 'Uzaklaştır' : 'Görseli Yakınlaştır'}
                 </button>
               )}
 
-              <span className="hidden sm:inline font-mono text-[11px] text-champagne">
-                {product.specs.pileHeightMm !== undefined
-                  ? `${product.specs.pileHeightMm} mm Hav`
-                  : product.specs.brand ?? product.collectionName}
+              <span className="hidden sm:inline text-xs text-champagne">
+                Kod: {product.code}
               </span>
             </div>
           </div>
 
-          {/* RIGHT: Interactive Specifications & m² Panel */}
-          <div className="lg:col-span-7 overflow-y-auto p-6 sm:p-8 lg:p-10 space-y-8">
+          {/* RIGHT: Clean, Easy-to-Scan Details & Size Selector */}
+          <div className="lg:col-span-7 overflow-y-auto p-6 sm:p-8 lg:p-9 space-y-6">
             {/* Header Info */}
-            <div className="pr-10">
-              <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                <span className="text-[11px] uppercase tracking-[0.22em] text-bronze font-semibold">
-                  {product.collectionName} Koleksiyonu
+            <div className="pr-24">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-bronze font-semibold">
+                  {product.collectionName}
                 </span>
-                <span className="text-obsidian/25">•</span>
-                <span className="text-xs text-stone-muted">{product.colorFamily}</span>
+                <span className="px-2 py-0.5 rounded bg-limestone text-xs font-medium text-obsidian">
+                  {product.code}
+                </span>
               </div>
 
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-obsidian leading-[1.05]">
+              <h2 className="font-serif text-3xl sm:text-4xl text-obsidian leading-tight">
                 {product.name}
               </h2>
-              <p className="mt-3 text-sm text-stone-muted leading-relaxed">{product.description}</p>
+              <p className="mt-2 text-sm text-stone-muted leading-relaxed">{product.description}</p>
 
               {/* Color Swatches */}
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] uppercase tracking-wider text-stone-muted">Renkler:</span>
-                  {product.colors.map((c) => (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="text-xs text-stone-muted">Renkler:</span>
+                {product.colors.map((c) => (
+                  <span
+                    key={c.name}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-obsidian/10 text-xs text-obsidian"
+                  >
                     <span
-                      key={c.name}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-obsidian/10 text-[11px] text-obsidian"
-                    >
-                      <span
-                        className="w-2.5 h-2.5 rounded-full border border-obsidian/20"
-                        style={{ backgroundColor: c.hex }}
-                      />
-                      {c.name}
-                    </span>
-                  ))}
-                </div>
+                      className="w-2.5 h-2.5 rounded-full border border-obsidian/20"
+                      style={{ backgroundColor: c.hex }}
+                    />
+                    {c.name}
+                  </span>
+                ))}
               </div>
             </div>
 
-            {/* Interactive Ebat & Metrekare (m²) Selector OR Honest Custom Size Estimator */}
-            <div className="rounded-2xl bg-white border border-obsidian/10 p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            {/* Clean Grouped Size Selector */}
+            <div className="rounded-2xl bg-white border border-obsidian/10 p-5 sm:p-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Ruler className="w-4 h-4 text-bronze" />
-                  <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-obsidian">
-                    {hasFixedSizes
-                      ? 'Katalog Ölçü & Metrekare (m²) Seçenekleri'
-                      : 'Özel Ölçü & Alan Hesaplama'}
+                  <h3 className="text-sm font-semibold text-obsidian">
+                    {hasFixedSizes ? 'Ölçü Seçin' : 'Özel Ölçü Belirleyin'}
                   </h3>
                 </div>
                 {hasFixedSizes && product.specs.customRunner && (
                   <button
                     type="button"
                     onClick={() => setUseCustomRunner((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                       useCustomRunner
                         ? 'bg-bronze text-white'
                         : 'bg-alabaster text-bronze hover:bg-limestone'
                     }`}
                   >
-                    <Scissors className="w-3 h-3" />
-                    {useCustomRunner ? 'Standart Ölçülere Dön' : 'Özel Ölçü Hesapla'}
+                    <Scissors className="w-3.5 h-3.5" />
+                    {useCustomRunner ? 'Standart Ölçüler' : 'Özel Ölçü Gir'}
                   </button>
                 )}
               </div>
 
               {hasFixedSizes && !useCustomRunner ? (
                 <>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-                    {sizes.map((sz) => {
-                      const active = sz.id === selectedSize?.id;
-                      return (
-                        <button
-                          key={sz.id}
-                          type="button"
-                          onClick={() => setSelectedSizeId(sz.id)}
-                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                            active
-                              ? 'bg-obsidian border-obsidian text-white shadow-md'
-                              : 'bg-alabaster/70 border-obsidian/10 text-obsidian hover:border-bronze'
-                          }`}
-                        >
-                          <div className="font-mono text-xs font-semibold tabular-nums">
-                            {sz.label}
-                          </div>
-                          <div
-                            className={`font-mono text-[11px] mt-1 tabular-nums ${
-                              active ? 'text-champagne' : 'text-bronze'
-                            }`}
-                          >
-                            {formatM2(sz.areaM2)}
-                          </div>
-                          <div
-                            className={`text-[10px] mt-0.5 truncate ${
-                              active ? 'text-white/70' : 'text-stone-muted'
-                            }`}
-                          >
-                            {sz.commonName}
-                          </div>
-                        </button>
-                      );
-                    })}
+                  <div className="space-y-4">
+                    {/* Group 1: Oda & Salon Halıları */}
+                    {roomSizes.length > 0 && (
+                      <div>
+                        <div className="text-xs font-medium text-stone-muted mb-2">
+                          Oda & Salon Halıları
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {roomSizes.map((sz) => {
+                            const active = sz.id === selectedSize?.id;
+                            return (
+                              <button
+                                key={sz.id}
+                                type="button"
+                                onClick={() => setSelectedSizeId(sz.id)}
+                                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm transition-all cursor-pointer tabular-nums ${
+                                  active
+                                    ? 'bg-obsidian border-obsidian text-white font-semibold shadow-sm'
+                                    : 'bg-alabaster/70 border-obsidian/12 text-obsidian hover:border-bronze'
+                                }`}
+                              >
+                                <span>{sz.widthCm} × {sz.lengthCm}</span>
+                                <span
+                                  className={`text-xs px-1.5 py-0.5 rounded-md ${
+                                    active
+                                      ? 'bg-white/15 text-champagne'
+                                      : 'bg-white text-bronze font-medium'
+                                  }`}
+                                >
+                                  {getShortSizeBadge(sz)}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Group 2: Yolluklar */}
+                    {runnerSizes.length > 0 && (
+                      <div>
+                        <div className="text-xs font-medium text-stone-muted mb-2">
+                          Koridor & Yolluk (cm)
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {runnerSizes.map((sz) => {
+                            const active = sz.id === selectedSize?.id;
+                            return (
+                              <button
+                                key={sz.id}
+                                type="button"
+                                onClick={() => setSelectedSizeId(sz.id)}
+                                className={`px-3.5 py-2 rounded-xl border text-sm transition-all cursor-pointer tabular-nums ${
+                                  active
+                                    ? 'bg-obsidian border-obsidian text-white font-semibold shadow-sm'
+                                    : 'bg-alabaster/70 border-obsidian/12 text-obsidian hover:border-bronze'
+                                }`}
+                              >
+                                {sz.widthCm} × {sz.lengthCm}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Group 3: Yuvarlak Halılar */}
+                    {roundSizes.length > 0 && (
+                      <div>
+                        <div className="text-xs font-medium text-stone-muted mb-2">
+                          Yuvarlak Halı (Çap)
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {roundSizes.map((sz) => {
+                            const active = sz.id === selectedSize?.id;
+                            return (
+                              <button
+                                key={sz.id}
+                                type="button"
+                                onClick={() => setSelectedSizeId(sz.id)}
+                                className={`px-3.5 py-2 rounded-xl border text-sm transition-all cursor-pointer tabular-nums ${
+                                  active
+                                    ? 'bg-obsidian border-obsidian text-white font-semibold shadow-sm'
+                                    : 'bg-alabaster/70 border-obsidian/12 text-obsidian hover:border-bronze'
+                                }`}
+                              >
+                                Ø {sz.widthCm} cm
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
+                  {/* Single Clean Selection Line */}
                   {selectedSize && (
-                    <div className="mt-4 p-4 rounded-xl bg-alabaster border border-obsidian/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div>
-                        <div className="text-xs font-semibold text-obsidian">
-                          Seçili Ölçü:{' '}
-                          <span className="font-mono text-bronze">
-                            {selectedSize.label} — {formatM2(selectedSize.areaM2)}
-                          </span>
-                        </div>
-                        <p className="text-xs text-stone-muted mt-1">{selectedSize.roomFit}</p>
-                      </div>
-                      <span className="px-3 py-1 rounded-full bg-white border border-obsidian/10 font-mono text-xs font-semibold text-obsidian shrink-0 self-start sm:self-center">
-                        {selectedSize.commonName}
+                    <div className="pt-3.5 border-t border-obsidian/8 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="text-obsidian font-medium">
+                        Seçili:{' '}
+                        <strong className="text-bronze">
+                          {selectedSize.label} ({formatM2(selectedSize.areaM2)})
+                        </strong>
                       </span>
+                      <span className="text-stone-muted">{selectedSize.commonName}</span>
                     </div>
                   )}
                 </>
               ) : (
-                /* Custom / On-Request Sizing Calculator (100% honest — no guessed fixed sizes) */
+                /* Custom Sizing Controls */
                 <div className="space-y-4">
                   {product.sizeNote && (
-                    <p className="text-xs text-stone-muted leading-relaxed bg-alabaster/80 border border-obsidian/8 rounded-xl p-3.5">
+                    <p className="text-xs text-stone-muted leading-relaxed bg-alabaster/80 rounded-xl p-3.5">
                       {product.sizeNote}
                     </p>
                   )}
 
-                  <div className="p-4 rounded-xl bg-alabaster border border-bronze/30 space-y-4">
+                  <div className="p-4 rounded-xl bg-alabaster border border-bronze/25 space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-obsidian">
-                        İstediğiniz Ölçüyü Belirleyin
-                      </span>
-                      <span className="font-mono text-base font-semibold text-bronze tabular-nums">
-                        {formatM2(customAreaM2)}
+                      <span className="text-xs font-semibold text-obsidian">İstediğiniz Ölçü</span>
+                      <span className="text-sm font-semibold text-bronze tabular-nums">
+                        {customWidth} × {customLength} cm ({formatM2(customAreaM2)})
                       </span>
                     </div>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-[11px] text-stone-muted flex justify-between mb-1.5">
+                        <label className="text-xs text-stone-muted flex justify-between mb-1.5">
                           <span>En (Genişlik)</span>
-                          <span className="font-mono font-semibold text-obsidian">
-                            {customWidth} cm
-                          </span>
+                          <span className="font-semibold text-obsidian">{customWidth} cm</span>
                         </label>
                         <input
                           type="range"
@@ -427,11 +486,9 @@ export function ProductDetailModal({
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] text-stone-muted flex justify-between mb-1.5">
+                        <label className="text-xs text-stone-muted flex justify-between mb-1.5">
                           <span>Boy (Uzunluk)</span>
-                          <span className="font-mono font-semibold text-obsidian">
-                            {customLength} cm
-                          </span>
+                          <span className="font-semibold text-obsidian">{customLength} cm</span>
                         </label>
                         <input
                           type="range"
@@ -444,70 +501,81 @@ export function ProductDetailModal({
                         />
                       </div>
                     </div>
-                    <p className="text-[11px] text-stone-muted">
-                      Talep ölçünüz:{' '}
-                      <strong className="font-mono text-obsidian">
-                        {customWidth} × {customLength} cm ({formatM2(customAreaM2)})
-                      </strong>{' '}
-                      — Aşağıdaki WhatsApp butonuna bastığınızda bu ölçü otomatik olarak mesajınıza eklenir.
-                    </p>
                   </div>
                 </div>
               )}
+
+              {/* Direct Inquiry Actions Right Below Size Selection */}
+              <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.14em] font-semibold hover:bg-bronze transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp’tan Fiyat & Stok Sor
+                </a>
+                <button
+                  type="button"
+                  onClick={copySummary}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-alabaster border border-obsidian/12 text-xs font-medium text-obsidian hover:border-bronze transition-colors cursor-pointer"
+                >
+                  {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
+                  {copied ? 'Kopyalandı' : 'Kodu Kopyala'}
+                </button>
+              </div>
             </div>
 
-            {/* Technical Specifications Grid — Only verified real fields */}
+            {/* Technical Specifications */}
             {specRows.length > 0 && (
               <div>
-                <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-obsidian mb-4 flex items-center gap-2">
+                <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-obsidian mb-3 flex items-center gap-2">
                   <Layers className="w-4 h-4 text-bronze" />
-                  Teknik Özellikler
+                  Ürün Özellikleri
                 </h3>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {specRows.map((item) => (
                     <div
                       key={item.label}
-                      className="p-3.5 rounded-xl bg-white border border-obsidian/8"
+                      className="p-3 rounded-xl bg-white border border-obsidian/8"
                     >
-                      <div className="text-[10px] uppercase tracking-[0.14em] text-stone-muted">
-                        {item.label}
-                      </div>
-                      <div className="text-xs sm:text-[13px] font-semibold text-obsidian mt-1 leading-snug">
+                      <div className="text-[11px] text-stone-muted">{item.label}</div>
+                      <div className="text-xs sm:text-[13px] font-semibold text-obsidian mt-0.5 leading-snug">
                         {item.value}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                {/* Capability Badges (only when explicitly verified) */}
                 {(product.specs.underfloorHeating ||
                   product.specs.dustFree ||
                   product.specs.robotVacuum ||
                   product.specs.easyClean) && (
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {product.specs.underfloorHeating && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
                         <Flame className="w-3.5 h-3.5 text-bronze" />
                         Yerden Isıtmaya Uygun
                       </span>
                     )}
                     {product.specs.dustFree && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
                         <ShieldCheck className="w-3.5 h-3.5 text-bronze" />
                         Keçeleşmez & Tozumaz
                       </span>
                     )}
                     {product.specs.robotVacuum && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
                         <Sparkles className="w-3.5 h-3.5 text-bronze" />
                         Robot Süpürge Uyumlu
                       </span>
                     )}
                     {product.specs.easyClean && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-limestone/80 text-obsidian text-[11px] font-medium">
                         <Check className="w-3.5 h-3.5 text-bronze" />
-                        Kolay Temizlenebilir
+                        Kolay Temizlenir
                       </span>
                     )}
                   </div>
@@ -515,38 +583,17 @@ export function ProductDetailModal({
               </div>
             )}
 
-            {/* Care & Usage Notes */}
-            <div className="rounded-2xl bg-limestone/55 border border-obsidian/8 p-5">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-obsidian mb-2.5">
+            {/* Care Notes */}
+            <div className="rounded-2xl bg-limestone/50 border border-obsidian/8 p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-obsidian mb-2">
                 <Info className="w-4 h-4 text-bronze" />
-                Kullanım & Bakım Bilgisi
+                Kullanım & Bakım
               </div>
-              <ul className="space-y-1.5 text-xs text-stone-muted leading-relaxed list-disc pl-4">
+              <ul className="space-y-1 text-xs text-stone-muted leading-relaxed list-disc pl-4">
                 {product.careInstructions.map((tip, i) => (
                   <li key={i}>{tip}</li>
                 ))}
               </ul>
-            </div>
-
-            {/* Bottom Catalog Inquiry Actions */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.16em] font-semibold hover:bg-bronze transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Bu Ölçü İçin WhatsApp’tan Bilgi Al
-              </a>
-              <button
-                type="button"
-                onClick={copySummary}
-                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-white border border-obsidian/15 text-xs uppercase tracking-[0.14em] font-medium text-obsidian hover:border-bronze transition-colors cursor-pointer"
-              >
-                {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
-                {copied ? 'Kopyalandı' : 'Kodu Kopyala'}
-              </button>
             </div>
           </div>
         </motion.div>
